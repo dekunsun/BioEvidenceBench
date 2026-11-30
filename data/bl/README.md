@@ -2,7 +2,7 @@
 
 Photographs taken by the author in the British Library reading room on 2026-11-28 (48 photos,
 IMG_9830–9879; 9863 and 9871 do not exist in the set). Separate from the two printed books and the
-本草綱目 case; reported on its own. Status: **planning, nothing run, nothing labelled.**
+本草綱目 case; reported on its own. Status: **transcription started 2026-11-30; no model run.**
 
 - **The photographs are not in this repository and are not published.** Reuse permission from the
   British Library has not been confirmed. Originals (HEIC, with GPS and capture-time metadata) are kept
@@ -12,8 +12,9 @@ IMG_9830–9879; 9863 and 9871 do not exist in the set). Separate from the two p
   zip files on 2026-11-30), part, document, kind (`text` / `non_text`), the folio or page number seen on
   the leaf (as written, not inferred), and a one-line description. 48 photos: 41 text pages,
   7 non-text (3 spines, 3 library notices, 1 blank leaf with blind embossing).
-- `split_proposed.csv`: a **proposed** dev/test split (seed 20261130, about one third of each
-  document to dev, by page). Not frozen; the author confirms or changes it before any transcription.
+- `split.csv`: dev/test split (seed 20261130, about one third of each document to dev, by page):
+  14 dev, 27 test. Confirmed by the author unchanged on 2026-11-30 ("按这个划分，开始转录"). Test pages
+  are transcribed and labelled by the author alone, before any model sees them.
 - Orientation: HEIC rotation is stored in the file and applied by the reader (pillow-heif); no page
   needs manual rotation.
 - The botanical watercolours and drawings once in this volume were removed to the APAC Prints and
