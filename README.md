@@ -243,6 +243,14 @@ Some of the most useful lessons came from unexpected issues: annotation boundari
 - **The training study is narrow:** one small model, one reward design, two training seeds; its locked test measured line repair, and its test inside the extraction pipeline was designed afterwards (exploratory). The released model is a research checkpoint, not a deployed tool.
 - **Not peer reviewed / not deployed:** this is an open research pilot. Proposed product features are **not reported as completed experiments**.
 
+## Work in progress and future work
+
+Now (exploratory, reported separately when done):
+- **Image-level grounding.** Can each extracted value be traced to its place on the scan? Four routes compared against boxes the author draws by hand on blank scans (`docs/notes/level3_plan.md`).
+- **Handwriting.** A small sample (up to about 10 pages) of William Roxburgh's 1794 handwritten report on Bengal fibre plants (British Library IOR/H/375, photographed by the author; photos not published).
+
+Later, not scheduled: the frozen 本草綱目 test set (8 half-leaves); linking for the Reeve names; a second pre-registered round on new sealed pages (`PREREGISTRATION_v2.md`, draft); an evidence-sufficiency dataset (does an agent know when its evidence is not enough?).
+
 ## Reproduce the evaluation
 
 The project contains the data loaders, annotation guide, frozen test protocol, scoring code, and model run records. Large page-text collections are fetched again rather than fully redistributed in the repository; selected annotated sample material is included. You can inspect the methodology and reproduce the data preparation without calling a paid LLM API.
