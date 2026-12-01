@@ -1,0 +1,413 @@
+page_id,version,condition,i,field,line,model_text,had_line_label,value,status,start,end,score
+8992328,modern_ocria-1,G1,0,locality,6,Kent,False,Kent,exact,478,482,100.0
+8992328,modern_ocria-1,G1,1,vernacular,8,Red-backed Shrike,False,Red-backed Shrike,exact,927,944,100.0
+8992328,modern_ocria-1,G1,2,locality,8,Maidstone,False,Maidstone,exact,983,992,100.0
+8992328,modern_ocria-1,G1,3,vernacular,8,Greenfinch,False,Greenfinch,exact,1220,1230,100.0
+8992328,modern_ocria-1,G1,4,vernacular,10,Butcher-bird,False,Butcher-bird,exact,1381,1393,100.0
+8992328,modern_ocria-1,G1,5,vernacular,10,Shrikes,False,Shrikes,exact,1479,1486,100.0
+8992328,modern_ocria-1,G1,6,vernacular,10,Red-backed Shrike,False,Red-backed Shrike,exact,1908,1925,100.0
+8992328,modern_ocria-1,G1,7,person,12,Mathias Rausch,False,Mathias Rausch,exact,2119,2133,100.0
+8992328,modern_ocria-1,G1,8,vernacular,12,Red-backed Shrike,False,Red-backed Shrike,exact,2253,2270,100.0
+8992328,modern_ocria-1,G1,9,vernacular,12,Thorn-piercer,False,Thorn-piercer,exact,2274,2287,100.0
+8992328,modern_ocria-1,G1,10,taxon,12,Lanius collurio,False,Lanius collurio,exact,2290,2305,100.0
+8992328,modern_ocria-1,G1,11,locality,12,Europe,False,Europe,exact,2445,2451,100.0
+8992328,modern_ocria-1,G1,12,vernacular,12,Red-backed Shrikes,False,Red-backed Shrikes,exact,2569,2587,100.0
+8992328,modern_ocria-1,G1,13,vernacular,14,cockroaches,False,cockroaches,exact,2661,2672,100.0
+8992328,modern_ocria-1,G1,14,person,16,H. A. Macpherson,False,H. A. Macpherson,exact,2950,2966,100.0
+8992328,modern_ocria-1,G1,15,vernacular,16,Woodchat,False,Woodchat,exact,3043,3051,100.0
+8992328,modern_ocria-1,G1,16,vernacular,16,Great Grey Shrikes,False,Great Grey Shrikes,exact,3057,3075,100.0
+8992643,modern_ocria-1,G1,0,taxon,4,TURDIDÆ,False,TURDIDÆ,exact,88,95,100.0
+8992643,modern_ocria-1,G1,1,taxon,4,SYLVINÆ,False,SYLVINÆ,exact,109,116,100.0
+8992643,modern_ocria-1,G1,2,vernacular,6,PALLAS' WILLOW-WARBLER,False,PALLAS' WILLOW-WARBLER,exact,123,145,100.0
+8992643,modern_ocria-1,G1,3,taxon,8,Phylloscopus proregulus,False,Phylloscopus proregulus,exact,153,176,100.0
+8992643,modern_ocria-1,G1,4,locality,10,Norfolk,False,Norfolk,exact,233,240,100.0
+8992643,modern_ocria-1,G1,5,date,10,"October, 1896",False,"October, 1896",exact,245,258,100.0
+8992643,modern_ocria-1,G1,6,vernacular,14,Chiffchaffs,False,Chiffchaffs,exact,280,291,100.0
+8992643,modern_ocria-1,G1,7,locality,14,Shetlands,False,Shetlands,exact,304,313,100.0
+8992643,modern_ocria-1,G1,8,date,14,"April 15th and 24th, 1904",False,"April 15th and 24th, 1904",exact,322,347,100.0
+8992643,modern_ocria-1,G1,9,date,14,May of the same year,False,May of the same year,exact,352,372,100.0
+8992643,modern_ocria-1,G1,10,person,14,John S. Tulloch,False,John S. Tulloch,exact,393,408,100.0
+8992643,modern_ocria-1,G1,11,locality,14,Lerwick,False,Lerwick,exact,412,419,100.0
+8992643,modern_ocria-1,G1,12,date,14,May 27th,False,May 27th,exact,428,436,100.0
+8992643,modern_ocria-1,G1,13,taxon,18,TURDIDÆ,False,TURDIDÆ,exact,485,492,100.0
+8992643,modern_ocria-1,G1,14,taxon,18,SYLVINÆ,False,SYLVINÆ,exact,506,513,100.0
+8992643,modern_ocria-1,G1,15,vernacular,20,SIBERIAN CHIFFCHAFF,False,SIBERIAN CHIFFCHAFF,exact,524,543,100.0
+8992643,modern_ocria-1,G1,16,taxon,22,Phylloscopus tristis,False,Phylloscopus tristis,exact,551,571,100.0
+8992643,modern_ocria-1,G1,17,person,22,BLYTH,False,BLYTH,exact,574,579,100.0
+8992643,modern_ocria-1,G1,18,locality,24,Orkneys,False,Orkneys,exact,634,641,100.0
+8992643,modern_ocria-1,G1,19,date,24,1902,False,1902,exact,645,649,100.0
+8992643,modern_ocria-1,G1,20,taxon,28,TURDIDÆ,False,TURDIDÆ,exact,667,674,100.0
+8992643,modern_ocria-1,G1,21,taxon,28,SYLVINÆ,False,SYLVINÆ,exact,688,695,100.0
+8992643,modern_ocria-1,G1,22,vernacular,30,GREENISH WILLOW-WARBLER,False,GREENISH WILLOW-WARBLER,exact,706,729,100.0
+8992643,modern_ocria-1,G1,23,taxon,32,Phylloscopus viridanus,False,Phylloscopus viridanus,exact,737,759,100.0
+8992643,modern_ocria-1,G1,24,person,32,BLYTH,False,BLYTH,exact,762,767,100.0
+8992643,modern_ocria-1,G1,25,locality,34,Lincolnshire,False,Lincolnshire,exact,800,812,100.0
+8992643,modern_ocria-1,G1,26,date,34,"September 5th, 1896",False,"September 5th, 1896",exact,817,836,100.0
+8992643,modern_ocria-1,G1,27,locality,34,Sule Skerry Lighthouse,False,Sule Skerry Lighthouse,exact,854,876,100.0
+8992643,modern_ocria-1,G1,28,locality,34,Sutherlandshire,False,Sutherlandshire,exact,878,893,100.0
+8992643,modern_ocria-1,G1,29,date,34,"September 5th, 1902",False,"September 5th, 1902",exact,899,918,100.0
+8966802,modern_ocria-1,G1,0,vernacular,4,SLIGHTLY WRINKLED BULIMUS,False,SLIGHTLY WRINKLED BULIMUS,exact,65,90,100.0
+8966802,modern_ocria-1,G1,1,taxon,4,Pupa,False,Pupa,exact,134,138,100.0
+8966802,modern_ocria-1,G1,2,person,6,SOWERBY,False,SOWERBY,exact,388,395,100.0
+8966802,modern_ocria-1,G1,3,locality,7,Gallapagos Islands,False,Gallapagos Islands,exact,434,452,100.0
+8966802,modern_ocria-1,G1,4,person,7,Cuming,False,Cuming,exact,454,460,100.0
+8966802,modern_ocria-1,G1,5,institution,13,Mus. Cuming,False,Mus. Cuming,exact,558,569,100.0
+8966802,modern_ocria-1,G1,6,taxon,15,BULIMUS TURRITUS,False,BULIMUS TURRITUS,exact,575,591,100.0
+8966802,modern_ocria-1,G1,7,vernacular,17,TURRETED BULIMUS,False,TURRETED BULIMUS,exact,802,818,100.0
+8966802,modern_ocria-1,G1,8,person,19,BRODERIP,False,BRODERIP,exact,1034,1042,100.0
+8966802,modern_ocria-1,G1,9,locality,20,"Truxillo, Peru",False,"Truxillo, Peru",exact,1084,1098,100.0
+8966802,modern_ocria-1,G1,10,person,20,Cuming,False,Cuming,exact,1119,1125,100.0
+8966802,modern_ocria-1,G1,11,institution,26,Mus. Cuming,False,Mus. Cuming,exact,1259,1270,100.0
+8966802,modern_ocria-1,G1,12,taxon,28,BULIMUS SCULPTURATUS,False,BULIMUS SCULPTURATUS,exact,1276,1296,100.0
+8966802,modern_ocria-1,G1,13,vernacular,30,SCULPTURED BULIMUS,False,SCULPTURED BULIMUS,exact,1531,1549,100.0
+8966802,modern_ocria-1,G1,14,person,32,PFEIFFER,False,PFEIFFER,exact,1801,1809,100.0
+8966802,modern_ocria-1,G1,15,locality,33,Gallapagos Islands,False,Gallapagos Islands,exact,1850,1868,100.0
+8966802,modern_ocria-1,G1,16,person,33,Darwin,False,Darwin,exact,1882,1888,100.0
+8966802,modern_ocria-1,G1,17,taxon,35,B. rugiferus,False,B. rugiferus,exact,1965,1977,100.0
+8966802,modern_ocria-1,G1,18,taxon,35,Darwinii,False,Darwinii,exact,1984,1992,100.0
+8966802,modern_ocria-1,G1,19,institution,39,Mus. Cuming,False,Mus. Cuming,exact,2153,2164,100.0
+8966802,modern_ocria-1,G1,20,taxon,41,BULIMUS CALVUS,False,BULIMUS CALVUS,exact,2170,2184,100.0
+8966802,modern_ocria-1,G1,21,vernacular,43,BALD BULIMUS,False,BALD BULIMUS,exact,2392,2404,100.0
+8966802,modern_ocria-1,G1,22,person,45,SOWERBY,False,SOWERBY,exact,2606,2613,100.0
+8966802,modern_ocria-1,G1,23,locality,46,"James' Island, Gallapagos",False,"James' Island, Gallapagos",exact,2654,2679,100.0
+8966802,modern_ocria-1,G1,24,person,46,Cuming,False,Cuming,exact,2707,2713,100.0
+8966802,modern_ocria-1,G1,25,taxon,48,Achatinella,False,Achatinella,exact,2762,2773,100.0
+8966802,modern_ocria-1,G1,26,institution,52,Mus. Cuming,False,Mus. Cuming,exact,2818,2829,100.0
+8966802,modern_ocria-1,G1,27,taxon,54,BULIMUS PUSTULOSUS,False,BULIMUS PUSTULOSUS,exact,2835,2853,100.0
+8966802,modern_ocria-1,G1,28,vernacular,56,PUSTULOSE BULIMUS,False,PUSTULOSE BULIMUS,exact,3100,3117,100.0
+8966802,modern_ocria-1,G1,29,person,58,BRODERIP,False,BRODERIP,exact,3363,3371,100.0
+8966802,modern_ocria-1,G1,30,locality,59,"Huasco, Chili",False,"Huasco, Chili",exact,3413,3426,100.0
+8966802,modern_ocria-1,G1,31,person,59,Cuming,False,Cuming,exact,3462,3468,100.0
+8967290,modern_ocria-1,G1,0,taxon,4,T. lentiginosa,False,T. lentiginosa,exact,391,405,100.0
+8967290,modern_ocria-1,G1,1,taxon,4,T. goniostoma,False,T. goniostoma,exact,550,563,100.0
+8967290,modern_ocria-1,G1,2,taxon,4,T. lentiginosa,False,T. lentiginosa,exact,763,777,100.0
+8967345,modern_ocria-1,G1,0,taxon,6,E B U R N A,False,E B U R N A,exact,46,57,100.0
+8967345,modern_ocria-1,G1,1,person,14,Crabbe,False,Crabbe,exact,276,282,100.0
+8992489,modern_ocria-1,G1,0,taxon,4,FRINGILLIDÆ,False,FRINGILLIDÆ,exact,93,104,100.0
+8992489,modern_ocria-1,G1,1,taxon,4,FRINGILLINÆ,False,FRINGILLINÆ,exact,118,129,100.0
+8992489,modern_ocria-1,G1,2,vernacular,6,BRAMBLING,False,BRAMBLING,exact,139,148,100.0
+8992489,modern_ocria-1,G1,3,taxon,8,Fringilla montifringilla,False,Fringilla montifringilla,exact,155,179,100.0
+8992489,modern_ocria-1,G1,4,person,8,LINN.,False,LINN.,exact,182,187,100.0
+8992489,modern_ocria-1,G1,5,person,10,Howard Saunders,False,Howard Saunders,exact,229,244,100.0
+8992489,modern_ocria-1,G1,6,locality,10,Faroes,False,Faroes,exact,259,265,100.0
+8992489,modern_ocria-1,G1,7,vernacular,10,Brambling,False,Brambling,exact,270,279,100.0
+8992489,modern_ocria-1,G1,8,locality,10,Norway,False,Norway,exact,393,399,100.0
+8992489,modern_ocria-1,G1,9,locality,10,valley of the Amur,False,valley of the Amur,exact,407,425,100.0
+8992489,modern_ocria-1,G1,10,locality,10,Japan,False,Japan,exact,459,464,100.0
+8992489,modern_ocria-1,G1,11,locality,10,China,False,China,exact,466,471,100.0
+8992489,modern_ocria-1,G1,12,locality,10,Northern India,False,Northern India,exact,473,487,100.0
+8992489,modern_ocria-1,G1,13,locality,10,Asia Minor,False,Asia Minor,exact,489,499,100.0
+8992489,modern_ocria-1,G1,14,locality,10,Europe,False,Europe,exact,518,524,100.0
+8992489,modern_ocria-1,G1,15,locality,10,African side of the Mediterranean,False,African side of the Mediterranean,exact,601,634,100.0
+8992489,modern_ocria-1,G1,16,locality,10,Belgium,False,Belgium,exact,667,674,100.0
+8992489,modern_ocria-1,G1,17,locality,10,Holland,False,Holland,exact,676,683,100.0
+8992489,modern_ocria-1,G1,18,locality,10,Germany,False,Germany,exact,685,692,100.0
+8992489,modern_ocria-1,G1,19,locality,10,Heligoland,False,Heligoland,exact,698,708,100.0
+8992489,modern_ocria-1,G1,20,locality,10,Pyrenees,False,Pyrenees,exact,761,769,100.0
+8992489,modern_ocria-1,G1,21,locality,10,Alps,False,Alps,exact,775,779,100.0
+8992489,modern_ocria-1,G1,22,locality,10,Ardennes,False,Ardennes,exact,788,796,100.0
+8992489,modern_ocria-1,G1,23,locality,12,Great Britain,False,Great Britain,exact,862,875,100.0
+8992489,modern_ocria-1,G1,24,vernacular,12,Brambling,False,Brambling,exact,880,889,100.0
+8992489,modern_ocria-1,G1,25,locality,12,Scotland,False,Scotland,exact,1133,1141,100.0
+8992489,modern_ocria-1,G1,26,locality,12,England,False,England,exact,1150,1157,100.0
+8992489,modern_ocria-1,G1,27,locality,12,Cornwall,False,Cornwall,exact,1169,1177,100.0
+8992489,modern_ocria-1,G1,28,locality,12,west of England,False,west of England,exact,1183,1198,100.0
+8992489,modern_ocria-1,G1,29,locality,12,south of Ireland,False,south of Ireland,exact,1208,1224,100.0
+8967333,modern_ocria-1,G1,0,taxon,6,C A S S I D A R I A,False,C A S S I D A R I A,exact,44,63,100.0
+8967333,modern_ocria-1,G1,1,person,15,Landsborough,False,Landsborough,exact,348,360,100.0
+8967281,modern_ocria-1,G1,0,taxon,6,TURRITELLA,False,TURRITELLA,exact,50,60,100.0
+8967281,modern_ocria-1,G1,1,person,6,Lamarck.,False,Lamarck.,exact,63,71,100.0
+8967281,modern_ocria-1,G1,2,taxon,12,Turritella,False,Turritella,exact,705,715,100.0
+8967281,modern_ocria-1,G1,3,taxon,12,Cerithium,False,Cerithium,exact,1184,1193,100.0
+8967281,modern_ocria-1,G1,4,taxon,12,Turritella,False,Turritella,exact,1303,1313,100.0
+8967281,modern_ocria-1,G1,5,taxon,14,Turritella,False,Turritella,exact,1769,1779,100.0
+8967281,modern_ocria-1,G1,6,person,14,Lamarck,False,Lamarck,exact,1865,1872,100.0
+8967281,modern_ocria-1,G1,7,locality,14,Paris,False,Paris,exact,1910,1915,100.0
+8967281,modern_ocria-1,G1,8,person,14,Kiener,False,Kiener,exact,1922,1928,100.0
+8967281,modern_ocria-1,G1,9,person,14,Cuming,False,Cuming,exact,2003,2009,100.0
+8967281,modern_ocria-1,G1,10,person,14,Metcalfe,False,Metcalfe,exact,2015,2023,100.0
+8967281,modern_ocria-1,G1,11,person,14,Hanley,False,Hanley,exact,2029,2035,100.0
+8967281,modern_ocria-1,G1,12,person,14,Edward Belcher,False,Edward Belcher,exact,2042,2056,100.0
+8967281,modern_ocria-1,G1,13,institution,14,British Museum,False,British Museum,exact,2062,2076,100.0
+8967281,modern_ocria-1,G1,14,institution,14,Banksian Collection,False,Banksian Collection,exact,2086,2105,100.0
+8967281,modern_ocria-1,G1,15,institution,14,Linnaean Society,False,Linnaean Society,exact,2127,2143,100.0
+8967281,modern_ocria-1,G1,16,person,16,Lamarck,False,Lamarck,exact,2304,2311,100.0
+8967281,modern_ocria-1,G1,17,person,16,Deshayes,False,Deshayes,exact,2313,2321,100.0
+8967281,modern_ocria-1,G1,18,person,16,Kiener,False,Kiener,exact,2326,2332,100.0
+8967281,modern_ocria-1,G1,19,institution,16,Linnaean Society of London,False,Linnaean Society of London,exact,2430,2456,100.0
+8967281,modern_ocria-1,G1,20,taxon,16,Turbo acutangulus,False,Turbo acutangulus,exact,2463,2480,100.0
+8967281,modern_ocria-1,G1,21,person,16,Linnaeus,False,Linnaeus,exact,2485,2493,100.0
+8967281,modern_ocria-1,G1,22,taxon,16,T. duplicatus,False,T. duplicatus,exact,2532,2545,100.0
+8967281,modern_ocria-1,G1,23,person,16,Deshayes,False,Deshayes,exact,2587,2595,100.0
+8967281,modern_ocria-1,G1,24,taxon,16,Turbo variegatus,False,Turbo variegatus,exact,2621,2637,100.0
+8967281,modern_ocria-1,G1,25,taxon,16,Turbo imbricatus,False,Turbo imbricatus,exact,2761,2777,100.0
+8967281,modern_ocria-1,G1,26,taxon,16,Turbo ungulinus,False,Turbo ungulinus,exact,2849,2864,100.0
+8967281,modern_ocria-1,G1,27,person,16,Linnaeus,False,Linnaeus,exact,2869,2877,100.0
+8967281,modern_ocria-1,G1,28,person,16,Lamarck,False,Lamarck,exact,2906,2913,100.0
+8967281,modern_ocria-1,G1,29,taxon,16,Turritella fuscata,False,Turritella fuscata,exact,2917,2935,100.0
+8967281,modern_ocria-1,G1,30,taxon,16,Turbo terebra,False,Turbo terebra,exact,2959,2972,100.0
+8967281,modern_ocria-1,G1,31,person,16,Linn.,False,Linn.,exact,2975,2980,100.0
+8967281,modern_ocria-1,G1,32,person,16,Montagu,False,Montagu,exact,3024,3031,100.0
+8967281,modern_ocria-1,G1,33,taxon,16,T. cornea,False,T. cornea,exact,3058,3067,100.0
+8967281,modern_ocria-1,G1,34,person,16,Lamarck,False,Lamarck,exact,3072,3079,100.0
+8967281,modern_ocria-1,G1,35,taxon,18,Turritella brevialis,False,Turritella brevialis,exact,3087,3107,100.0
+8967281,modern_ocria-1,G1,36,person,18,Lamarck,False,Lamarck,exact,3112,3119,100.0
+8967281,modern_ocria-1,G1,37,vernacular,18,Le Mesal,False,Le Mesal,exact,3122,3130,100.0
+8967281,modern_ocria-1,G1,38,person,18,Adanson,False,Adanson,exact,3135,3142,100.0
+8967281,modern_ocria-1,G1,39,person,18,Gray,False,Gray,exact,3196,3200,100.0
+8967281,modern_ocria-1,G1,40,taxon,18,MESALIA,False,MESALIA,exact,3217,3224,100.0
+8967281,modern_ocria-1,G1,41,taxon,18,Turritella lactea,False,Turritella lactea,exact,3257,3274,100.0
+8967281,modern_ocria-1,G1,42,person,18,Møller,False,Møller,exact,3279,3285,100.0
+8967281,modern_ocria-1,G1,43,institution,18,Cumingian collection,False,Cumingian collection,exact,3330,3350,100.0
+8967281,modern_ocria-1,G1,44,person,18,Gray,False,Gray,exact,3392,3396,100.0
+8967281,modern_ocria-1,G1,45,taxon,18,EGLISIA,False,EGLISIA,exact,3434,3441,100.0
+8967281,modern_ocria-1,G1,46,taxon,18,Turritella spirata,False,Turritella spirata,exact,3459,3477,100.0
+8967281,modern_ocria-1,G1,47,person,18,Cuming,False,Cuming,exact,3557,3563,100.0
+8967281,modern_ocria-1,G1,48,locality,18,Philippine Islands,False,Philippine Islands,exact,3578,3596,100.0
+8967281,modern_ocria-1,G1,49,taxon,20,Turritellæ,False,Turritellæ,exact,3604,3614,100.0
+8967281,modern_ocria-1,G1,50,taxon,20,T. cornea,False,T. cornea,exact,3716,3725,100.0
+8967281,modern_ocria-1,G1,51,locality,20,Shetland Islands,False,Shetland Islands,exact,3761,3777,100.0
+8967281,modern_ocria-1,G1,52,person,20,M'Andrew,False,M'Andrew,exact,3785,3793,100.0
+8967281,modern_ocria-1,G1,53,locality,20,Mediterranean,False,Mediterranean,exact,3966,3979,100.0
+8967281,modern_ocria-1,G1,54,locality,20,Eastern Seas,False,Eastern Seas,exact,4013,4025,100.0
+8967281,modern_ocria-1,G1,55,locality,20,shores of Central America,False,shores of Central America,exact,4034,4059,100.0
+8967281,modern_ocria-1,G1,56,locality,20,New Zealand,False,New Zealand,exact,4092,4103,100.0
+8967281,modern_ocria-1,G1,57,locality,20,Australia,False,Australia,exact,4105,4114,100.0
+8967281,modern_ocria-1,G1,58,locality,20,Van Dieman's Land,False,Van Dieman's Land,exact,4120,4137,100.0
+8967281,modern_ocria-1,G1,59,institution,24,Mus. Cuming,False,Mus. Cuming,exact,4163,4174,100.0
+8967281,modern_ocria-1,G1,60,taxon,26,TURRITELLA UNGULINA,False,TURRITELLA UNGULINA,exact,4180,4199,100.0
+8967281,modern_ocria-1,G1,61,vernacular,28,NAIL-BRUISED TURRITELLA,False,NAIL-BRUISED TURRITELLA,exact,4427,4450,100.0
+8967281,modern_ocria-1,G1,62,taxon,30,Turbo ungulinus,False,Turbo ungulinus,exact,4662,4677,100.0
+8967281,modern_ocria-1,G1,63,person,30,Linnaeus,False,Linnaeus,exact,4680,4688,100.0
+8967281,modern_ocria-1,G1,64,taxon,31,Turritella fuscata,False,Turritella fuscata,exact,4725,4743,100.0
+8967281,modern_ocria-1,G1,65,person,31,Lamarck,False,Lamarck,exact,4746,4753,100.0
+8967281,modern_ocria-1,G1,66,locality,32,"Senegal, Mouth of the Gambia, West Africa",False,"Senegal, Mouth of the Gambia, West Africa",exact,4762,4803,100.0
+8967281,modern_ocria-1,G1,67,person,34,Linnaeus,False,Linnaeus,exact,4841,4849,100.0
+8967281,modern_ocria-1,G1,68,taxon,34,Turbo ungulinus,False,Turbo ungulinus,exact,4871,4886,100.0
+8967281,modern_ocria-1,G1,69,institution,34,Linnaean Society of London,False,Linnaean Society of London,exact,4926,4952,100.0
+8967281,modern_ocria-1,G1,70,person,34,Hanley,False,Hanley,exact,4969,4975,100.0
+8967281,modern_ocria-1,G1,71,person,34,Lamarck,False,Lamarck,exact,5007,5014,100.0
+8967281,modern_ocria-1,G1,72,taxon,34,T. fuscata,False,T. fuscata,exact,5018,5028,100.0
+8967281,modern_ocria-1,G1,73,locality,34,Seas of Europe,False,Seas of Europe,exact,5045,5059,100.0
+8967281,modern_ocria-1,G1,74,person,34,Pulteney,False,Pulteney,exact,5111,5119,100.0
+8967281,modern_ocria-1,G1,75,person,34,Deshayes,False,Deshayes,exact,5137,5145,100.0
+8967281,modern_ocria-1,G1,76,taxon,34,Turritella,False,Turritella,exact,5191,5201,100.0
+8967281,modern_ocria-1,G1,77,locality,34,Mediterranean,False,Mediterranean,exact,5225,5238,100.0
+8992379,modern_ocria-1,G1,0,locality,4,Berwickshire,False,Berwickshire,exact,100,112,100.0
+8992379,modern_ocria-1,G1,1,locality,4,Yorkshire,False,Yorkshire,exact,122,131,100.0
+8992379,modern_ocria-1,G1,2,locality,4,Scarborough,False,Scarborough,exact,160,171,100.0
+8992379,modern_ocria-1,G1,3,date,4,"October 23rd, 1889",False,"October 23rd, 1889",exact,173,191,100.0
+8992379,modern_ocria-1,G1,4,date,4,1887,False,1887,exact,243,247,100.0
+8992379,modern_ocria-1,G1,5,locality,4,Wells,False,Wells,exact,281,286,100.0
+8992379,modern_ocria-1,G1,6,date,4,1900,False,1900,exact,290,294,100.0
+8992379,modern_ocria-1,G1,7,date,4,1904,False,1904,exact,323,327,100.0
+8992379,modern_ocria-1,G1,8,date,4,1905,False,1905,exact,341,345,100.0
+8992379,modern_ocria-1,G1,9,date,4,1906,False,1906,exact,357,361,100.0
+8992379,modern_ocria-1,G1,10,locality,4,Norfolk,False,Norfolk,exact,372,379,100.0
+8992379,modern_ocria-1,G1,11,locality,4,Yorkshire,False,Yorkshire,exact,400,409,100.0
+8992379,modern_ocria-1,G1,12,date,4,1907,False,1907,exact,413,417,100.0
+8992379,modern_ocria-1,G1,13,locality,4,Cheshire,False,Cheshire,exact,422,430,100.0
+8992379,modern_ocria-1,G1,14,date,4,June 1903,False,June 1903,exact,447,456,100.0
+8992379,modern_ocria-1,G1,15,locality,4,Shetlands,False,Shetlands,exact,465,474,100.0
+8992379,modern_ocria-1,G1,16,date,4,1906,False,1906,exact,511,515,100.0
+8992379,modern_ocria-1,G1,17,vernacular,4,Flycatcher,False,Flycatcher,exact,560,570,100.0
+8992379,modern_ocria-1,G1,18,vernacular,6,Robin,False,Robin,exact,926,931,100.0
+8992379,modern_ocria-1,G1,19,person,6,Seebohm,False,Seebohm,exact,937,944,100.0
+8992379,modern_ocria-1,G1,20,vernacular,6,Robins,False,Robins,exact,1009,1015,100.0
+8992379,modern_ocria-1,G1,21,vernacular,6,Flycatchers,False,Flycatchers,exact,1024,1035,100.0
+8992379,modern_ocria-1,G1,22,vernacular,6,Red-breasted Flycatcher,False,Red-breasted Flycatcher,exact,1147,1170,100.0
+8992379,modern_ocria-1,G1,23,taxon,8,M. minuta,False,M. minuta,exact,1903,1912,100.0
+8992379,modern_ocria-1,G1,24,taxon,8,M. leucura,False,M. leucura,exact,1972,1982,100.0
+8992379,modern_ocria-1,G1,25,taxon,8,M. parva,False,M. parva,exact,2047,2055,100.0
+8992379,modern_ocria-1,G1,26,taxon,8,M. hyperythra,False,M. hyperythra,exact,2124,2137,100.0
+8992379,modern_ocria-1,G1,27,taxon,10,Munia atricapilla,False,Munia atricapilla,exact,2388,2405,100.0
+8992379,modern_ocria-1,G1,28,date,10,1887,False,1887,exact,2444,2448,100.0
+8992379,modern_ocria-1,G1,29,date,10,spring of 1896,False,spring of 1896,exact,2567,2581,100.0
+8992379,modern_ocria-1,G1,30,taxon,10,Quelea quelea,False,Quelea quelea,exact,2615,2628,100.0
+8992379,modern_ocria-1,G1,31,taxon,10,Q. russi,False,Q. russi,exact,2663,2671,100.0
+8992379,modern_ocria-1,G1,32,vernacular,10,Cardinal,False,Cardinal,exact,2748,2756,100.0
+8992379,modern_ocria-1,G1,33,taxon,10,Paroaria cervicalis,False,Paroaria cervicalis,exact,2759,2778,100.0
+8992379,modern_ocria-1,G1,34,taxon,10,P. capitata,False,P. capitata,exact,2815,2826,100.0
+8966937,modern_ocria-1,G1,0,institution,6,Mus. Cuming,False,Mus. Cuming,exact,75,86,100.0
+8966937,modern_ocria-1,G1,1,taxon,8,BULIMUS ROSEATUS,False,BULIMUS ROSEATUS,exact,92,108,100.0
+8966937,modern_ocria-1,G1,2,vernacular,10,ROSEATE BULIMUS,False,ROSEATE BULIMUS,exact,407,422,100.0
+8966937,modern_ocria-1,G1,3,locality,12,Venezuela,False,Venezuela,exact,756,765,100.0
+8966937,modern_ocria-1,G1,4,taxon,14,B. oreades,False,B. oreades,exact,859,869,100.0
+8966937,modern_ocria-1,G1,5,institution,18,Mus. Cuming,False,Mus. Cuming,exact,898,909,100.0
+8966937,modern_ocria-1,G1,6,taxon,20,BULIMUS FERIATUS,False,BULIMUS FERIATUS,exact,915,931,100.0
+8966937,modern_ocria-1,G1,7,vernacular,22,UNEMPLOYED BULIMUS,False,UNEMPLOYED BULIMUS,exact,1231,1249,100.0
+8966937,modern_ocria-1,G1,8,locality,24,Venezuela,False,Venezuela,exact,1576,1585,100.0
+8966937,modern_ocria-1,G1,9,institution,30,Mus. Cuming,False,Mus. Cuming,exact,1687,1698,100.0
+8966937,modern_ocria-1,G1,10,taxon,32,BULIMUS PERDIX,False,BULIMUS PERDIX,exact,1704,1718,100.0
+8966937,modern_ocria-1,G1,11,vernacular,34,PARTRIDGE BULIMUS,False,PARTRIDGE BULIMUS,exact,2016,2033,100.0
+8966937,modern_ocria-1,G1,12,person,36,PFEIFFER,False,PFEIFFER,exact,2327,2335,100.0
+8966937,modern_ocria-1,G1,13,locality,37,New Granada,False,New Granada,exact,2369,2380,100.0
+8966937,modern_ocria-1,G1,14,person,37,Funck,False,Funck,exact,2382,2387,100.0
+8966937,modern_ocria-1,G1,15,taxon,39,B. perdix,False,B. perdix,exact,2784,2793,100.0
+8966937,modern_ocria-1,G1,16,institution,43,Mus. Cuming,False,Mus. Cuming,exact,2971,2982,100.0
+8966937,modern_ocria-1,G1,17,taxon,45,BULIMUS EURYOMPHALUS,False,BULIMUS EURYOMPHALUS,exact,2988,3008,100.0
+8966937,modern_ocria-1,G1,18,vernacular,47,BROAD-PLAITED BULIMUS,False,BROAD-PLAITED BULIMUS,exact,3335,3356,100.0
+8966937,modern_ocria-1,G1,19,locality,49,Venezuela,False,Venezuela,exact,3672,3681,100.0
+8966937,modern_ocria-1,G1,20,person,49,Dyson,False,Dyson,exact,3683,3688,100.0
+8966937,modern_ocria-1,G1,21,institution,55,Mus. Cuming,False,Mus. Cuming,exact,3780,3791,100.0
+8966937,modern_ocria-1,G1,22,taxon,57,BULIMUS GLABER,False,BULIMUS GLABER,exact,3797,3811,100.0
+8992408,modern_ocria-1,G1,0,person,4,H. A. Macpherson,False,H. A. Macpherson,exact,342,358,100.0
+8992408,modern_ocria-1,G1,1,vernacular,4,Hawfinch,False,Hawfinch,exact,422,430,100.0
+8992408,modern_ocria-1,G1,2,person,4,Charles A. Witchell,False,Charles A. Witchell,exact,503,522,100.0
+8992408,modern_ocria-1,G1,3,vernacular,4,Hawfinch,False,Hawfinch,exact,625,633,100.0
+8992408,modern_ocria-1,G1,4,person,4,H. A. Macpherson,False,H. A. Macpherson,exact,672,688,100.0
+8992408,modern_ocria-1,G1,5,vernacular,6,Chaffinch,False,Chaffinch,exact,845,854,100.0
+8992408,modern_ocria-1,G1,6,person,6,Alexander von Homeyer,False,Alexander von Homeyer,exact,921,942,100.0
+8992408,modern_ocria-1,G1,7,vernacular,6,cherry-kernel biter,False,cherry-kernel biter,exact,992,1011,100.0
+8992408,modern_ocria-1,G1,8,vernacular,8,Bullfinches,False,Bullfinches,exact,1145,1156,100.0
+8992408,modern_ocria-1,G1,9,vernacular,8,Grosbeaks,False,Grosbeaks,exact,1172,1181,100.0
+8992408,modern_ocria-1,G1,10,vernacular,8,Grosbeaks,False,Grosbeaks,exact,1210,1219,100.0
+8992408,modern_ocria-1,G1,11,person,8,Howard Saunders,False,Howard Saunders,exact,1289,1304,100.0
+8992408,modern_ocria-1,G1,12,vernacular,8,Finches,False,Finches,exact,1363,1370,100.0
+8992408,modern_ocria-1,G1,13,vernacular,8,Buntings,False,Buntings,exact,1379,1387,100.0
+8992408,modern_ocria-1,G1,14,vernacular,10,Finches,False,Finches,exact,1557,1564,100.0
+8992408,modern_ocria-1,G1,15,taxon,10,Fringilla,False,Fringilla,exact,1600,1609,100.0
+8992408,modern_ocria-1,G1,16,vernacular,10,Buntings,False,Buntings,exact,1645,1653,100.0
+8992408,modern_ocria-1,G1,17,taxon,10,Fringilla,False,Fringilla,exact,1708,1717,100.0
+8992408,modern_ocria-1,G1,18,taxon,10,Passer,False,Passer,exact,1739,1745,100.0
+8992408,modern_ocria-1,G1,19,taxon,10,Emberizinae,False,Emberizinae,exact,1808,1819,100.0
+8992644,modern_ocria-1,G1,0,vernacular,4,Willow-Warbler,False,Willow-Warbler,exact,106,120,100.0
+8992644,modern_ocria-1,G1,1,locality,4,Shetlands,False,Shetlands,exact,169,178,100.0
+8992644,modern_ocria-1,G1,2,date,4,"May, 1901",False,"May, 1901",exact,182,191,100.0
+8992644,modern_ocria-1,G1,3,vernacular,5,Wood-Warbler,False,Wood-Warbler,exact,197,209,100.0
+8992644,modern_ocria-1,G1,4,locality,5,Isle of Man,False,Isle of Man,exact,227,238,100.0
+8992644,modern_ocria-1,G1,5,date,5,May 1901 and 1905,False,May 1901 and 1905,exact,243,260,100.0
+8992644,modern_ocria-1,G1,6,taxon,9,TURDIDÆ,False,TURDIDÆ,exact,280,287,100.0
+8992644,modern_ocria-1,G1,7,taxon,9,SYLVINÆ,False,SYLVINÆ,exact,303,310,100.0
+8992644,modern_ocria-1,G1,8,vernacular,11,RUFOUS WARBLER,False,RUFOUS WARBLER,exact,321,335,100.0
+8992644,modern_ocria-1,G1,9,taxon,13,Aedon galactodes,False,Aedon galactodes,exact,339,355,100.0
+8992644,modern_ocria-1,G1,10,person,13,TEMM.,False,TEMM.,exact,358,363,100.0
+8992644,modern_ocria-1,G1,11,locality,15,Sussex,False,Sussex,exact,403,409,100.0
+8992644,modern_ocria-1,G1,12,locality,15,Devon,False,Devon,exact,414,419,100.0
+8992644,modern_ocria-1,G1,13,taxon,19,TURDIDÆ,False,TURDIDÆ,exact,453,460,100.0
+8992644,modern_ocria-1,G1,14,taxon,19,SYLVINÆ,False,SYLVINÆ,exact,476,483,100.0
+8992644,modern_ocria-1,G1,15,vernacular,21,GREY-BACKED WARBLER,False,GREY-BACKED WARBLER,exact,494,513,100.0
+8992644,modern_ocria-1,G1,16,taxon,23,Aedon familiaris,False,Aedon familiaris,exact,517,533,100.0
+8992644,modern_ocria-1,G1,17,locality,25,"Hythe, Kent",False,"Hythe, Kent",exact,560,571,100.0
+8992644,modern_ocria-1,G1,18,date,25,"July 15th, 1907",False,"July 15th, 1907",exact,576,591,100.0
+8992644,modern_ocria-1,G1,19,taxon,29,TURDIDÆ,False,TURDIDÆ,exact,611,618,100.0
+8992644,modern_ocria-1,G1,20,taxon,29,SYLVINÆ,False,SYLVINÆ,exact,634,641,100.0
+8992644,modern_ocria-1,G1,21,vernacular,31,RADDE'S BUSH-WARBLER,False,RADDE'S BUSH-WARBLER,exact,648,668,100.0
+8992644,modern_ocria-1,G1,22,taxon,33,Lusciniola schwarzi,False,Lusciniola schwarzi,exact,672,691,100.0
+8992644,modern_ocria-1,G1,23,person,33,RADDE,False,RADDE,exact,694,699,100.0
+8992644,modern_ocria-1,G1,24,date,35,"October, 1898",False,"October, 1898",exact,733,746,100.0
+8992644,modern_ocria-1,G1,25,locality,35,Lincolnshire side of the Humber,False,Lincolnshire side of the Humber,exact,755,786,100.0
+8992644,modern_ocria-1,G1,26,person,35,Haigh,False,Haigh,exact,795,800,100.0
+8967282,modern_ocria-1,G1,0,person,4,Kiener,False,Kiener,exact,77,83,100.0
+8967282,modern_ocria-1,G1,1,person,4,Linnæus,False,Linnæus,exact,180,187,100.0
+8967282,modern_ocria-1,G1,2,taxon,4,T. cornea,False,T. cornea,exact,238,247,100.0
+8967282,modern_ocria-1,G1,3,person,4,Lamarck,False,Lamarck,exact,250,257,100.0
+8967282,modern_ocria-1,G1,4,person,4,Deshayes,False,Deshayes,exact,262,270,100.0
+8967282,modern_ocria-1,G1,5,taxon,4,T. unguolina,False,T. unguolina,exact,273,285,100.0
+8967282,modern_ocria-1,G1,6,institution,8,Mus. Cuming,False,Mus. Cuming,exact,375,386,100.0
+8967282,modern_ocria-1,G1,7,taxon,10,TURRITELLA DUPLICATA,False,TURRITELLA DUPLICATA,exact,392,412,100.0
+8967282,modern_ocria-1,G1,8,vernacular,12,DUPLICATE TURRITELLA,False,DUPLICATE TURRITELLA,exact,724,744,100.0
+8967282,modern_ocria-1,G1,9,person,14,LAMARCK,False,LAMARCK,exact,1098,1105,100.0
+8967282,modern_ocria-1,G1,10,person,14,Deshayes,False,Deshayes,exact,1127,1135,100.0
+8967282,modern_ocria-1,G1,11,taxon,15,Turbo duplicatus,False,Turbo duplicatus,exact,1162,1178,100.0
+8967282,modern_ocria-1,G1,12,person,15,Linnæus,False,Linnæus,exact,1181,1188,100.0
+8967282,modern_ocria-1,G1,13,taxon,16,Turbo acutangulus,False,Turbo acutangulus,exact,1202,1219,100.0
+8967282,modern_ocria-1,G1,14,person,16,Linnæus,False,Linnæus,exact,1222,1229,100.0
+8967282,modern_ocria-1,G1,15,taxon,17,Turbo replicatus,False,Turbo replicatus,exact,1247,1263,100.0
+8967282,modern_ocria-1,G1,16,person,17,Linnæus,False,Linnæus,exact,1266,1273,100.0
+8967282,modern_ocria-1,G1,17,locality,18,Eastern Seas,False,Eastern Seas,exact,1282,1294,100.0
+8967282,modern_ocria-1,G1,18,taxon,20,Turbo acutangulus,False,Turbo acutangulus,exact,1302,1319,100.0
+8967282,modern_ocria-1,G1,19,person,20,Linnæus,False,Linnæus,exact,1324,1331,100.0
+8967282,modern_ocria-1,G1,20,taxon,20,Turbo duplicatus,False,Turbo duplicatus,exact,1359,1375,100.0
+8967282,modern_ocria-1,G1,21,institution,20,Linnæan collection,False,Linnæan collection,exact,1438,1456,100.0
+8967282,modern_ocria-1,G1,22,person,20,Deshayes,False,Deshayes,exact,1493,1501,100.0
+8967282,modern_ocria-1,G1,23,person,20,Kiener,False,Kiener,exact,1541,1547,100.0
+8967282,modern_ocria-1,G1,24,taxon,22,Turritella duplicata,False,Turritella duplicata,exact,1634,1654,100.0
+8967282,modern_ocria-1,G1,25,person,22,Linnæus,False,Linnæus,exact,1898,1905,100.0
+8967282,modern_ocria-1,G1,26,taxon,22,Turbo acutangulus,False,Turbo acutangulus,exact,1909,1926,100.0
+8967282,modern_ocria-1,G1,27,institution,26,Mus. Cuming,False,Mus. Cuming,exact,2138,2149,100.0
+8967282,modern_ocria-1,G1,28,taxon,28,TURRITELLA TEREBRA,False,TURRITELLA TEREBRA,exact,2155,2173,100.0
+8967282,modern_ocria-1,G1,29,vernacular,30,AUGUR TURRITELLA,False,AUGUR TURRITELLA,exact,2390,2406,100.0
+8967282,modern_ocria-1,G1,30,person,32,LAMARCK,False,LAMARCK,exact,2616,2623,100.0
+8967282,modern_ocria-1,G1,31,person,32,Deshayes,False,Deshayes,exact,2645,2653,100.0
+8967282,modern_ocria-1,G1,32,taxon,33,Turbo terebra,False,Turbo terebra,exact,2680,2693,100.0
+8967282,modern_ocria-1,G1,33,person,33,Linnæus,False,Linnæus,exact,2696,2703,100.0
+8967282,modern_ocria-1,G1,34,taxon,34,Turritella Archimedis,False,Turritella Archimedis,exact,2741,2762,100.0
+8967282,modern_ocria-1,G1,35,person,34,Dillwyn,False,Dillwyn,exact,2765,2772,100.0
+8967282,modern_ocria-1,G1,36,person,34,Mawe,False,Mawe,exact,2774,2778,100.0
+8967282,modern_ocria-1,G1,37,locality,35,Philippine Islands,False,Philippine Islands,exact,2787,2805,100.0
+8967282,modern_ocria-1,G1,38,person,35,Cuming,False,Cuming,exact,2807,2813,100.0
+8967282,modern_ocria-1,G1,39,person,37,Martyn,False,Martyn,exact,2895,2901,100.0
+8967282,modern_ocria-1,G1,40,person,37,Cuming,False,Cuming,exact,3232,3238,100.0
+8967282,modern_ocria-1,G1,41,locality,37,Island of Negros,False,Island of Negros,exact,3272,3288,100.0
+8967282,modern_ocria-1,G1,42,locality,37,Philippines,False,Philippines,exact,3301,3312,100.0
+8967282,modern_ocria-1,G1,43,taxon,37,T. terebra,False,T. terebra,exact,3319,3329,100.0
+8967282,modern_ocria-1,G1,44,taxon,37,T. Linnei,False,T. Linnei,exact,3379,3388,100.0
+8967282,modern_ocria-1,G1,45,taxon,37,ungulinus,False,ungulinus,exact,3395,3404,100.0
+8967282,modern_ocria-1,G1,46,person,37,Deshayes,False,Deshayes,exact,3407,3415,100.0
+8967282,modern_ocria-1,G1,47,taxon,37,T. communis,False,T. communis,exact,3418,3429,100.0
+8967282,modern_ocria-1,G1,48,person,37,Philippi,False,Philippi,exact,3432,3440,100.0
+8967282,modern_ocria-1,G1,49,taxon,37,T. cornea,False,T. cornea,exact,3450,3459,100.0
+8967282,modern_ocria-1,G1,50,person,37,Lamarck,False,Lamarck,exact,3464,3471,100.0
+8967282,modern_ocria-1,G1,51,institution,41,Mus. Cuming,False,Mus. Cuming,exact,3497,3508,100.0
+8967282,modern_ocria-1,G1,52,taxon,43,TURRITELLA ATTENUATA,False,TURRITELLA ATTENUATA,exact,3514,3534,100.0
+8967282,modern_ocria-1,G1,53,vernacular,45,ATTENUATED TURRITELLA,False,ATTENUATED TURRITELLA,exact,3794,3815,100.0
+8967282,modern_ocria-1,G1,54,taxon,47,Turritella acutangula,False,Turritella acutangula,exact,4087,4108,100.0
+8967282,modern_ocria-1,G1,55,person,47,Deshayes,False,Deshayes,exact,4111,4119,100.0
+8967282,modern_ocria-1,G1,56,taxon,47,Turbo acutangulus,False,Turbo acutangulus,exact,4160,4177,100.0
+8967282,modern_ocria-1,G1,57,person,47,Linn.,False,Linn.,exact,4180,4185,100.0
+8967282,modern_ocria-1,G1,58,person,50,Linnæus,False,Linnæus,exact,4237,4244,100.0
+8967282,modern_ocria-1,G1,59,taxon,50,Turbo acutangulus,False,Turbo acutangulus,exact,4264,4281,100.0
+8967282,modern_ocria-1,G1,60,taxon,50,T. duplicatus,False,T. duplicatus,exact,4338,4351,100.0
+8966930,modern_ocria-1,G1,0,institution,8,Mus. Cuming,False,Mus. Cuming,exact,224,235,100.0
+8966930,modern_ocria-1,G1,1,taxon,10,BULIMUS OBTUSATUS,False,BULIMUS OBTUSATUS,exact,241,258,100.0
+8966930,modern_ocria-1,G1,2,vernacular,12,BLUNTED BULIMUS,False,BLUNTED BULIMUS,exact,569,584,100.0
+8966930,modern_ocria-1,G1,3,person,14,PFEIFFER,False,PFEIFFER,exact,935,943,100.0
+8966930,modern_ocria-1,G1,4,taxon,15,Helix obtusata,False,Helix obtusata,exact,970,984,100.0
+8966930,modern_ocria-1,G1,5,person,15,Gmelin,False,Gmelin,exact,987,993,100.0
+8966930,modern_ocria-1,G1,6,taxon,16,Bulimus calcareus,False,Bulimus calcareus,exact,996,1013,100.0
+8966930,modern_ocria-1,G1,7,person,16,Bruguière,False,Bruguière,exact,1016,1025,100.0
+8966930,modern_ocria-1,G1,8,person,16,Lamarck,False,Lamarck,exact,1027,1034,100.0
+8966930,modern_ocria-1,G1,9,person,16,Deshayes,False,Deshayes,exact,1036,1044,100.0
+8966930,modern_ocria-1,G1,10,locality,17,Madagascar,False,Madagascar,exact,1053,1063,100.0
+8966930,modern_ocria-1,G1,11,person,17,Beck,False,Beck,exact,1065,1069,100.0
+8966930,modern_ocria-1,G1,12,person,19,Lamarck,False,Lamarck,exact,1101,1108,100.0
+8966930,modern_ocria-1,G1,13,taxon,19,Helix calcarea,False,Helix calcarea,exact,1166,1180,100.0
+8966930,modern_ocria-1,G1,14,person,19,Born,False,Born,exact,1185,1189,100.0
+8966930,modern_ocria-1,G1,15,institution,23,Mus. Cuming,False,Mus. Cuming,exact,1332,1343,100.0
+8966930,modern_ocria-1,G1,16,taxon,25,BULIMUS CLAVATOR,False,BULIMUS CLAVATOR,exact,1349,1365,100.0
+8966930,modern_ocria-1,G1,17,vernacular,27,CLUB-BEARER BULIMUS,False,CLUB-BEARER BULIMUS,exact,1653,1672,100.0
+8966930,modern_ocria-1,G1,18,person,29,PETIT,False,PETIT,exact,1984,1989,100.0
+8966930,modern_ocria-1,G1,19,locality,30,Madagascar,False,Madagascar,exact,2030,2040,100.0
+8966790,modern_ocria-1,G1,0,institution,8,Mus. Cuming,False,Mus. Cuming,exact,223,234,100.0
+8966790,modern_ocria-1,G1,1,taxon,10,BULIMUS CHILENSIS,False,BULIMUS CHILENSIS,exact,240,257,100.0
+8966790,modern_ocria-1,G1,2,vernacular,12,CHILI BULIMUS,False,CHILI BULIMUS,exact,503,516,100.0
+8966790,modern_ocria-1,G1,3,person,14,LESSON,False,LESSON,exact,753,759,100.0
+8966790,modern_ocria-1,G1,4,taxon,16,Bulimus granulosus,False,Bulimus granulosus,exact,799,817,100.0
+8966790,modern_ocria-1,G1,5,person,16,Broderip,False,Broderip,exact,820,828,100.0
+8966790,modern_ocria-1,G1,6,locality,18,Valparaiso,False,Valparaiso,exact,838,848,100.0
+8966790,modern_ocria-1,G1,7,locality,18,"Concepcion, Chili",False,"Concepcion, Chili",exact,853,870,100.0
+8966790,modern_ocria-1,G1,8,person,18,Cuming,False,Cuming,exact,872,878,100.0
+8966790,modern_ocria-1,G1,9,locality,20,mountains of Concepcion,False,mountains of Concepcion,exact,1112,1135,100.0
+8966790,modern_ocria-1,G1,10,locality,20,Valparaiso,False,Valparaiso,exact,1190,1200,100.0
+8992647,modern_ocria-1,G1,0,taxon,4,MOTACILLIDÆ,False,MOTACILLIDÆ,exact,88,99,100.0
+8992647,modern_ocria-1,G1,1,vernacular,6,BLACK-HEADED WAGTAIL,False,BLACK-HEADED WAGTAIL,exact,110,130,100.0
+8992647,modern_ocria-1,G1,2,taxon,8,Motacilla melanoccephala,False,Motacilla melanoccephala,exact,134,158,100.0
+8992647,modern_ocria-1,G1,3,person,8,LIGHT.,False,LIGHT.,exact,161,167,100.0
+8992647,modern_ocria-1,G1,4,locality,10,Willingdon,False,Willingdon,exact,190,200,100.0
+8992647,modern_ocria-1,G1,5,date,10,"May 13th, 1906",False,"May 13th, 1906",exact,205,219,100.0
+8992647,modern_ocria-1,G1,6,taxon,10,M. flava,False,M. flava,exact,243,251,100.0
+8992647,modern_ocria-1,G1,7,taxon,14,MOTACILLIDÆ,False,MOTACILLIDÆ,exact,296,307,100.0
+8992647,modern_ocria-1,G1,8,vernacular,16,SYKES' WAGTAIL,False,SYKES' WAGTAIL,exact,314,328,100.0
+8992647,modern_ocria-1,G1,9,taxon,18,Motacilla beema,False,Motacilla beema,exact,332,347,100.0
+8992647,modern_ocria-1,G1,10,person,18,SYKES,False,SYKES,exact,350,355,100.0
+8992647,modern_ocria-1,G1,11,locality,20,"Rottingdean, Sussex",False,"Rottingdean, Sussex",exact,381,400,100.0
+8992647,modern_ocria-1,G1,12,date,20,"April 20th, 1898",False,"April 20th, 1898",exact,405,421,100.0
+8992647,modern_ocria-1,G1,13,taxon,24,MOTACILLIDÆ,False,MOTACILLIDÆ,exact,439,450,100.0
+8992647,modern_ocria-1,G1,14,vernacular,26,ASHY-HEADED WAGTAIL,False,ASHY-HEADED WAGTAIL,exact,461,480,100.0
+8992647,modern_ocria-1,G1,15,taxon,28,Motacilla cinereocapilla,False,Motacilla cinereocapilla,exact,484,508,100.0
+8992647,modern_ocria-1,G1,16,person,28,SAVI,False,SAVI,exact,511,515,100.0
+8992647,modern_ocria-1,G1,17,locality,30,Penzance,False,Penzance,exact,576,584,100.0
+8992647,modern_ocria-1,G1,18,locality,30,"Sheringham, Norfolk",False,"Sheringham, Norfolk",exact,602,621,100.0
+8992647,modern_ocria-1,G1,19,date,30,1842,False,1842,exact,632,636,100.0
+8992647,modern_ocria-1,G1,20,taxon,32,M. flava,False,M. flava,exact,730,738,100.0

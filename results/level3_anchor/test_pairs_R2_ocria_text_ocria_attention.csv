@@ -1,0 +1,353 @@
+page_id,field,value,box_status,gold_key,on_ambiguous,iou,n_boxes,route
+8966790,taxon,BULIMUS CHILENSIS,boxed,"(8966790, 189, 206, 'taxon')",False,0.0018981335020563112,2,R2_ocria_text_ocria_attention
+8966790,taxon,Bulimus granulosus,boxed,"(8966790, 739, 757, 'taxon')",False,0.3426912828321279,1,R2_ocria_text_ocria_attention
+8966790,person,LESSON,boxed,"(8966790, 697, 703, 'person')",False,0.012206286237412267,1,R2_ocria_text_ocria_attention
+8966790,person,Broderip,boxed,"(8966790, 759, 767, 'person')",False,0.10137149672033392,1,R2_ocria_text_ocria_attention
+8966790,person,Cuming,boxed,"(8966790, 809, 815, 'person')",False,0.10395010395010396,1,R2_ocria_text_ocria_attention
+8966790,locality,Valparaiso,boxed,"(8966790, 775, 785, 'locality')",False,0.00702000702000702,1,R2_ocria_text_ocria_attention
+8966790,locality,"Concepcion, Chili",boxed,,False,,1,R2_ocria_text_ocria_attention
+8966790,locality,mountains of Concepcion,boxed,,False,,1,R2_ocria_text_ocria_attention
+8966790,locality,Valparaiso,boxed,"(8966790, 1127, 1137, 'locality')",False,0.005226196308998857,1,R2_ocria_text_ocria_attention
+8966790,institution,Mus. Cuming,boxed,"(8966790, 174, 185, 'institution')",False,0.0739889705882353,2,R2_ocria_text_ocria_attention
+8966802,taxon,Pupa,boxed,,False,,1,R2_ocria_text_ocria_attention
+8966802,taxon,BULIMUS TURRITUS,boxed,"(8966802, 518, 534, 'taxon')",False,0.10071428571428571,1,R2_ocria_text_ocria_attention
+8966802,taxon,BULIMUS SCULPTURATUS,boxed,"(8966802, 1195, 1215, 'taxon')",False,0.4565845206006931,1,R2_ocria_text_ocria_attention
+8966802,taxon,B. rugiferus,boxed,"(8966802, 1870, 1882, 'taxon')",False,0.1686602870813397,1,R2_ocria_text_ocria_attention
+8966802,taxon,Darwinii,boxed,"(8966802, 1887, 1895, 'taxon')",False,0.11428571428571428,1,R2_ocria_text_ocria_attention
+8966802,taxon,BULIMUS CALVUS,boxed,"(8966802, 2058, 2072, 'taxon')",False,0.009121274409044193,2,R2_ocria_text_ocria_attention
+8966802,taxon,Achatinella,boxed,,False,,1,R2_ocria_text_ocria_attention
+8966802,taxon,BULIMUS PUSTULOSUS,boxed,"(8966802, 2697, 2715, 'taxon')",False,0.18476435134868097,1,R2_ocria_text_ocria_attention
+8966802,person,SOWERBY,boxed,"(8966802, 347, 354, 'person')",False,0.04552639898830224,1,R2_ocria_text_ocria_attention
+8966802,person,Cuming,boxed,"(8966802, 408, 414, 'person')",False,0.055822649572649576,1,R2_ocria_text_ocria_attention
+8966802,person,BRODERIP,boxed,"(8966802, 969, 977, 'person')",False,0.00047789725209080046,1,R2_ocria_text_ocria_attention
+8966802,person,Cuming,boxed,"(8966802, 1051, 1057, 'person')",False,0.009778357235984355,1,R2_ocria_text_ocria_attention
+8966802,person,PFEIFFER,boxed,"(8966802, 1710, 1718, 'person')",False,0.00041893590280687055,1,R2_ocria_text_ocria_attention
+8966802,person,Darwin,boxed,"(8966802, 1788, 1794, 'person')",False,0.003051571559353067,1,R2_ocria_text_ocria_attention
+8966802,person,SOWERBY,boxed,"(8966802, 2486, 2493, 'person')",False,0.023172905525846704,1,R2_ocria_text_ocria_attention
+8966802,person,Cuming,boxed,"(8966802, 2584, 2590, 'person')",False,0.11016949152542373,1,R2_ocria_text_ocria_attention
+8966802,person,BRODERIP,boxed,"(8966802, 3214, 3222, 'person')",False,0.004612343509773776,1,R2_ocria_text_ocria_attention
+8966802,person,Cuming,boxed,"(8966802, 3310, 3316, 'person')",False,0.10306917086578103,1,R2_ocria_text_ocria_attention
+8966802,locality,Gallapagos Islands,boxed,"(8966802, 388, 406, 'locality')",False,0.0016150484514535436,2,R2_ocria_text_ocria_attention
+8966802,locality,"Truxillo, Peru",boxed,"(8966802, 1016, 1030, 'locality')",False,0.010006901311249138,2,R2_ocria_text_ocria_attention
+8966802,locality,Gallapagos Islands,boxed,"(8966802, 1756, 1774, 'locality')",False,0.03660924040720438,2,R2_ocria_text_ocria_attention
+8966802,locality,"James' Island, Gallapagos",boxed,"(8966802, 2531, 2556, 'locality')",False,0.3214840714840715,1,R2_ocria_text_ocria_attention
+8966802,locality,"Huasco, Chili",boxed,"(8966802, 3261, 3274, 'locality')",False,0.40948275862068967,1,R2_ocria_text_ocria_attention
+8966802,institution,Mus. Cuming,boxed,"(8966802, 503, 514, 'institution')",False,0.5693031729163504,1,R2_ocria_text_ocria_attention
+8966802,institution,Mus. Cuming,boxed,"(8966802, 1180, 1191, 'institution')",False,0.05618131868131868,2,R2_ocria_text_ocria_attention
+8966802,institution,Mus. Cuming,boxed,"(8966802, 2043, 2054, 'institution')",False,0.5339506172839507,1,R2_ocria_text_ocria_attention
+8966802,institution,Mus. Cuming,boxed,"(8966802, 2682, 2693, 'institution')",False,0.5036286286286287,1,R2_ocria_text_ocria_attention
+8966930,taxon,BULIMUS OBTUSATUS,boxed,"(8966930, 187, 204, 'taxon')",False,0.5388696184452153,1,R2_ocria_text_ocria_attention
+8966930,taxon,Helix obtusata,boxed,"(8966930, 906, 920, 'taxon')",False,0.5950752393980848,1,R2_ocria_text_ocria_attention
+8966930,taxon,Bulimus calcareus,boxed,"(8966930, 930, 947, 'taxon')",False,0.6210021321961621,1,R2_ocria_text_ocria_attention
+8966930,taxon,Helix calcarea,boxed,"(8966930, 1098, 1112, 'taxon')",False,0.411214953271028,1,R2_ocria_text_ocria_attention
+8966930,taxon,BULIMUS CLAVATOR,boxed,"(8966930, 1266, 1282, 'taxon')",False,0.4951807228915663,1,R2_ocria_text_ocria_attention
+8966930,person,PFEIFFER,boxed,"(8966930, 875, 883, 'person')",False,0.22867513611615245,1,R2_ocria_text_ocria_attention
+8966930,person,Gmelin,boxed,"(8966930, 922, 928, 'person')",False,0.3180428134556575,1,R2_ocria_text_ocria_attention
+8966930,person,Bruguière,boxed,"(8966930, 949, 958, 'person')",False,0.1732484076433121,1,R2_ocria_text_ocria_attention
+8966930,person,Lamarck,boxed,"(8966930, 960, 967, 'person')",False,0.4080745341614907,1,R2_ocria_text_ocria_attention
+8966930,person,Deshayes,boxed,"(8966930, 969, 977, 'person')",False,0.1022270901788974,1,R2_ocria_text_ocria_attention
+8966930,person,Beck,boxed,"(8966930, 997, 1001, 'person')",False,0.28888888888888886,1,R2_ocria_text_ocria_attention
+8966930,person,Lamarck,boxed,"(8966930, 1033, 1040, 'person')",False,0.3477272727272727,1,R2_ocria_text_ocria_attention
+8966930,person,Born,boxed,"(8966930, 1116, 1120, 'person')",False,0.16870748299319727,1,R2_ocria_text_ocria_attention
+8966930,person,PETIT,boxed,"(8966930, 1893, 1898, 'person')",False,0.22263868065967016,1,R2_ocria_text_ocria_attention
+8966930,locality,Madagascar,boxed,"(8966930, 984, 994, 'locality')",False,0.2727272727272727,1,R2_ocria_text_ocria_attention
+8966930,locality,Madagascar,boxed,"(8966930, 1934, 1944, 'locality')",False,0.2017593643586833,1,R2_ocria_text_ocria_attention
+8966930,institution,Mus. Cuming,boxed,"(8966930, 172, 183, 'institution')",False,0.6050069541029207,1,R2_ocria_text_ocria_attention
+8966930,institution,Mus. Cuming,boxed,"(8966930, 1251, 1262, 'institution')",False,0.5192960402262727,1,R2_ocria_text_ocria_attention
+8966937,taxon,BULIMUS ROSEATUS,boxed,"(8966937, 65, 81, 'taxon')",False,0.3341673012074404,1,R2_ocria_text_ocria_attention
+8966937,taxon,B. oreades,boxed,"(8966937, 826, 836, 'taxon')",False,0.1502306171754887,1,R2_ocria_text_ocria_attention
+8966937,taxon,BULIMUS FERIATUS,boxed,"(8966937, 868, 884, 'taxon')",False,0.2814814814814815,1,R2_ocria_text_ocria_attention
+8966937,taxon,BULIMUS PERDIX,boxed,"(8966937, 1636, 1650, 'taxon')",False,0.31666666666666665,1,R2_ocria_text_ocria_attention
+8966937,taxon,B. perdix,boxed,"(8966937, 2698, 2707, 'taxon')",False,0.007154213036565978,2,R2_ocria_text_ocria_attention
+8966937,taxon,BULIMUS EURYOMPHALUS,boxed,"(8966937, 2888, 2908, 'taxon')",False,0.3575411207136883,1,R2_ocria_text_ocria_attention
+8966937,taxon,BULIMUS GLABER,boxed,"(8966937, 3672, 3686, 'taxon')",False,0.3620689655172414,1,R2_ocria_text_ocria_attention
+8966937,person,PFEIFFER,boxed,"(8966937, 2246, 2254, 'person')",False,0.13885209713024282,1,R2_ocria_text_ocria_attention
+8966937,person,Funck,boxed,"(8966937, 2298, 2303, 'person')",False,0.0922920892494929,1,R2_ocria_text_ocria_attention
+8966937,person,Dyson,boxed,"(8966937, 3572, 3577, 'person')",False,0.015789473684210527,1,R2_ocria_text_ocria_attention
+8966937,locality,Venezuela,boxed,"(8966937, 724, 733, 'locality')",False,0.6110868616324749,1,R2_ocria_text_ocria_attention
+8966937,locality,Venezuela,boxed,"(8966937, 1521, 1530, 'locality')",False,0.7612231620039037,1,R2_ocria_text_ocria_attention
+8966937,locality,New Granada,boxed,"(8966937, 2285, 2296, 'locality')",False,0.6028708133971292,1,R2_ocria_text_ocria_attention
+8966937,locality,Venezuela,boxed,"(8966937, 3561, 3570, 'locality')",False,0.1390728476821192,1,R2_ocria_text_ocria_attention
+8966937,institution,Mus. Cuming,boxed,"(8966937, 50, 61, 'institution')",False,0.13849765258215962,1,R2_ocria_text_ocria_attention
+8966937,institution,Mus. Cuming,boxed,"(8966937, 853, 864, 'institution')",False,0.4464555052790347,1,R2_ocria_text_ocria_attention
+8966937,institution,Mus. Cuming,boxed,"(8966937, 1621, 1632, 'institution')",False,0.5157894736842106,1,R2_ocria_text_ocria_attention
+8966937,institution,Mus. Cuming,boxed,"(8966937, 2873, 2884, 'institution')",False,0.2663750151901811,1,R2_ocria_text_ocria_attention
+8966937,institution,Mus. Cuming,boxed,"(8966937, 3657, 3668, 'institution')",False,0.21149289099526067,1,R2_ocria_text_ocria_attention
+8967281,taxon,TURRITELLA,boxed,"(8967281, 29, 39, 'taxon')",False,0.46415620641562066,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turritella,boxed,"(8967281, 683, 693, 'taxon')",False,0.3472389679286231,1,R2_ocria_text_ocria_attention
+8967281,taxon,Cerithium,boxed,"(8967281, 1159, 1168, 'taxon')",False,0.24324324324324326,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turritella,boxed,"(8967281, 1277, 1287, 'taxon')",False,0.21220159151193635,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turritella,boxed,"(8967281, 1741, 1751, 'taxon')",False,0.7440476190476191,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turbo acutangulus,boxed,"(8967281, 2433, 2450, 'taxon')",False,0.33129699248120303,1,R2_ocria_text_ocria_attention
+8967281,taxon,T. duplicatus,boxed,"(8967281, 2499, 2512, 'taxon')",False,0.1907790143084261,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turbo variegatus,boxed,"(8967281, 2586, 2604, 'taxon')",False,0.20544747081712061,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turbo imbricatus,boxed,"(8967281, 2726, 2742, 'taxon')",False,0.3727891156462585,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turbo ungulinus,boxed,"(8967281, 2812, 2827, 'taxon')",False,0.3599865425591567,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turritella fuscata,boxed,"(8967281, 2877, 2895, 'taxon')",False,0.07660033565092304,2,R2_ocria_text_ocria_attention
+8967281,taxon,Turbo terebra,boxed,"(8967281, 2917, 2930, 'taxon')",False,0.33116883116883117,1,R2_ocria_text_ocria_attention
+8967281,taxon,T. cornea,boxed,"(8967281, 3014, 3023, 'taxon')",False,0.11458885941644563,2,R2_ocria_text_ocria_attention
+8967281,taxon,Turritella brevialis,boxed,"(8967281, 3041, 3061, 'taxon')",False,0.3968253968253968,1,R2_ocria_text_ocria_attention
+8967281,taxon,MESALIA,boxed,"(8967281, 3167, 3174, 'taxon')",False,0.14796594134342478,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turritella lactea,boxed,"(8967281, 3206, 3223, 'taxon')",False,0.652542372881356,1,R2_ocria_text_ocria_attention
+8967281,taxon,EGLISIA,boxed,"(8967281, 3384, 3391, 'taxon')",False,0.13200992555831265,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turritella spirata,boxed,"(8967281, 3408, 3426, 'taxon')",False,0.5433070866141733,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turritellæ,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967281,taxon,T. cornea,boxed,"(8967281, 3663, 3672, 'taxon')",False,0.5923058878723904,1,R2_ocria_text_ocria_attention
+8967281,taxon,TURRITELLA UNGULINA,boxed,"(8967281, 4111, 4130, 'taxon')",False,0.09350649350649351,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turbo ungulinus,boxed,"(8967281, 4583, 4598, 'taxon')",False,0.6220362622036262,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turritella fuscata,boxed,"(8967281, 4643, 4661, 'taxon')",False,0.3497821350762527,1,R2_ocria_text_ocria_attention
+8967281,taxon,Turbo ungulinus,boxed,"(8967281, 4785, 4800, 'taxon')",False,0.6088847468157813,1,R2_ocria_text_ocria_attention
+8967281,taxon,T. fuscata,boxed,"(8967281, 4928, 4938, 'taxon')",False,0.17493796526054592,2,R2_ocria_text_ocria_attention
+8967281,taxon,Turritella,boxed,"(8967281, 5098, 5108, 'taxon')",False,0.3723021582733813,1,R2_ocria_text_ocria_attention
+8967281,person,Lamarck.,boxed,"(8967281, 41, 48, 'person')",False,0.1560798548094374,1,R2_ocria_text_ocria_attention
+8967281,person,Lamarck,boxed,"(8967281, 1836, 1843, 'person')",False,0.1669211195928753,1,R2_ocria_text_ocria_attention
+8967281,person,Kiener,boxed,"(8967281, 1893, 1899, 'person')",False,0.6551724137931034,1,R2_ocria_text_ocria_attention
+8967281,person,Cuming,boxed,"(8967281, 1974, 1980, 'person')",False,0.2033898305084746,1,R2_ocria_text_ocria_attention
+8967281,person,Metcalfe,boxed,"(8967281, 1986, 1994, 'person')",False,0.004357298474945534,1,R2_ocria_text_ocria_attention
+8967281,person,Hanley,boxed,"(8967281, 2000, 2006, 'person')",False,0.11160714285714286,1,R2_ocria_text_ocria_attention
+8967281,person,Edward Belcher,boxed,"(8967281, 2013, 2027, 'person')",False,0.3830213903743315,1,R2_ocria_text_ocria_attention
+8967281,person,Lamarck,boxed,"(8967281, 2276, 2283, 'person')",False,0.1588089330024814,1,R2_ocria_text_ocria_attention
+8967281,person,Deshayes,boxed,"(8967281, 2285, 2293, 'person')",False,0.14199273900766438,1,R2_ocria_text_ocria_attention
+8967281,person,Kiener,boxed,"(8967281, 2298, 2304, 'person')",False,0.14016872160934457,1,R2_ocria_text_ocria_attention
+8967281,person,Linnaeus,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967281,person,Deshayes,boxed,"(8967281, 2553, 2561, 'person')",False,0.013157894736842105,1,R2_ocria_text_ocria_attention
+8967281,person,Linnaeus,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967281,person,Lamarck,boxed,"(8967281, 2867, 2874, 'person')",False,0.0,1,R2_ocria_text_ocria_attention
+8967281,person,Linn.,boxed,"(8967281, 2932, 2937, 'person')",False,0.13749454386730686,1,R2_ocria_text_ocria_attention
+8967281,person,Montagu,boxed,"(8967281, 2981, 2988, 'person')",False,0.1514680147773673,1,R2_ocria_text_ocria_attention
+8967281,person,Lamarck,boxed,"(8967281, 3027, 3034, 'person')",False,0.15821501014198783,1,R2_ocria_text_ocria_attention
+8967281,person,Lamarck,boxed,"(8967281, 3065, 3072, 'person')",False,0.1579362990260595,1,R2_ocria_text_ocria_attention
+8967281,person,Adanson,boxed,"(8967281, 3085, 3092, 'person')",False,0.006488240064882401,1,R2_ocria_text_ocria_attention
+8967281,person,Gray,boxed,"(8967281, 3146, 3150, 'person')",False,0.13580246913580246,1,R2_ocria_text_ocria_attention
+8967281,person,Møller,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967281,person,Gray,boxed,"(8967281, 3342, 3346, 'person')",False,0.12950450450450451,1,R2_ocria_text_ocria_attention
+8967281,person,Cuming,boxed,"(8967281, 3507, 3513, 'person')",False,0.16091954022988506,1,R2_ocria_text_ocria_attention
+8967281,person,M'Andrew,boxed,"(8967281, 3730, 3738, 'person')",False,0.19019061897622616,1,R2_ocria_text_ocria_attention
+8967281,person,Linnaeus,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967281,person,Lamarck,boxed,"(8967281, 4663, 4670, 'person')",False,0.5888943010228933,1,R2_ocria_text_ocria_attention
+8967281,person,Linnaeus,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967281,person,Hanley,boxed,"(8967281, 4881, 4887, 'person')",False,0.21312741312741312,1,R2_ocria_text_ocria_attention
+8967281,person,Lamarck,boxed,"(8967281, 4918, 4925, 'person')",False,0.0,1,R2_ocria_text_ocria_attention
+8967281,person,Pulteney,boxed,"(8967281, 5020, 5028, 'person')",False,0.2597623089983022,1,R2_ocria_text_ocria_attention
+8967281,person,Deshayes,boxed,"(8967281, 5046, 5054, 'person')",False,0.010158730158730159,1,R2_ocria_text_ocria_attention
+8967281,locality,Paris,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967281,locality,Philippine Islands,boxed,"(8967281, 3528, 3546, 'locality')",False,0.12993886303494845,1,R2_ocria_text_ocria_attention
+8967281,locality,Shetland Islands,boxed,"(8967281, 3706, 3722, 'locality')",False,0.18305661983822905,1,R2_ocria_text_ocria_attention
+8967281,locality,Mediterranean,boxed,"(8967281, 3910, 3923, 'locality')",False,0.19384902143522834,1,R2_ocria_text_ocria_attention
+8967281,locality,Eastern Seas,boxed,"(8967281, 3957, 3969, 'locality')",False,0.3132183908045977,1,R2_ocria_text_ocria_attention
+8967281,locality,shores of Central America,boxed,"(8967281, 3978, 4003, 'locality')",False,0.5555555555555556,1,R2_ocria_text_ocria_attention
+8967281,locality,New Zealand,boxed,"(8967281, 4036, 4047, 'locality')",False,0.5987394957983193,1,R2_ocria_text_ocria_attention
+8967281,locality,Australia,boxed,"(8967281, 4049, 4058, 'locality')",False,0.008417508417508417,1,R2_ocria_text_ocria_attention
+8967281,locality,Van Dieman's Land,boxed,"(8967281, 4064, 4081, 'locality')",False,0.6812819709781814,1,R2_ocria_text_ocria_attention
+8967281,locality,"Senegal, Mouth of the Gambia, West Africa",boxed,,False,,1,R2_ocria_text_ocria_attention
+8967281,locality,Seas of Europe,boxed,"(8967281, 4954, 4968, 'locality')",False,0.006666666666666667,2,R2_ocria_text_ocria_attention
+8967281,locality,Mediterranean,boxed,"(8967281, 5131, 5144, 'locality')",False,0.18396226415094338,1,R2_ocria_text_ocria_attention
+8967281,institution,British Museum,boxed,"(8967281, 2033, 2047, 'institution')",False,0.39809236947791166,1,R2_ocria_text_ocria_attention
+8967281,institution,Banksian Collection,boxed,"(8967281, 2057, 2076, 'institution')",False,0.4097262667443215,1,R2_ocria_text_ocria_attention
+8967281,institution,Linnaean Society,boxed,,False,,2,R2_ocria_text_ocria_attention
+8967281,institution,Linnaean Society of London,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967281,institution,Cumingian collection,boxed,"(8967281, 3278, 3298, 'institution')",False,0.2140735852169609,1,R2_ocria_text_ocria_attention
+8967281,institution,Mus. Cuming,boxed,"(8967281, 4096, 4107, 'institution')",False,0.5329403606102635,1,R2_ocria_text_ocria_attention
+8967281,institution,Linnaean Society of London,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967282,taxon,T. cornea,boxed,"(8967282, 198, 207, 'taxon')",False,0.4115846479868142,1,R2_ocria_text_ocria_attention
+8967282,taxon,T. unguolina,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967282,taxon,TURRITELLA DUPLICATA,boxed,"(8967282, 335, 355, 'taxon')",False,0.37741852265887005,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turbo duplicatus,boxed,"(8967282, 1104, 1120, 'taxon')",False,0.48600174978127736,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turbo acutangulus,boxed,"(8967282, 1142, 1159, 'taxon')",False,0.3287027978869106,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turbo replicatus,boxed,"(8967282, 1185, 1201, 'taxon')",False,0.6150027578599007,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turbo acutangulus,boxed,"(8967282, 1237, 1254, 'taxon')",False,0.32992930086410055,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turbo duplicatus,boxed,"(8967282, 1292, 1308, 'taxon')",False,0.4560687432867884,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turritella duplicata,boxed,"(8967282, 1565, 1585, 'taxon')",False,0.5710165825522711,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turbo acutangulus,boxed,"(8967282, 1838, 1855, 'taxon')",False,0.2662037037037037,1,R2_ocria_text_ocria_attention
+8967282,taxon,TURRITELLA TEREBRA,boxed,"(8967282, 2069, 2087, 'taxon')",False,0.3405879027699265,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turbo terebra,boxed,"(8967282, 2587, 2600, 'taxon')",False,0.4112071368831893,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turritella Archimedis,boxed,"(8967282, 2646, 2667, 'taxon')",False,0.4989672977624785,1,R2_ocria_text_ocria_attention
+8967282,taxon,T. terebra,boxed,"(8967282, 3216, 3226, 'taxon')",False,0.4459140292867265,1,R2_ocria_text_ocria_attention
+8967282,taxon,T. Linnei,boxed,"(8967282, 3274, 3283, 'taxon')",False,0.42355889724310775,1,R2_ocria_text_ocria_attention
+8967282,taxon,ungulinus,boxed,"(8967282, 3288, 3297, 'taxon')",False,0.32242063492063494,1,R2_ocria_text_ocria_attention
+8967282,taxon,T. communis,boxed,"(8967282, 3309, 3320, 'taxon')",False,0.702247191011236,1,R2_ocria_text_ocria_attention
+8967282,taxon,T. cornea,boxed,"(8967282, 3339, 3348, 'taxon')",False,0.8166969147005445,1,R2_ocria_text_ocria_attention
+8967282,taxon,TURRITELLA ATTENUATA,boxed,"(8967282, 3389, 3409, 'taxon')",False,0.46011754827875734,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turritella acutangula,boxed,"(8967282, 3956, 3977, 'taxon')",False,0.4786929559548418,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turbo acutangulus,boxed,"(8967282, 4027, 4044, 'taxon')",False,0.5985754985754985,1,R2_ocria_text_ocria_attention
+8967282,taxon,Turbo acutangulus,boxed,"(8967282, 4126, 4143, 'taxon')",False,0.35209373799462157,1,R2_ocria_text_ocria_attention
+8967282,taxon,T. duplicatus,boxed,"(8967282, 4198, 4211, 'taxon')",False,0.6113769271664008,1,R2_ocria_text_ocria_attention
+8967282,person,Kiener,boxed,"(8967282, 38, 44, 'person')",False,0.20819563780568406,1,R2_ocria_text_ocria_attention
+8967282,person,Linnæus,boxed,"(8967282, 141, 148, 'person')",False,0.0,1,R2_ocria_text_ocria_attention
+8967282,person,Lamarck,boxed,"(8967282, 209, 216, 'person')",False,0.3099756690997567,1,R2_ocria_text_ocria_attention
+8967282,person,Deshayes,boxed,"(8967282, 221, 229, 'person')",False,0.006312882225290984,1,R2_ocria_text_ocria_attention
+8967282,person,LAMARCK,boxed,"(8967282, 1042, 1049, 'person')",False,0.16887417218543047,1,R2_ocria_text_ocria_attention
+8967282,person,Deshayes,boxed,"(8967282, 1069, 1077, 'person')",False,0.2597921662669864,1,R2_ocria_text_ocria_attention
+8967282,person,Linnæus,boxed,"(8967282, 1122, 1129, 'person')",False,0.3023255813953488,1,R2_ocria_text_ocria_attention
+8967282,person,Linnæus,boxed,"(8967282, 1161, 1168, 'person')",False,0.20101577118417535,1,R2_ocria_text_ocria_attention
+8967282,person,Linnæus,boxed,"(8967282, 1203, 1210, 'person')",False,0.17767833640431693,1,R2_ocria_text_ocria_attention
+8967282,person,Linnæus,boxed,"(8967282, 1258, 1265, 'person')",False,0.2020671834625323,1,R2_ocria_text_ocria_attention
+8967282,person,Deshayes,boxed,"(8967282, 1425, 1433, 'person')",False,0.006191950464396285,1,R2_ocria_text_ocria_attention
+8967282,person,Kiener,boxed,"(8967282, 1472, 1478, 'person')",False,0.23382045929018788,1,R2_ocria_text_ocria_attention
+8967282,person,Linnæus,boxed,"(8967282, 1828, 1835, 'person')",False,0.0,1,R2_ocria_text_ocria_attention
+8967282,person,LAMARCK,boxed,"(8967282, 2525, 2532, 'person')",False,0.20963690340260333,1,R2_ocria_text_ocria_attention
+8967282,person,Deshayes,boxed,"(8967282, 2552, 2560, 'person')",False,0.2401533635413036,1,R2_ocria_text_ocria_attention
+8967282,person,Linnæus,boxed,"(8967282, 2602, 2609, 'person')",False,0.17028892866274611,1,R2_ocria_text_ocria_attention
+8967282,person,Dillwyn,boxed,"(8967282, 2669, 2676, 'person')",False,0.23780487804878048,1,R2_ocria_text_ocria_attention
+8967282,person,Mawe,boxed,"(8967282, 2678, 2682, 'person')",False,0.15886524822695036,1,R2_ocria_text_ocria_attention
+8967282,person,Cuming,boxed,"(8967282, 2710, 2716, 'person')",False,0.13349613349613348,1,R2_ocria_text_ocria_attention
+8967282,person,Martyn,boxed,"(8967282, 2797, 2803, 'person')",False,0.14215445154943435,1,R2_ocria_text_ocria_attention
+8967282,person,Cuming,boxed,"(8967282, 3131, 3137, 'person')",False,0.15657894736842104,1,R2_ocria_text_ocria_attention
+8967282,person,Deshayes,boxed,"(8967282, 3299, 3307, 'person')",False,0.16736842105263158,1,R2_ocria_text_ocria_attention
+8967282,person,Philippi,boxed,"(8967282, 3322, 3330, 'person')",False,0.26634635471067475,1,R2_ocria_text_ocria_attention
+8967282,person,Lamarck,boxed,"(8967282, 3352, 3359, 'person')",False,0.3282828282828283,1,R2_ocria_text_ocria_attention
+8967282,person,Deshayes,boxed,"(8967282, 3979, 3987, 'person')",False,0.24214755295836377,1,R2_ocria_text_ocria_attention
+8967282,person,Linn.,boxed,"(8967282, 4046, 4051, 'person')",False,0.2359125315391085,1,R2_ocria_text_ocria_attention
+8967282,person,Linnæus,boxed,"(8967282, 4098, 4105, 'person')",False,0.1909814323607427,1,R2_ocria_text_ocria_attention
+8967282,locality,Eastern Seas,boxed,"(8967282, 1218, 1230, 'locality')",False,0.6631299734748011,1,R2_ocria_text_ocria_attention
+8967282,locality,Philippine Islands,boxed,"(8967282, 2690, 2708, 'locality')",False,0.14064748201438848,1,R2_ocria_text_ocria_attention
+8967282,locality,Island of Negros,boxed,"(8967282, 3170, 3186, 'locality')",False,0.6019377868434472,1,R2_ocria_text_ocria_attention
+8967282,locality,Philippines,boxed,"(8967282, 3199, 3210, 'locality')",False,0.27634730538922153,1,R2_ocria_text_ocria_attention
+8967282,institution,Mus. Cuming,boxed,"(8967282, 320, 331, 'institution')",False,0.4623882820258193,1,R2_ocria_text_ocria_attention
+8967282,institution,Linnæan collection,boxed,"(8967282, 1370, 1388, 'institution')",False,0.4089163822525597,1,R2_ocria_text_ocria_attention
+8967282,institution,Mus. Cuming,boxed,"(8967282, 2054, 2065, 'institution')",False,0.5272815065185901,1,R2_ocria_text_ocria_attention
+8967282,institution,Mus. Cuming,boxed,"(8967282, 3374, 3385, 'institution')",False,0.5658319421257652,1,R2_ocria_text_ocria_attention
+8967290,taxon,T. lentiginosa,boxed,"(8967290, 377, 391, 'taxon')",False,0.43781094527363185,1,R2_ocria_text_ocria_attention
+8967290,taxon,T. goniostoma,boxed,"(8967290, 534, 547, 'taxon')",False,0.20192307692307693,1,R2_ocria_text_ocria_attention
+8967290,taxon,T. lentiginosa,boxed,"(8967290, 747, 761, 'taxon')",False,0.6177760063770427,1,R2_ocria_text_ocria_attention
+8967333,taxon,C A S S I D A R I A,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967333,person,Landsborough,boxed,"(8967333, 312, 324, 'person')",False,0.2851851851851852,1,R2_ocria_text_ocria_attention
+8967345,taxon,E B U R N A,boxed,,False,,1,R2_ocria_text_ocria_attention
+8967345,person,Crabbe,boxed,"(8967345, 240, 246, 'person')",False,0.25,1,R2_ocria_text_ocria_attention
+8992328,taxon,Lanius collurio,boxed,"(8992328, 2213, 2228, 'taxon')",False,0.7540106951871658,1,R2_ocria_text_ocria_attention
+8992328,person,Mathias Rausch,boxed,"(8992328, 2046, 2060, 'person')",False,0.9529599195036056,2,R2_ocria_text_ocria_attention
+8992328,person,H. A. Macpherson,boxed,"(8992328, 2869, 2885, 'person')",False,0.9393939393939394,1,R2_ocria_text_ocria_attention
+8992328,locality,Kent,boxed,"(8992328, 412, 416, 'locality')",False,0.47115384615384615,1,R2_ocria_text_ocria_attention
+8992328,locality,Maidstone,boxed,"(8992328, 915, 924, 'locality')",False,0.6161666253409372,1,R2_ocria_text_ocria_attention
+8992328,locality,Europe,boxed,"(8992328, 2367, 2373, 'locality')",False,0.899135446685879,1,R2_ocria_text_ocria_attention
+8992379,taxon,M. minuta,boxed,"(8992379, 1839, 1848, 'taxon')",False,0.33824613117170227,1,R2_ocria_text_ocria_attention
+8992379,taxon,M. leucura,boxed,"(8992379, 1906, 1916, 'taxon')",False,0.05158264947245018,2,R2_ocria_text_ocria_attention
+8992379,taxon,M. parva,boxed,"(8992379, 1979, 1987, 'taxon')",False,0.8023748939779474,1,R2_ocria_text_ocria_attention
+8992379,taxon,M. hyperythra,boxed,"(8992379, 2054, 2067, 'taxon')",False,0.7061205826637925,1,R2_ocria_text_ocria_attention
+8992379,taxon,Munia atricapilla,boxed,"(8992379, 2314, 2331, 'taxon')",False,0.6592631456220124,2,R2_ocria_text_ocria_attention
+8992379,taxon,Quelea quelea,boxed,"(8992379, 2541, 2554, 'taxon')",False,0.9556830031282586,1,R2_ocria_text_ocria_attention
+8992379,taxon,Q. russi,boxed,"(8992379, 2587, 2595, 'taxon')",False,0.9251057476984325,1,R2_ocria_text_ocria_attention
+8992379,taxon,Paroaria cervicalis,boxed,"(8992379, 2681, 2700, 'taxon')",False,0.7537392167814808,1,R2_ocria_text_ocria_attention
+8992379,taxon,P. capitata,boxed,"(8992379, 2735, 2746, 'taxon')",False,0.9341614906832298,1,R2_ocria_text_ocria_attention
+8992379,person,Seebohm,boxed,"(8992379, 870, 877, 'person')",False,0.3807390817469205,1,R2_ocria_text_ocria_attention
+8992379,locality,Berwickshire,boxed,"(8992379, 33, 45, 'locality')",False,0.915601522099717,1,R2_ocria_text_ocria_attention
+8992379,locality,Yorkshire,boxed,"(8992379, 55, 64, 'locality')",False,0.4334523202447731,1,R2_ocria_text_ocria_attention
+8992379,locality,Scarborough,boxed,"(8992379, 93, 104, 'locality')",False,0.38623733246158876,1,R2_ocria_text_ocria_attention
+8992379,locality,Wells,boxed,"(8992379, 214, 219, 'locality')",False,0.343980343980344,1,R2_ocria_text_ocria_attention
+8992379,locality,Norfolk,boxed,"(8992379, 305, 312, 'locality')",False,0.31649203387397734,1,R2_ocria_text_ocria_attention
+8992379,locality,Yorkshire,boxed,"(8992379, 333, 342, 'locality')",False,0.7751572327044025,1,R2_ocria_text_ocria_attention
+8992379,locality,Cheshire,boxed,"(8992379, 355, 363, 'locality')",False,0.7177033492822966,1,R2_ocria_text_ocria_attention
+8992379,locality,Shetlands,boxed,"(8992379, 398, 407, 'locality')",False,0.6587005227781927,1,R2_ocria_text_ocria_attention
+8992379,date,"October 23rd, 1889",boxed,"(8992379, 106, 124, 'date')",False,0.7318590954550506,2,R2_ocria_text_ocria_attention
+8992379,date,1887,boxed,"(8992379, 176, 180, 'date')",False,0.3277009728622632,1,R2_ocria_text_ocria_attention
+8992379,date,1900,boxed,"(8992379, 223, 227, 'date')",False,0.7181712962962963,1,R2_ocria_text_ocria_attention
+8992379,date,1904,boxed,"(8992379, 256, 260, 'date')",False,0.6359934853420195,1,R2_ocria_text_ocria_attention
+8992379,date,1905,boxed,"(8992379, 274, 278, 'date')",False,0.4816770186335404,1,R2_ocria_text_ocria_attention
+8992379,date,1906,boxed,"(8992379, 290, 294, 'date')",False,0.2937720329024677,1,R2_ocria_text_ocria_attention
+8992379,date,1907,boxed,"(8992379, 346, 350, 'date')",False,0.4816770186335404,1,R2_ocria_text_ocria_attention
+8992379,date,June 1903,boxed,"(8992379, 380, 389, 'date')",False,0.8700461716044633,1,R2_ocria_text_ocria_attention
+8992379,date,1906,boxed,"(8992379, 444, 448, 'date')",False,0.334735279564572,1,R2_ocria_text_ocria_attention
+8992379,date,1887,boxed,"(8992379, 2369, 2373, 'date')",False,0.3600900225056264,1,R2_ocria_text_ocria_attention
+8992379,date,spring of 1896,boxed,"(8992379, 2494, 2508, 'date')",False,0.8890777979715073,1,R2_ocria_text_ocria_attention
+8992408,taxon,Fringilla,boxed,"(8992408, 1525, 1534, 'taxon')",False,0.19780585106382978,1,R2_ocria_text_ocria_attention
+8992408,taxon,Fringilla,boxed,"(8992408, 1631, 1640, 'taxon')",False,0.21617931505290705,1,R2_ocria_text_ocria_attention
+8992408,taxon,Passer,boxed,"(8992408, 1660, 1666, 'taxon')",False,0.20536445536445536,1,R2_ocria_text_ocria_attention
+8992408,taxon,Emberizinae,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992408,person,H. A. Macpherson,boxed,"(8992408, 275, 291, 'person')",False,0.6791968599033816,1,R2_ocria_text_ocria_attention
+8992408,person,Charles A. Witchell,boxed,"(8992408, 436, 455, 'person')",False,0.8211438077209889,1,R2_ocria_text_ocria_attention
+8992408,person,H. A. Macpherson,boxed,"(8992408, 605, 621, 'person')",False,0.6076807228915663,1,R2_ocria_text_ocria_attention
+8992408,person,Alexander von Homeyer,boxed,"(8992408, 851, 872, 'person')",False,0.504654255319149,1,R2_ocria_text_ocria_attention
+8992408,person,Howard Saunders,boxed,"(8992408, 1215, 1230, 'person')",False,0.6486318407960199,1,R2_ocria_text_ocria_attention
+8992489,taxon,FRINGILLIDÆ,boxed,"(8992489, 27, 38, 'taxon')",False,0.3075221238938053,1,R2_ocria_text_ocria_attention
+8992489,taxon,FRINGILLINÆ,boxed,"(8992489, 51, 62, 'taxon')",False,0.3910004659522066,1,R2_ocria_text_ocria_attention
+8992489,taxon,Fringilla montifringilla,boxed,"(8992489, 81, 105, 'taxon')",False,0.49966055668703324,1,R2_ocria_text_ocria_attention
+8992489,person,LINN.,boxed,"(8992489, 107, 112, 'person')",False,0.05367231638418079,1,R2_ocria_text_ocria_attention
+8992489,person,Howard Saunders,boxed,"(8992489, 150, 165, 'person')",False,0.7473007712082262,1,R2_ocria_text_ocria_attention
+8992489,locality,Faroes,boxed,"(8992489, 180, 186, 'locality')",False,0.2202314296379246,1,R2_ocria_text_ocria_attention
+8992489,locality,Norway,boxed,"(8992489, 314, 320, 'locality')",False,0.152832674571805,1,R2_ocria_text_ocria_attention
+8992489,locality,valley of the Amur,boxed,"(8992489, 328, 346, 'locality')",False,0.6231923355025307,1,R2_ocria_text_ocria_attention
+8992489,locality,Japan,boxed,"(8992489, 380, 385, 'locality')",False,0.3282674772036474,1,R2_ocria_text_ocria_attention
+8992489,locality,China,boxed,"(8992489, 387, 392, 'locality')",False,0.2710312075983718,1,R2_ocria_text_ocria_attention
+8992489,locality,Northern India,boxed,"(8992489, 394, 408, 'locality')",False,0.40120703227499344,2,R2_ocria_text_ocria_attention
+8992489,locality,Asia Minor,boxed,"(8992489, 410, 420, 'locality')",False,0.7271964772488991,1,R2_ocria_text_ocria_attention
+8992489,locality,Europe,boxed,"(8992489, 439, 445, 'locality')",False,0.1362179487179487,1,R2_ocria_text_ocria_attention
+8992489,locality,African side of the Mediterranean,boxed,"(8992489, 522, 555, 'locality')",False,0.6633393829401089,1,R2_ocria_text_ocria_attention
+8992489,locality,Belgium,boxed,"(8992489, 587, 594, 'locality')",False,0.15130023640661938,1,R2_ocria_text_ocria_attention
+8992489,locality,Holland,boxed,"(8992489, 596, 603, 'locality')",False,0.31033386327503976,1,R2_ocria_text_ocria_attention
+8992489,locality,Germany,boxed,"(8992489, 605, 612, 'locality')",False,0.13675213675213677,1,R2_ocria_text_ocria_attention
+8992489,locality,Heligoland,boxed,"(8992489, 618, 628, 'locality')",False,0.2993946064942212,1,R2_ocria_text_ocria_attention
+8992489,locality,Pyrenees,boxed,"(8992489, 683, 691, 'locality')",False,0.15810276679841898,1,R2_ocria_text_ocria_attention
+8992489,locality,Alps,boxed,"(8992489, 697, 701, 'locality')",False,0.27491408934707906,1,R2_ocria_text_ocria_attention
+8992489,locality,Ardennes,boxed,"(8992489, 710, 718, 'locality')",False,0.17275747508305647,1,R2_ocria_text_ocria_attention
+8992489,locality,Great Britain,boxed,"(8992489, 783, 796, 'locality')",False,0.4520547945205479,1,R2_ocria_text_ocria_attention
+8992489,locality,Scotland,boxed,"(8992489, 1053, 1061, 'locality')",False,0.29033180778032036,1,R2_ocria_text_ocria_attention
+8992489,locality,England,boxed,"(8992489, 1070, 1077, 'locality')",False,0.15956043956043955,1,R2_ocria_text_ocria_attention
+8992489,locality,Cornwall,boxed,"(8992489, 1089, 1097, 'locality')",False,0.3610803324099723,1,R2_ocria_text_ocria_attention
+8992489,locality,west of England,boxed,"(8992489, 1103, 1118, 'locality')",False,0.47107034303082934,1,R2_ocria_text_ocria_attention
+8992489,locality,south of Ireland,boxed,"(8992489, 1128, 1144, 'locality')",False,0.5305997552019583,1,R2_ocria_text_ocria_attention
+8992643,taxon,TURDIDÆ,boxed,"(8992643, 22, 29, 'taxon')",False,0.3928188115913748,1,R2_ocria_text_ocria_attention
+8992643,taxon,SYLVINÆ,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992643,taxon,Phylloscopus proregulus,boxed,"(8992643, 78, 101, 'taxon')",False,0.6903061224489796,1,R2_ocria_text_ocria_attention
+8992643,taxon,TURDIDÆ,boxed,"(8992643, 387, 394, 'taxon')",False,0.40744701536068445,1,R2_ocria_text_ocria_attention
+8992643,taxon,SYLVINÆ,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992643,taxon,Phylloscopus tristis,boxed,"(8992643, 444, 464, 'taxon')",False,0.6954545454545454,1,R2_ocria_text_ocria_attention
+8992643,taxon,TURDIDÆ,boxed,"(8992643, 546, 553, 'taxon')",False,0.3221222169587873,1,R2_ocria_text_ocria_attention
+8992643,taxon,SYLVINÆ,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992643,taxon,Phylloscopus viridanus,boxed,"(8992643, 607, 629, 'taxon')",False,0.5576217802131423,1,R2_ocria_text_ocria_attention
+8992643,person,John S. Tulloch,boxed,"(8992643, 303, 318, 'person')",False,0.6335403726708074,1,R2_ocria_text_ocria_attention
+8992643,person,BLYTH,boxed,"(8992643, 466, 471, 'person')",False,0.223829463266083,1,R2_ocria_text_ocria_attention
+8992643,person,BLYTH,boxed,"(8992643, 631, 636, 'person')",False,0.32765011119347665,1,R2_ocria_text_ocria_attention
+8992643,locality,Norfolk,boxed,"(8992643, 152, 159, 'locality')",False,0.35789473684210527,1,R2_ocria_text_ocria_attention
+8992643,locality,Shetlands,boxed,"(8992643, 214, 223, 'locality')",False,0.3532486930545183,1,R2_ocria_text_ocria_attention
+8992643,locality,Lerwick,boxed,"(8992643, 322, 329, 'locality')",False,0.2445086705202312,1,R2_ocria_text_ocria_attention
+8992643,locality,Orkneys,boxed,"(8992643, 521, 528, 'locality')",False,0.27394106813996316,1,R2_ocria_text_ocria_attention
+8992643,locality,Lincolnshire,boxed,"(8992643, 665, 677, 'locality')",False,0.32230483271375465,1,R2_ocria_text_ocria_attention
+8992643,locality,Sule Skerry Lighthouse,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992643,locality,Sutherlandshire,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992643,date,"October, 1896",boxed,"(8992643, 164, 177, 'date')",False,0.6460317460317461,1,R2_ocria_text_ocria_attention
+8992643,date,"April 15th and 24th, 1904",boxed,"(8992643, 232, 257, 'date')",False,0.7732521102086319,2,R2_ocria_text_ocria_attention
+8992643,date,May of the same year,boxed,"(8992643, 262, 282, 'date')",False,0.6669303171715574,1,R2_ocria_text_ocria_attention
+8992643,date,May 27th,boxed,"(8992643, 338, 346, 'date')",False,0.6114906832298137,1,R2_ocria_text_ocria_attention
+8992643,date,1902,boxed,"(8992643, 532, 536, 'date')",False,0.3611111111111111,1,R2_ocria_text_ocria_attention
+8992643,date,"September 5th, 1896",boxed,"(8992643, 682, 701, 'date')",False,0.7731877729257642,1,R2_ocria_text_ocria_attention
+8992643,date,"September 5th, 1902",boxed,"(8992643, 764, 783, 'date')",False,0.7944708423326133,1,R2_ocria_text_ocria_attention
+8992644,taxon,TURDIDÆ,boxed,"(8992644, 204, 211, 'taxon')",False,0.233011583011583,1,R2_ocria_text_ocria_attention
+8992644,taxon,SYLVINÆ,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992644,taxon,Aedon galactodes,boxed,"(8992644, 256, 272, 'taxon')",False,0.5873380045885782,1,R2_ocria_text_ocria_attention
+8992644,taxon,TURDIDÆ,boxed,"(8992644, 355, 362, 'taxon')",False,0.18637048192771086,1,R2_ocria_text_ocria_attention
+8992644,taxon,SYLVINÆ,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992644,taxon,Aedon familiaris,boxed,"(8992644, 412, 428, 'taxon')",False,0.4039285714285714,1,R2_ocria_text_ocria_attention
+8992644,taxon,TURDIDÆ,boxed,"(8992644, 490, 497, 'taxon')",False,0.3110733823806829,1,R2_ocria_text_ocria_attention
+8992644,taxon,SYLVINÆ,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992644,taxon,Lusciniola schwarzi,boxed,"(8992644, 544, 563, 'taxon')",False,0.46254742547425476,1,R2_ocria_text_ocria_attention
+8992644,person,TEMM.,boxed,"(8992644, 274, 279, 'person')",False,0.4012691302724897,1,R2_ocria_text_ocria_attention
+8992644,person,RADDE,boxed,"(8992644, 565, 570, 'person')",False,0.3531652457826954,1,R2_ocria_text_ocria_attention
+8992644,person,Haigh,boxed,"(8992644, 661, 666, 'person')",False,0.8108536058730387,1,R2_ocria_text_ocria_attention
+8992644,locality,Shetlands,boxed,"(8992644, 102, 111, 'locality')",False,0.5214084161452582,1,R2_ocria_text_ocria_attention
+8992644,locality,Isle of Man,boxed,"(8992644, 161, 172, 'locality')",False,0.8346213292117465,1,R2_ocria_text_ocria_attention
+8992644,locality,Sussex,boxed,"(8992644, 315, 321, 'locality')",False,0.42404951370468613,1,R2_ocria_text_ocria_attention
+8992644,locality,Devon,boxed,"(8992644, 326, 331, 'locality')",False,0.1975975975975976,1,R2_ocria_text_ocria_attention
+8992644,locality,"Hythe, Kent",boxed,"(8992644, 449, 460, 'locality')",False,0.7898130238555771,1,R2_ocria_text_ocria_attention
+8992644,locality,Lincolnshire side of the Humber,boxed,"(8992644, 621, 652, 'locality')",False,0.8542628127277143,2,R2_ocria_text_ocria_attention
+8992644,date,"May, 1901",boxed,"(8992644, 115, 124, 'date')",False,0.7411504424778761,1,R2_ocria_text_ocria_attention
+8992644,date,May 1901 and 1905,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992644,date,"July 15th, 1907",boxed,"(8992644, 465, 480, 'date')",False,0.8693427784336876,1,R2_ocria_text_ocria_attention
+8992644,date,"October, 1898",boxed,"(8992644, 599, 612, 'date')",False,0.9314516129032258,1,R2_ocria_text_ocria_attention
+8992647,taxon,MOTACILLIDÆ,boxed,"(8992647, 22, 33, 'taxon')",False,0.3545183714001986,1,R2_ocria_text_ocria_attention
+8992647,taxon,Motacilla melanoccephala,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992647,taxon,M. flava,boxed,"(8992647, 168, 175, 'taxon')",False,0.5774225774225774,1,R2_ocria_text_ocria_attention
+8992647,taxon,MOTACILLIDÆ,boxed,"(8992647, 211, 222, 'taxon')",False,0.3404373610081542,1,R2_ocria_text_ocria_attention
+8992647,taxon,Motacilla beema,boxed,"(8992647, 242, 257, 'taxon')",False,0.4669375175119081,1,R2_ocria_text_ocria_attention
+8992647,taxon,MOTACILLIDÆ,boxed,"(8992647, 339, 350, 'taxon')",False,0.3311163895486936,1,R2_ocria_text_ocria_attention
+8992647,taxon,Motacilla cinereocapilla,boxed,"(8992647, 379, 403, 'taxon')",False,0.6115976645435244,1,R2_ocria_text_ocria_attention
+8992647,taxon,M. flava,boxed,"(8992647, 614, 621, 'taxon')",False,0.12077294685990338,1,R2_ocria_text_ocria_attention
+8992647,person,LIGHT.,boxed,,False,,1,R2_ocria_text_ocria_attention
+8992647,person,SYKES,boxed,"(8992647, 259, 264, 'person')",False,0.10712372790573112,1,R2_ocria_text_ocria_attention
+8992647,person,SAVI,text_verified_box_missing,"(8992647, 405, 409, 'person')",False,0.0,0,R2_ocria_text_ocria_attention
+8992647,locality,Willingdon,boxed,"(8992647, 116, 126, 'locality')",False,0.2838968579234973,1,R2_ocria_text_ocria_attention
+8992647,locality,"Rottingdean, Sussex",boxed,"(8992647, 289, 308, 'locality')",False,0.3210412147505423,1,R2_ocria_text_ocria_attention
+8992647,locality,Penzance,boxed,"(8992647, 458, 466, 'locality')",False,0.3765047135605511,1,R2_ocria_text_ocria_attention
+8992647,locality,"Sheringham, Norfolk",boxed,"(8992647, 484, 503, 'locality')",False,0.391888951742744,1,R2_ocria_text_ocria_attention
+8992647,date,"May 13th, 1906",boxed,"(8992647, 131, 145, 'date')",False,0.6917735042735043,1,R2_ocria_text_ocria_attention
+8992647,date,"April 20th, 1898",boxed,"(8992647, 313, 329, 'date')",False,0.7554054054054054,1,R2_ocria_text_ocria_attention
+8992647,date,1842,boxed,"(8992647, 515, 519, 'date')",False,0.3885971492873218,1,R2_ocria_text_ocria_attention
