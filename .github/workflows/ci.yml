@@ -1,7 +1,8 @@
 # Runs on every push and pull request:
 #   1. the unit tests (pytest),
-#   2. the freeze checks: every file frozen before the test pages were run (FREEZE.json) and before the
-#      本草綱目 test set was prepared (data/bencao/FREEZE_bencao.json) must still have its recorded SHA-256.
+#   2. the freeze checks: every file frozen before the test pages were run (FREEZE.json), before the
+#      本草綱目 test set was prepared (data/bencao/FREEZE_bencao.json) and before the image-grounding routes
+#      ran (data/level3/FREEZE_level3.json) must still have its recorded SHA-256.
 # A failing freeze check means a frozen file was edited; changes after a freeze belong in DEVIATIONS.md.
 # Dependencies come from requirements-lock.txt (exact versions), so a run is reproducible.
 name: Freeze verified & tests
@@ -33,3 +34,6 @@ jobs:
         run: python src/freeze.py --verify
       - name: Freeze check (本草綱目 case)
         run: python src/bencao_freeze.py --verify
+      - name: Freeze check (image-level grounding)
+        # the scorer is itself frozen and its `verify` only prints, so the exit code is set here
+        run: python -c "import sys; sys.path.insert(0, 'src'); import level3_score as L; sys.exit(0 if L.verify() else 1)"

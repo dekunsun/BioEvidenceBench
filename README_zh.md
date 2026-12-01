@@ -284,9 +284,10 @@ python src/compute_cer.py --version modern_dots-mocr
 pytest -q
 python src/freeze.py --verify
 python src/bencao_freeze.py --verify
+python src/level3_score.py verify
 ```
 
-每次推送都会在 [GitHub Actions](.github/workflows/ci.yml) 里自动运行这三项检查，页首的徽章显示最近一次的结果。
+每次推送都会在 [GitHub Actions](.github/workflows/ci.yml) 里自动运行这些检查，页首的徽章显示最近一次的结果。
 
 如需**重新调用 LLM**，请查看 [`src/run_extraction.py`](src/run_extraction.py) 和 [运行设置](docs/eval_settings.md)。API 密钥、费用、模型调用方式、输出格式和测试集封存流程均影响结果。对已经查看过的页面重新运行，**不能称作新的盲测**。
 

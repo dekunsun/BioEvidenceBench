@@ -55,8 +55,9 @@ summarised in section 4 below.
   verbatim quote; code finds the quote in that line and slices the value from the source. A quote
   that does not match exactly is logged as a silent correction or invalid evidence.
 - **Frozen files are never edited:** `PREREGISTRATION.md`, `FREEZE.json`,
-  `data/bencao/FREEZE_bencao.json` and every file they hash. Changes after a freeze go in
-  `DEVIATIONS.md`; rules adopted after the freeze go in `GUIDE_ADDENDUM.md`.
+  `data/bencao/FREEZE_bencao.json`, `data/level3/FREEZE_level3.json` and every file they hash.
+  Changes after a freeze go in `DEVIATIONS.md`; rules adopted after the freeze go in
+  `GUIDE_ADDENDUM.md`.
 - **Sealed test outputs** are never opened or printed before the gold set is complete and the freeze
   verifies (`src/unseal.py` refuses otherwise). Rules found on test pages go into the guide and the
   gold, never into the frozen prompt. Dev pages are not blind; only test pages are independent results.
@@ -101,6 +102,8 @@ Where this differs from older notes, this section and [ANNOTATION_GUIDE.md](ANNO
 | `src/` | every script starts with a note on what it does and how to run it |
 | `rl/` | the training study (SFT, GRPO, reward audit) |
 | `data/bencao/`, `docs/notes/bencao_*` | the 本草綱目 case, its guide, freeze and draft pre-registration |
+| `data/level3/`, `docs/notes/level3_plan.md`, `results/level3_anchor/` | image-level grounding: freeze, plan, gold-box results |
+| `data/bl/`, `docs/notes/bl_transcription_guide.md` | British Library handwriting case (index and split only; photos are never committed) |
 | `docs/` | product memo, results, lessons, preprint (`docs/preprint.md`), RL report |
 | `poster/` | Deep Matters 2026 poster (see `poster/README.md`) |
 
@@ -111,6 +114,7 @@ pip install -r requirements-lock.txt      # exact versions (requirements.txt has
 pytest -q                                  # unit tests
 python src/freeze.py --verify              # main evaluation unchanged since the freeze
 python src/bencao_freeze.py --verify       # 本草綱目 case unchanged since its freeze
+python src/level3_score.py verify          # image-grounding plan, scorer and gold boxes unchanged
 ```
 
 The same checks run in CI on every push (`.github/workflows/ci.yml`). Builds:

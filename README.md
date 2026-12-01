@@ -284,9 +284,10 @@ python src/compute_cer.py --version modern_dots-mocr
 pytest -q
 python src/freeze.py --verify
 python src/bencao_freeze.py --verify
+python src/level3_score.py verify
 ```
 
-The same three checks run on every push in [GitHub Actions](.github/workflows/ci.yml); the badge at the top shows the latest result.
+The same checks run on every push in [GitHub Actions](.github/workflows/ci.yml); the badge at the top shows the latest result.
 
 For **new LLM calls**, see [`src/run_extraction.py`](src/run_extraction.py) and the [evaluation settings](docs/eval_settings.md). API keys, costs, provider settings, output schema, and the sealed/unsealed test procedure matter; do not treat a new run against previously inspected pages as a fresh blind test. Each script under [`src/`](src/) starts with a note on what it does and how to run it; each run folder under [`results/`](results/) keeps its settings, prompts and raw outputs.
 
