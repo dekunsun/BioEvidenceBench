@@ -29,3 +29,4 @@ results/level3_anchor/*.html
 
 # British Library transcription tool embeds the photos; rebuilt by src/make_bl_transcription_tool.py
 results/bl/*.html
+results/level3_anchor/ocria_pod/   # extracted from rl/training/runs/20261201-0621_ocria22/ocria_out.tar.gz
