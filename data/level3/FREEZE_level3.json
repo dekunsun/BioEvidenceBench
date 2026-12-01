@@ -1,0 +1,17 @@
+{
+ "frozen_at": "2026-12-01T04:20:05.490023+00:00",
+ "threshold": 65.0,
+ "hit": 0.5,
+ "wrong": 0.1,
+ "opus_run": "20261119-2052_claude-opus-5-5_test_batch",
+ "v3_run": "20261120-0153_explore_V3",
+ "files": {
+  "docs/notes/level3_plan.md": "ad79627020b9c1d7bd9e996c283efde3882385d6b341ff1f231bca8501996674",
+  "src/level3_score.py": "481d514068e26c25228aba9ad87f38473b4ebb907d8304bdfbf738aee1fb1236",
+  "src/anchor_boxes.py": "53345d03f43300eb7ea8e203744356da82d778e36473c9b977b42155bc1ac24a",
+  "gold/gold_boxes_gloria_test.csv": "4d361b0914ae067d60a614aec143252198ad4a64320706300892f03969ed0de7",
+  "gold/received/2026-11-30_gold_boxes_test_gloria.csv": "2334cc905474620f8fbc9bf92c543b42dabd641e6668cb9b153f8685ef08dfc0",
+  "results/level3_anchor/dev_threshold_sweep_modern_dots-mocr.csv": "1efd360abc53e47ca6a7153224e48dddbcb099dc1926b4d415b8ae96e6324451",
+  "results/level3_anchor/dev_threshold_sweep_legacy.csv": "3705519e5fffe802fd18275be0fe2ea41d369c3ab3a34997e0c72b783b913673"
+ }
+}

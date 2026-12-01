@@ -1,4 +1,4 @@
-# Level 3 (image) grounding: plan (draft, to be frozen before any route runs on test pages)
+# Level 3 (image) grounding: plan (frozen 2026-12-01 before any route ran on test pages)
 
 Status 2026-11-27: draft written with the author. Exploratory (`DEVIATIONS.md`): the 16 test pages
 were unsealed for the text study; the **boxes** are new and have not been looked at by any route.
@@ -73,6 +73,26 @@ Route 1 exists ($0). Route 3 nano runs on CPU ($0). Route 4 uses cached hOCR ($0
 pages and `ocria_grounding` need a GPU (RunPod, about $1 together; GPU spend so far $5.93 of $20), plus
 an Opus G1 run on OCRia-1 text (about $0.3). Paid runs only with the author's go-ahead.
 OCRia-1 / nano licences allow research use and publishing results.
+
+## Scorer as frozen (2026-12-01)
+
+`src/level3_score.py` (tests `tests/test_level3_score.py`); hashes in `data/level3/FREEZE_level3.json`.
+
+- Gold boxes: `gold/gold_boxes_gloria_test.csv` (received 2026-11-30, 350 mentions, 360 boxes, 84 min).
+- Value matching reuses `score.py` (value level, one-to-one, `scan_text` accepted, `ambiguous` gold
+  optional). Routes 2–4 carry text positions, mapped to expert positions by character alignment.
+- Route 1 (V3) values carry no text position: each is paired with a value-equal gold mention of the
+  same field by the assignment that maximises IoU. This is lenient in route 1's favour.
+- Anchors return one box per OCR line touched, so a value broken across lines gets one box per line,
+  as the gold does. With hOCR, a line carries its word boxes and the box is the union of the words the
+  matched characters touch (granularity `word`); OCRia-nano-1 lines have no word boxes (`line_interp`).
+  nano coordinates are scaled from its page size to image pixels; hOCR page size equals the image size
+  (checked per page).
+- Subsets: `hocr_no_target` (names with outcome `no_target` in `results/vision_boxes/box_accuracy.csv`),
+  `damaged_legacy` (gold name not intact in BHL legacy OCR, `results/ocr_ladder/mentions.csv`),
+  `multi_box` (the author drew more than one box).
+- Page bootstrap per book, 2000 resamples, seed 20261201. Sensitivity checks (a) and (b) above are
+  computed after the main scores, by the same functions.
 
 ## Order
 

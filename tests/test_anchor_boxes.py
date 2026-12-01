@@ -69,3 +69,16 @@ def test_value_broken_across_lines():
     r = locate(text, s, e, lines)
     assert r["status"] == "boxed"
     assert r["box"][1] == 0 and r["box"][3] == 50   # spans both lines
+
+
+def test_word_boxes_give_word_granularity_and_one_box_per_line():
+    a = Item("the Grey Wagtail at", 0, 0, 190, 20,
+             words=[(0, 3, (0, 0, 30, 20)), (4, 8, (40, 0, 80, 20)), (9, 16, (90, 0, 160, 20)), (17, 19, (170, 0, 190, 20))])
+    b = Item("Rottingdean in April", 0, 30, 200, 20,
+             words=[(0, 11, (0, 30, 110, 50)), (12, 14, (120, 30, 140, 50)), (15, 20, (150, 30, 200, 50))])
+    text = "seen the Grey Wagtail at Rottingdean in April 1898"
+    r = locate(text, text.index("Grey"), text.index("Grey") + len("Grey Wagtail"), [a, b])
+    assert r["granularity"] == "word" and r["boxes"] == [(40, 0, 160, 20)]
+    s = text.index("Wagtail")
+    r = locate(text, s, text.index(" in April"), [a, b])
+    assert len(r["boxes"]) == 2 and r["boxes"][1] == (0, 30, 110, 50)

@@ -49,6 +49,8 @@ class Item:
     w: float
     h: float
     conf: float | None = None
+    # optional word boxes inside the line: (char start, char end, (x0, y0, x1, y1)) in `text`
+    words: list | None = None
 
 
 def items_from_nano(page_json: dict) -> list[Item]:
@@ -74,17 +76,30 @@ def _candidates(items: list[Item]) -> list[tuple[str, list[tuple[int, int, int]]
     return out
 
 
-def _interp(items: list[Item], parts: list[tuple[int, int, int]], ds: int, de: int) -> tuple:
-    """Box of candidate characters [ds, de) from the line boxes, by character position."""
+def _line_boxes(items: list[Item], parts: list[tuple[int, int, int]], ds: int, de: int) -> list:
+    """Boxes of candidate characters [ds, de), one per line: the union of the word boxes the characters
+    touch when the line has word boxes (granularity `word`), else interpolated by character position
+    inside the line box (`line_interp`)."""
     boxes = []
     for idx, off, n in parts:
         lo, hi = max(ds, off), min(de, off + n)
         if hi <= lo or n == 0:
             continue
         it = items[idx]
+        if it.words:
+            ws = [b for a, z, b in it.words if a < hi - off and z > lo - off]
+            if ws:
+                boxes.append((min(b[0] for b in ws), min(b[1] for b in ws), max(b[2] for b in ws), max(b[3] for b in ws)))
+            continue
         x0 = it.x + it.w * (lo - off) / n
         x1 = it.x + it.w * (hi - off) / n
         boxes.append((x0, it.y, x1, it.y + it.h))
+    return boxes
+
+
+def _interp(items: list[Item], parts: list[tuple[int, int, int]], ds: int, de: int) -> tuple:
+    """Envelope of the per-line boxes of characters [ds, de)."""
+    boxes = _line_boxes(items, parts, ds, de)
     if not boxes:
         return None
     return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
@@ -131,8 +146,9 @@ def locate(text: str, start: int, end: int, items: list[Item], threshold: float 
     box = _interp(items, parts, ds, de)
     if box is None:
         return {"status": "text_verified_box_missing", "score": round(score, 1), "box": None, "granularity": None}
-    return {"status": "boxed", "score": round(score, 1), "box": box, "granularity": "line_interp",
-            "lines": [p[0] for p in parts]}
+    gran = "word" if all(items[p[0]].words for p in parts) else "line_interp"
+    return {"status": "boxed", "score": round(score, 1), "box": box, "boxes": _line_boxes(items, parts, ds, de),
+            "granularity": gran, "lines": [p[0] for p in parts]}
 
 
 # ---------------------------------------------------------------- running OCRia-nano-1 (cached)
