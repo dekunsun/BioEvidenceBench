@@ -4,7 +4,8 @@
 #   bash run_stage.sh <stage> <max_minutes> <usd_per_hour>
 #   e.g. bash run_stage.sh stoptest 5 0.34
 #
-# Stages: stoptest (sleeps 60 s: tests saving, uploading and self-termination; first launch),
+# Stages: ocria22 (Level 3 route 2, src/ocria_pod.py),
+#         stoptest (sleeps 60 s: tests saving, uploading and self-termination; first launch),
 #         calibrate (stage 1, rl/training/stage1_calibrate.py),
 #         smoke (stage 2, rl/training/stage2_smoke.py: short SFT and GRPO, throughput and cost),
 #         p0s1 / p0s2 (stage 3, rl/training/stage3_p0.py, one seed per pod).
@@ -173,6 +174,13 @@ case "$STAGE" in
     ;;
   repair22)   # item 4: the released SFT checkpoint repairs the legacy OCR of the 22 sample pages (exploratory)
     run_job "$SETUP && cd rl/training && $VENV/bin/python repair_pages.py --out '$WS'"
+    ;;
+  ocria22)   # Level 3 route 2: OCRia-1 text + its attention word boxes on the 22 sample pages (exploratory)
+    run_job "cd '$REPO' && (python3 -m venv $VENV || (python3 -m pip install -q virtualenv && python3 -m virtualenv $VENV)) && \
+             $VENV/bin/pip install -q --upgrade pip && $VENV/bin/pip install -q -r rl/training/runpod/requirements-ocria.txt && \
+             $VENV/bin/hf download llamaindex/OCRia-1 --local-dir /workspace/OCRia-1 > /dev/null && \
+             $VENV/bin/python src/ocria_pod.py --out '$WS'; rc=\$?; \
+             tar czf '$WS/ocria_out.tar.gz' -C '$WS' ocria_text ocria_words dots_words 2>/dev/null; exit \$rc"
     ;;
   test4)   # stage 4: frozen models on the locked test sets (TEST_PROTOCOL.md)
     run_job "$SETUP && cd rl/training && $VENV/bin/python stage4_test.py --out '$WS'"

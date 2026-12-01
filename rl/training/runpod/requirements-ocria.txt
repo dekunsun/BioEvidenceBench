@@ -1,0 +1,13 @@
+# Level 3 route 2 pod (src/ocria_pod.py): versions from the OCRia-1 model card (examples/boxes.py),
+# torch as in the module 7b pods; pip freeze of the run is saved with its results.
+torch==2.14.0
+torchvision
+transformers==5.22.2
+accelerate
+timm
+scipy
+pypdfium2
+huggingface_hub
+requests
+pillow
+numpy
