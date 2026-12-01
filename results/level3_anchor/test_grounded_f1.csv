@@ -1,0 +1,7 @@
+book,pages,tp,fp,fn,grounded_value_F1,lo,hi,route
+Butler,7,83,55,54,0.604,0.344,0.817,R1_opus_V3_image
+Reeve,9,53,164,160,0.247,0.096,0.633,R1_opus_V3_image
+Butler,7,101,35,36,0.74,0.631,0.853,R3c_opusG1_dots_nano_anchor
+Reeve,9,126,89,87,0.589,0.545,0.692,R3c_opusG1_dots_nano_anchor
+Butler,7,100,36,37,0.733,0.585,0.881,R4c_opusG1_dots_hocr_anchor
+Reeve,9,187,28,26,0.874,0.763,0.926,R4c_opusG1_dots_hocr_anchor

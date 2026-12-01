@@ -1,0 +1,352 @@
+page_id,field,value,box_status,gold_key,on_ambiguous,iou,n_boxes,route
+8966790,taxon,BULIMUS CHILENSIS,boxed,"(8966790, 189, 206, 'taxon')",False,0.8120620842572062,1,R4c_opusG1_dots_hocr_anchor
+8966790,taxon,Bulimus granulosus,boxed,"(8966790, 739, 757, 'taxon')",False,0.8978127136021873,1,R4c_opusG1_dots_hocr_anchor
+8966790,person,LESSON,boxed,"(8966790, 697, 703, 'person')",False,0.6787489643744822,1,R4c_opusG1_dots_hocr_anchor
+8966790,person,Broderip,boxed,"(8966790, 759, 767, 'person')",False,0.8777123942625965,1,R4c_opusG1_dots_hocr_anchor
+8966790,person,Cuming,boxed,"(8966790, 809, 815, 'person')",False,0.8740058601925492,1,R4c_opusG1_dots_hocr_anchor
+8966790,locality,Valparaiso,boxed,"(8966790, 775, 785, 'locality')",False,0.8603351955307262,1,R4c_opusG1_dots_hocr_anchor
+8966790,locality,"Conception, Chili",boxed,"(8966790, 790, 807, 'locality')",False,0.9707488299531981,1,R4c_opusG1_dots_hocr_anchor
+8966790,locality,mountains of Conception,boxed,"(8966790, 1049, 1072, 'locality')",False,0.8954749933844932,1,R4c_opusG1_dots_hocr_anchor
+8966790,locality,Valparaiso,boxed,"(8966790, 1127, 1137, 'locality')",False,0.7252184769038702,1,R4c_opusG1_dots_hocr_anchor
+8966790,institution,Mus. Cuming,boxed,"(8966790, 174, 185, 'institution')",False,0.7716312056737589,1,R4c_opusG1_dots_hocr_anchor
+8966802,taxon,Pupa,boxed,,False,,1,R4c_opusG1_dots_hocr_anchor
+8966802,taxon,BULIMUS TURRITUS,text_verified_box_missing,"(8966802, 518, 534, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966802,taxon,BULIMUS SCULPTURATUS,text_verified_box_missing,"(8966802, 1195, 1215, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966802,taxon,B. rugiferus,boxed,"(8966802, 1870, 1882, 'taxon')",False,0.8389830508474576,1,R4c_opusG1_dots_hocr_anchor
+8966802,taxon,Darwinii,boxed,"(8966802, 1887, 1895, 'taxon')",False,0.7162534435261708,1,R4c_opusG1_dots_hocr_anchor
+8966802,taxon,BULIMUS CALVUS,text_verified_box_missing,"(8966802, 2058, 2072, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966802,taxon,Achatinella,text_verified_box_missing,,False,,0,R4c_opusG1_dots_hocr_anchor
+8966802,taxon,BULIMUS PUSTULOSUS,text_verified_box_missing,"(8966802, 2697, 2715, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966802,person,SOWERBY,boxed,"(8966802, 347, 354, 'person')",False,0.5264830508474576,1,R4c_opusG1_dots_hocr_anchor
+8966802,person,Cuming,boxed,"(8966802, 408, 414, 'person')",False,0.8322869955156951,1,R4c_opusG1_dots_hocr_anchor
+8966802,person,BRODERIP,boxed,"(8966802, 969, 977, 'person')",False,0.6726133076181292,1,R4c_opusG1_dots_hocr_anchor
+8966802,person,Cuming,boxed,"(8966802, 1051, 1057, 'person')",False,0.8838301347488771,1,R4c_opusG1_dots_hocr_anchor
+8966802,person,PFEIFFER,boxed,"(8966802, 1710, 1718, 'person')",False,0.8259515570934256,1,R4c_opusG1_dots_hocr_anchor
+8966802,person,Darwin,text_verified_box_missing,"(8966802, 1788, 1794, 'person')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966802,person,SOWERBY,boxed,"(8966802, 2486, 2493, 'person')",False,0.849013789492058,1,R4c_opusG1_dots_hocr_anchor
+8966802,person,Cuming,boxed,"(8966802, 2584, 2590, 'person')",False,0.8596406022340942,1,R4c_opusG1_dots_hocr_anchor
+8966802,person,BRODERIP,boxed,"(8966802, 3214, 3222, 'person')",False,0.7457821457821457,1,R4c_opusG1_dots_hocr_anchor
+8966802,person,Cuming,boxed,"(8966802, 3310, 3316, 'person')",False,0.9120831528800346,1,R4c_opusG1_dots_hocr_anchor
+8966802,locality,Gallapagos Islands,boxed,"(8966802, 388, 406, 'locality')",False,0.9487179487179487,1,R4c_opusG1_dots_hocr_anchor
+8966802,locality,"Truxillo, Peru",boxed,"(8966802, 1016, 1030, 'locality')",False,0.8014380530973452,1,R4c_opusG1_dots_hocr_anchor
+8966802,locality,Gallapagos Islands,boxed,"(8966802, 1756, 1774, 'locality')",False,0.9203316510454218,1,R4c_opusG1_dots_hocr_anchor
+8966802,locality,"James' Island, Gallapagos",boxed,"(8966802, 2531, 2556, 'locality')",False,0.9092888695327568,1,R4c_opusG1_dots_hocr_anchor
+8966802,locality,"Huasco, Chili",boxed,"(8966802, 3261, 3274, 'locality')",False,0.8671739420638099,1,R4c_opusG1_dots_hocr_anchor
+8966802,institution,Mus. Cuming,boxed,"(8966802, 503, 514, 'institution')",False,0.6938401648729104,1,R4c_opusG1_dots_hocr_anchor
+8966802,institution,Mus. Cuming,boxed,"(8966802, 1180, 1191, 'institution')",False,0.8301972858934884,1,R4c_opusG1_dots_hocr_anchor
+8966802,institution,Mus. Cuming,box_ambiguous,"(8966802, 2043, 2054, 'institution')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966802,institution,Mus. Cuming,boxed,"(8966802, 2682, 2693, 'institution')",False,0.8726796243721336,1,R4c_opusG1_dots_hocr_anchor
+8966930,taxon,BULIMUS OBTUSATUS,boxed,"(8966930, 187, 204, 'taxon')",False,0.8666666666666667,1,R4c_opusG1_dots_hocr_anchor
+8966930,taxon,Helix obtusata,boxed,"(8966930, 906, 920, 'taxon')",False,0.879570442342112,1,R4c_opusG1_dots_hocr_anchor
+8966930,taxon,Bulimus calcareus,boxed,"(8966930, 930, 947, 'taxon')",False,0.914752116082225,1,R4c_opusG1_dots_hocr_anchor
+8966930,taxon,Helix calcarea,boxed,"(8966930, 1098, 1112, 'taxon')",False,0.8714034057545508,1,R4c_opusG1_dots_hocr_anchor
+8966930,taxon,BULIMUS CLAVATOR,text_verified_box_missing,"(8966930, 1266, 1282, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966930,person,PFEIFFER,text_verified_box_missing,"(8966930, 875, 883, 'person')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966930,person,Gmelin,boxed,"(8966930, 922, 928, 'person')",False,0.8496503496503497,1,R4c_opusG1_dots_hocr_anchor
+8966930,person,Bruguière,boxed,"(8966930, 949, 958, 'person')",False,0.839930151338766,1,R4c_opusG1_dots_hocr_anchor
+8966930,person,Lamarck,boxed,"(8966930, 960, 967, 'person')",False,0.8386199220923762,1,R4c_opusG1_dots_hocr_anchor
+8966930,person,Deshayes,boxed,"(8966930, 969, 977, 'person')",False,0.8985995390888141,1,R4c_opusG1_dots_hocr_anchor
+8966930,person,Beck,boxed,"(8966930, 997, 1001, 'person')",False,0.9113100081366965,1,R4c_opusG1_dots_hocr_anchor
+8966930,person,Lamarck,boxed,"(8966930, 1033, 1040, 'person')",False,0.8076923076923077,1,R4c_opusG1_dots_hocr_anchor
+8966930,person,Born,boxed,"(8966930, 1116, 1120, 'person')",False,0.7973799126637554,1,R4c_opusG1_dots_hocr_anchor
+8966930,person,PETIT,boxed,"(8966930, 1893, 1898, 'person')",False,0.6952583910495471,1,R4c_opusG1_dots_hocr_anchor
+8966930,locality,Madagascar,boxed,"(8966930, 984, 994, 'locality')",False,0.9688228438228438,1,R4c_opusG1_dots_hocr_anchor
+8966930,locality,Madagascar,boxed,"(8966930, 1934, 1944, 'locality')",False,0.9583333333333334,1,R4c_opusG1_dots_hocr_anchor
+8966930,institution,Mus. Cuming,boxed,"(8966930, 172, 183, 'institution')",False,0.8292046936114733,1,R4c_opusG1_dots_hocr_anchor
+8966930,institution,Mus. Cuming,box_ambiguous,"(8966930, 1251, 1262, 'institution')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966937,taxon,BULIMUS ROSEATUS,boxed,"(8966937, 65, 81, 'taxon')",False,0.5426091209194278,2,R4c_opusG1_dots_hocr_anchor
+8966937,taxon,B. oreades,boxed,"(8966937, 826, 836, 'taxon')",False,0.9255458515283843,1,R4c_opusG1_dots_hocr_anchor
+8966937,taxon,BULIMUS FERIATUS,text_verified_box_missing,"(8966937, 868, 884, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966937,taxon,BULIMUS PERDIX,text_verified_box_missing,"(8966937, 1636, 1650, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966937,taxon,B. perdix,boxed,"(8966937, 2698, 2707, 'taxon')",False,0.8354948805460751,1,R4c_opusG1_dots_hocr_anchor
+8966937,taxon,BULIMUS EURYOMPHALUS,text_verified_box_missing,"(8966937, 2888, 2908, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966937,taxon,BULIMUS GLABER,text_verified_box_missing,"(8966937, 3672, 3686, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966937,person,PFEIFFER,boxed,"(8966937, 2246, 2254, 'person')",False,0.7098395201815529,1,R4c_opusG1_dots_hocr_anchor
+8966937,person,Funck,boxed,"(8966937, 2298, 2303, 'person')",False,0.9470864032150034,1,R4c_opusG1_dots_hocr_anchor
+8966937,person,Dyson,boxed,"(8966937, 3572, 3577, 'person')",False,0.8593951925562161,1,R4c_opusG1_dots_hocr_anchor
+8966937,locality,Venezuela,boxed,"(8966937, 724, 733, 'locality')",False,0.9310344827586207,1,R4c_opusG1_dots_hocr_anchor
+8966937,locality,Venezuela,boxed,"(8966937, 1521, 1530, 'locality')",False,0.9197930142302717,1,R4c_opusG1_dots_hocr_anchor
+8966937,locality,New Granada,boxed,"(8966937, 2285, 2296, 'locality')",False,0.9333333333333333,1,R4c_opusG1_dots_hocr_anchor
+8966937,locality,Venezuela,boxed,"(8966937, 3561, 3570, 'locality')",False,0.9214567792891619,1,R4c_opusG1_dots_hocr_anchor
+8966937,institution,Mus. Cuming,boxed,"(8966937, 50, 61, 'institution')",False,0.9301310043668122,1,R4c_opusG1_dots_hocr_anchor
+8966937,institution,Mus. Cuming,boxed,"(8966937, 853, 864, 'institution')",False,0.9101549799501463,1,R4c_opusG1_dots_hocr_anchor
+8966937,institution,Mus. Cuming,boxed,"(8966937, 1621, 1632, 'institution')",False,0.8489361702127659,1,R4c_opusG1_dots_hocr_anchor
+8966937,institution,Mus. Cuming,box_ambiguous,"(8966937, 2873, 2884, 'institution')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8966937,institution,Mus. Cuming,boxed,"(8966937, 3657, 3668, 'institution')",False,0.8740308019118428,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,TURRITELLA,boxed,"(8967281, 29, 39, 'taxon')",False,0.8407771889982336,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turritella,boxed,"(8967281, 683, 693, 'taxon')",False,0.8523788350377945,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Cerithium,boxed,"(8967281, 1159, 1168, 'taxon')",False,0.837679157313072,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turritella,boxed,"(8967281, 1277, 1287, 'taxon')",False,0.924523752109959,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turritella,boxed,"(8967281, 1741, 1751, 'taxon')",False,0.8493723849372385,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turbo acutangulus,boxed,"(8967281, 2433, 2450, 'taxon')",False,0.8897603861403206,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,T. duplicatus,boxed,"(8967281, 2499, 2512, 'taxon')",False,0.868981541241771,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turbo variegatus,boxed,"(8967281, 2586, 2604, 'taxon')",False,0.8912746026734027,2,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turbo imbricatus,boxed,"(8967281, 2726, 2742, 'taxon')",False,0.8592684438933664,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turbo ungulinus,boxed,"(8967281, 2812, 2827, 'taxon')",False,0.877092648435063,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turritella fuscata,boxed,"(8967281, 2877, 2895, 'taxon')",False,0.7593823299452698,2,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turbo terebra,boxed,"(8967281, 2917, 2930, 'taxon')",False,0.77,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,T. cornea,boxed,"(8967281, 3014, 3023, 'taxon')",False,0.7944771389769126,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turritella brevialis,boxed,"(8967281, 3041, 3061, 'taxon')",False,0.9340277777777778,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,MESALIA,boxed,"(8967281, 3167, 3174, 'taxon')",False,0.832632464255677,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turritella lactea,boxed,"(8967281, 3206, 3223, 'taxon')",False,0.8773333333333333,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,EGLISIA,boxed,"(8967281, 3384, 3391, 'taxon')",False,0.6824803884945835,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turritella spirata,boxed,"(8967281, 3408, 3426, 'taxon')",False,0.8990695792880259,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turritellæ,boxed,,False,,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,T. cornea,boxed,"(8967281, 3663, 3672, 'taxon')",False,0.8993666432090077,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,TURRITELLA UNGULINA,text_verified_box_missing,"(8967281, 4111, 4130, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turbo ungulinus,boxed,"(8967281, 4583, 4598, 'taxon')",False,0.9056842105263158,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turritella fuscata,boxed,"(8967281, 4643, 4661, 'taxon')",False,0.8752860411899314,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turbo ungulinus,boxed,"(8967281, 4785, 4800, 'taxon')",False,0.8817567567567568,1,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,T. fuscata,boxed,"(8967281, 4928, 4938, 'taxon')",False,0.6987359550561798,2,R4c_opusG1_dots_hocr_anchor
+8967281,taxon,Turritella,boxed,"(8967281, 5098, 5108, 'taxon')",False,0.8633540372670807,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Lamarck,boxed,"(8967281, 41, 48, 'person')",False,0.8779739063699156,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Lamarck,boxed,"(8967281, 1836, 1843, 'person')",False,0.736328125,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Kiener,boxed,"(8967281, 1893, 1899, 'person')",False,0.8578431372549019,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Cuming,boxed,"(8967281, 1974, 1980, 'person')",False,0.7336700923184114,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Metcalfe,boxed,"(8967281, 1986, 1994, 'person')",False,0.9562091503267974,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Hanley,boxed,"(8967281, 2000, 2006, 'person')",False,0.8505747126436781,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Edward Belcher,boxed,"(8967281, 2013, 2027, 'person')",False,0.8661971830985915,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Lamarck,boxed,"(8967281, 2276, 2283, 'person')",False,0.7849629918192442,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Deshayes,boxed,"(8967281, 2285, 2293, 'person')",False,0.8471337579617835,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Kiener,boxed,"(8967281, 2298, 2304, 'person')",False,0.7288651942117289,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Linnæus,boxed,"(8967281, 2454, 2461, 'person')",False,0.7840777597778292,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Deshayes,boxed,"(8967281, 2553, 2561, 'person')",False,0.7116341627437794,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Linnæus,boxed,"(8967281, 2831, 2838, 'person')",False,0.8081818181818182,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Lamarck,boxed,"(8967281, 2867, 2874, 'person')",False,0.7811531308121513,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Linn.,boxed,"(8967281, 2932, 2937, 'person')",False,0.7165702619938754,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Montagu,boxed,"(8967281, 2981, 2988, 'person')",False,0.858760940449631,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Lamarck,boxed,"(8967281, 3027, 3034, 'person')",False,0.8660518225735617,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Lamarck,boxed,"(8967281, 3065, 3072, 'person')",False,0.8626198083067093,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Adanson,boxed,"(8967281, 3085, 3092, 'person')",False,0.7116788321167883,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Gray,boxed,"(8967281, 3146, 3150, 'person')",False,0.8319383997321728,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Möller,boxed,"(8967281, 3227, 3233, 'person')",False,0.7971407443924082,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Gray,boxed,"(8967281, 3342, 3346, 'person')",False,0.7152317880794702,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Cuming,boxed,"(8967281, 3507, 3513, 'person')",False,0.8269981508115882,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,M'Andrew,boxed,"(8967281, 3730, 3738, 'person')",False,0.8794788273615635,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Linnæus,boxed,"(8967281, 4600, 4607, 'person')",False,0.8853338632750397,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Lamarck,boxed,"(8967281, 4663, 4670, 'person')",False,0.9531174480425326,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Linnæus,boxed,"(8967281, 4757, 4764, 'person')",False,0.8277803847958705,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Hanley,boxed,"(8967281, 4881, 4887, 'person')",False,0.8267716535433071,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Lamarck,boxed,"(8967281, 4918, 4925, 'person')",False,0.6504188880426505,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Pulteney,boxed,"(8967281, 5020, 5028, 'person')",False,0.7755385684503128,1,R4c_opusG1_dots_hocr_anchor
+8967281,person,Deshayes,boxed,"(8967281, 5046, 5054, 'person')",False,0.7692933897753175,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,Paris,boxed,,False,,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,Philippine Islands,boxed,"(8967281, 3528, 3546, 'locality')",False,0.9419655078018068,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,Shetland Islands,boxed,"(8967281, 3706, 3722, 'locality')",False,0.9655172413793104,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,Mediterranean,boxed,"(8967281, 3910, 3923, 'locality')",False,0.7902364607170099,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,Eastern Seas,boxed,"(8967281, 3957, 3969, 'locality')",False,0.9020134228187919,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,shores of Central America,boxed,"(8967281, 3978, 4003, 'locality')",False,0.934894858938861,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,New Zealand,boxed,"(8967281, 4036, 4047, 'locality')",False,0.8522597797189517,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,Australia,boxed,"(8967281, 4049, 4058, 'locality')",False,0.9348314606741573,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,Van Dieman's Land,boxed,"(8967281, 4064, 4081, 'locality')",False,0.9326602830974188,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,"Senegal, Mouth of the Gambia, West Africa",boxed,,False,,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,Seas of Europe,boxed,"(8967281, 4954, 4968, 'locality')",False,0.9315698677400805,1,R4c_opusG1_dots_hocr_anchor
+8967281,locality,Mediterranean,boxed,"(8967281, 5131, 5144, 'locality')",False,0.9165175909361956,1,R4c_opusG1_dots_hocr_anchor
+8967281,institution,British Museum,boxed,"(8967281, 2033, 2047, 'institution')",False,0.9540229885057471,1,R4c_opusG1_dots_hocr_anchor
+8967281,institution,Banksian Collection,boxed,"(8967281, 2057, 2076, 'institution')",False,0.8604754696821298,1,R4c_opusG1_dots_hocr_anchor
+8967281,institution,Linnæan Society,boxed,"(8967281, 2098, 2113, 'institution')",False,0.7302561930976075,2,R4c_opusG1_dots_hocr_anchor
+8967281,institution,Linnæan Society of London,boxed,"(8967281, 2402, 2427, 'institution')",False,0.8081447963800905,1,R4c_opusG1_dots_hocr_anchor
+8967281,institution,Cumingian collection,boxed,"(8967281, 3278, 3298, 'institution')",False,0.9283467044203241,1,R4c_opusG1_dots_hocr_anchor
+8967281,institution,Mus. Cuming,boxed,"(8967281, 4096, 4107, 'institution')",False,0.8971952173427199,1,R4c_opusG1_dots_hocr_anchor
+8967281,institution,Linnæan Society of London,boxed,"(8967281, 4839, 4864, 'institution')",False,0.9024179620034543,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,T. cornea,boxed,"(8967282, 198, 207, 'taxon')",False,0.8164167627835448,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,T. ungulina,boxed,"(8967282, 231, 242, 'taxon')",False,0.8906024791006054,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,TURRITELLA DUPLICATA,boxed,"(8967282, 335, 355, 'taxon')",False,0.7175347555897239,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turbo duplicatus,boxed,"(8967282, 1104, 1120, 'taxon')",False,0.9118029832816098,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turbo acutangulus,boxed,"(8967282, 1142, 1159, 'taxon')",False,0.8696719873706368,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turbo replicatus,boxed,"(8967282, 1185, 1201, 'taxon')",False,0.9034324026818773,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turbo acutangulus,boxed,"(8967282, 1237, 1254, 'taxon')",False,0.9012863789800201,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turbo duplicatus,boxed,"(8967282, 1292, 1308, 'taxon')",False,0.8543085002917721,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turritella duplicata,boxed,"(8967282, 1565, 1585, 'taxon')",False,0.8181749337372207,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turbo acutangulus,boxed,"(8967282, 1838, 1855, 'taxon')",False,0.9206625980819529,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,TURRITELLA TEREBRA,boxed,"(8967282, 2069, 2087, 'taxon')",False,0.8412411755048432,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turbo terebra,boxed,"(8967282, 2587, 2600, 'taxon')",False,0.8627988047808764,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turritella Archimedis,boxed,"(8967282, 2646, 2667, 'taxon')",False,0.9277823577906018,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,T. terebra,boxed,"(8967282, 3216, 3226, 'taxon')",False,0.8019254403932814,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,T. Linnei,boxed,"(8967282, 3274, 3283, 'taxon')",False,0.6340621403912543,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,ungulinus,boxed,"(8967282, 3288, 3297, 'taxon')",False,0.7923990498812351,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,T. communis,boxed,"(8967282, 3309, 3320, 'taxon')",False,0.36363636363636365,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,T. cornea,boxed,"(8967282, 3339, 3348, 'taxon')",False,0.8362271234162365,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,TURRITELLA ATTENUATA,text_verified_box_missing,"(8967282, 3389, 3409, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turritella acutangula,boxed,"(8967282, 3956, 3977, 'taxon')",False,0.9221444168360816,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turbo acutangulus,boxed,"(8967282, 4027, 4044, 'taxon')",False,0.9023658192090396,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,Turbo acutangulus,boxed,"(8967282, 4126, 4143, 'taxon')",False,0.9275388838060384,1,R4c_opusG1_dots_hocr_anchor
+8967282,taxon,T. duplicatus,boxed,"(8967282, 4198, 4211, 'taxon')",False,0.8780869774725937,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Kiener,boxed,"(8967282, 38, 44, 'person')",False,0.7107843137254902,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Linnæus,boxed,"(8967282, 141, 148, 'person')",False,0.7388535031847133,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Lamarck,boxed,"(8967282, 209, 216, 'person')",False,0.7576036866359447,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Deshayes,boxed,"(8967282, 221, 229, 'person')",False,0.8337171052631579,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,LAMARCK,text_verified_box_missing,"(8967282, 1042, 1049, 'person')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8967282,person,Deshayes,boxed,"(8967282, 1069, 1077, 'person')",False,0.0,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Linnæus,boxed,"(8967282, 1122, 1129, 'person')",False,0.8985717743887679,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Linnæus,boxed,"(8967282, 1161, 1168, 'person')",False,0.9109709962168978,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Linnæus,boxed,"(8967282, 1203, 1210, 'person')",False,0.9181476846057572,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Linnæus,boxed,"(8967282, 1258, 1265, 'person')",False,0.8564836179049377,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Deshayes,boxed,"(8967282, 1425, 1433, 'person')",False,0.85,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Kiener,boxed,"(8967282, 1472, 1478, 'person')",False,0.7999389126450824,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Linnæus,boxed,"(8967282, 1828, 1835, 'person')",False,0.7489320388349514,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,LAMARCK,boxed,"(8967282, 2525, 2532, 'person')",False,0.8049632352941176,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Deshayes,boxed,"(8967282, 2552, 2560, 'person')",False,0.8499923931233836,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Linnæus,boxed,"(8967282, 2602, 2609, 'person')",False,0.6912416851441242,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Dillwyn,boxed,"(8967282, 2669, 2676, 'person')",False,0.8306010928961749,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Mawe,boxed,"(8967282, 2678, 2682, 'person')",False,0.9151599443671766,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Cuming,boxed,"(8967282, 2710, 2716, 'person')",False,0.9272253408179632,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Martyn,boxed,"(8967282, 2797, 2803, 'person')",False,0.816793893129771,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Cuming,boxed,"(8967282, 3131, 3137, 'person')",False,0.8561151079136691,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Deshayes,boxed,"(8967282, 3299, 3307, 'person')",False,0.8200208240368883,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Philippi,boxed,"(8967282, 3322, 3330, 'person')",False,0.7855438117967951,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Lamarck,boxed,"(8967282, 3352, 3359, 'person')",False,0.8708452041785375,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Deshayes,boxed,"(8967282, 3979, 3987, 'person')",False,0.8470588235294118,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Linn.,boxed,"(8967282, 4046, 4051, 'person')",False,0.6526813003612114,1,R4c_opusG1_dots_hocr_anchor
+8967282,person,Linnæus,boxed,"(8967282, 4098, 4105, 'person')",False,0.8030896933364077,1,R4c_opusG1_dots_hocr_anchor
+8967282,locality,Eastern Seas,boxed,"(8967282, 1218, 1230, 'locality')",False,0.9331738164416339,1,R4c_opusG1_dots_hocr_anchor
+8967282,locality,Philippine Islands,boxed,"(8967282, 2690, 2708, 'locality')",False,0.9385751520417028,1,R4c_opusG1_dots_hocr_anchor
+8967282,locality,Island of Negros,boxed,"(8967282, 3170, 3186, 'locality')",False,0.8366953166111208,1,R4c_opusG1_dots_hocr_anchor
+8967282,locality,Philippines,boxed,"(8967282, 3199, 3210, 'locality')",False,0.9037311307319852,1,R4c_opusG1_dots_hocr_anchor
+8967282,institution,Mus. Cuming,box_ambiguous,"(8967282, 320, 331, 'institution')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8967282,institution,Linnæan collection,boxed,"(8967282, 1370, 1388, 'institution')",False,0.9288270784333776,1,R4c_opusG1_dots_hocr_anchor
+8967282,institution,Mus. Cuming,boxed,"(8967282, 2054, 2065, 'institution')",False,0.8751115075825157,1,R4c_opusG1_dots_hocr_anchor
+8967282,institution,Mus. Cuming,box_ambiguous,"(8967282, 3374, 3385, 'institution')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8967290,taxon,T. lentiginosa,boxed,"(8967290, 377, 391, 'taxon')",False,0.9395632300660234,1,R4c_opusG1_dots_hocr_anchor
+8967290,taxon,T. goniostoma,boxed,"(8967290, 534, 547, 'taxon')",False,0.8545129978801741,1,R4c_opusG1_dots_hocr_anchor
+8967290,taxon,T. lentiginosa,boxed,"(8967290, 747, 761, 'taxon')",False,0.9080915249904129,1,R4c_opusG1_dots_hocr_anchor
+8967333,taxon,CASSIDARIA,boxed,"(8967333, 25, 35, 'taxon')",False,0.9864554050600562,1,R4c_opusG1_dots_hocr_anchor
+8967333,person,Landsborough,boxed,"(8967333, 312, 324, 'person')",False,0.8962156894591522,1,R4c_opusG1_dots_hocr_anchor
+8967345,taxon,E B U R N A,boxed,,False,,1,R4c_opusG1_dots_hocr_anchor
+8967345,person,Crabbe,boxed,"(8967345, 240, 246, 'person')",False,0.2802874743326489,1,R4c_opusG1_dots_hocr_anchor
+8992328,taxon,Lanius collurio,boxed,"(8992328, 2213, 2228, 'taxon')",False,0.7536245799327892,1,R4c_opusG1_dots_hocr_anchor
+8992328,person,Mathias Rausch,boxed,"(8992328, 2046, 2060, 'person')",False,0.8359730165713448,2,R4c_opusG1_dots_hocr_anchor
+8992328,person,H. A. Macpherson,boxed,"(8992328, 2869, 2885, 'person')",False,0.886309124052576,1,R4c_opusG1_dots_hocr_anchor
+8992328,locality,Kent,boxed,"(8992328, 412, 416, 'locality')",False,0.7665847665847666,1,R4c_opusG1_dots_hocr_anchor
+8992328,locality,Maidstone,boxed,"(8992328, 915, 924, 'locality')",False,0.8878832447109402,1,R4c_opusG1_dots_hocr_anchor
+8992328,locality,Europe,boxed,"(8992328, 2367, 2373, 'locality')",False,0.6927678085916259,1,R4c_opusG1_dots_hocr_anchor
+8992379,taxon,M. minuta,boxed,"(8992379, 1839, 1848, 'taxon')",False,0.6723646723646723,1,R4c_opusG1_dots_hocr_anchor
+8992379,taxon,M. leucura,boxed,"(8992379, 1906, 1916, 'taxon')",False,0.8469721767594108,1,R4c_opusG1_dots_hocr_anchor
+8992379,taxon,M. parva,boxed,"(8992379, 1979, 1987, 'taxon')",False,0.8150866114856217,1,R4c_opusG1_dots_hocr_anchor
+8992379,taxon,M. hyperythra,boxed,"(8992379, 2054, 2067, 'taxon')",False,0.7396794310158223,1,R4c_opusG1_dots_hocr_anchor
+8992379,taxon,Munia atricapilla,boxed,"(8992379, 2314, 2331, 'taxon')",False,0.896665398757449,2,R4c_opusG1_dots_hocr_anchor
+8992379,taxon,Quelea quelea,boxed,"(8992379, 2541, 2554, 'taxon')",False,0.8786375217916053,1,R4c_opusG1_dots_hocr_anchor
+8992379,taxon,Q. russi,boxed,"(8992379, 2587, 2595, 'taxon')",False,0.7946142338106433,1,R4c_opusG1_dots_hocr_anchor
+8992379,taxon,Paroaria cervicalis,boxed,"(8992379, 2681, 2700, 'taxon')",False,0.7393997797356828,1,R4c_opusG1_dots_hocr_anchor
+8992379,taxon,P. capitata,boxed,"(8992379, 2735, 2746, 'taxon')",False,0.9383318544809228,1,R4c_opusG1_dots_hocr_anchor
+8992379,person,Seebohm,boxed,"(8992379, 870, 877, 'person')",False,0.9686673165297313,1,R4c_opusG1_dots_hocr_anchor
+8992379,locality,Berwickshire,boxed,"(8992379, 33, 45, 'locality')",False,0.8633894380621605,1,R4c_opusG1_dots_hocr_anchor
+8992379,locality,Yorkshire,boxed,"(8992379, 55, 64, 'locality')",False,0.8375663167400383,1,R4c_opusG1_dots_hocr_anchor
+8992379,locality,Scarborough,boxed,"(8992379, 93, 104, 'locality')",False,0.8398078242964997,1,R4c_opusG1_dots_hocr_anchor
+8992379,locality,Wells,boxed,"(8992379, 214, 219, 'locality')",False,0.7994127362818866,1,R4c_opusG1_dots_hocr_anchor
+8992379,locality,Norfolk,boxed,"(8992379, 305, 312, 'locality')",False,0.9473684210526315,1,R4c_opusG1_dots_hocr_anchor
+8992379,locality,Yorkshire,boxed,"(8992379, 333, 342, 'locality')",False,1.0,1,R4c_opusG1_dots_hocr_anchor
+8992379,locality,Cheshire,boxed,"(8992379, 355, 363, 'locality')",False,0.8252403253635692,1,R4c_opusG1_dots_hocr_anchor
+8992379,locality,Shetlands,boxed,"(8992379, 398, 407, 'locality')",False,0.8568301225919439,1,R4c_opusG1_dots_hocr_anchor
+8992379,date,"October 23rd, 1889",boxed,"(8992379, 106, 124, 'date')",False,0.8533772652388797,2,R4c_opusG1_dots_hocr_anchor
+8992379,date,1887,boxed,"(8992379, 176, 180, 'date')",False,0.4825777444735856,1,R4c_opusG1_dots_hocr_anchor
+8992379,date,1900,boxed,"(8992379, 223, 227, 'date')",False,0.5692361353331008,1,R4c_opusG1_dots_hocr_anchor
+8992379,date,1904,boxed,"(8992379, 256, 260, 'date')",False,0.654169360051713,1,R4c_opusG1_dots_hocr_anchor
+8992379,date,1905,boxed,"(8992379, 274, 278, 'date')",False,0.5697974217311234,1,R4c_opusG1_dots_hocr_anchor
+8992379,date,1906,boxed,"(8992379, 290, 294, 'date')",False,0.574800416522041,1,R4c_opusG1_dots_hocr_anchor
+8992379,date,1907,boxed,"(8992379, 346, 350, 'date')",False,0.8205912334352702,1,R4c_opusG1_dots_hocr_anchor
+8992379,date,June 1903,boxed,"(8992379, 380, 389, 'date')",False,0.9297520661157025,1,R4c_opusG1_dots_hocr_anchor
+8992379,date,1906,boxed,"(8992379, 444, 448, 'date')",False,0.48044692737430167,1,R4c_opusG1_dots_hocr_anchor
+8992379,date,1887,boxed,"(8992379, 2369, 2373, 'date')",False,0.6673500768836494,1,R4c_opusG1_dots_hocr_anchor
+8992379,date,spring of 1896,boxed,"(8992379, 2494, 2508, 'date')",False,0.8643580181140117,1,R4c_opusG1_dots_hocr_anchor
+8992408,taxon,Fringilla,boxed,"(8992408, 1525, 1534, 'taxon')",False,0.7786024619840695,1,R4c_opusG1_dots_hocr_anchor
+8992408,taxon,Fringilla,boxed,"(8992408, 1631, 1640, 'taxon')",False,0.6982877025913378,1,R4c_opusG1_dots_hocr_anchor
+8992408,taxon,Passer,boxed,"(8992408, 1660, 1666, 'taxon')",False,0.7296308084022916,1,R4c_opusG1_dots_hocr_anchor
+8992408,taxon,Emberizinæ,boxed,,False,,1,R4c_opusG1_dots_hocr_anchor
+8992408,person,H. A. Macpherson,boxed,"(8992408, 275, 291, 'person')",False,0.8658280922431866,1,R4c_opusG1_dots_hocr_anchor
+8992408,person,Charles A. Witchell,boxed,"(8992408, 436, 455, 'person')",False,0.8396682440339898,1,R4c_opusG1_dots_hocr_anchor
+8992408,person,H. A. Macpherson,boxed,"(8992408, 605, 621, 'person')",False,0.9158411080119265,1,R4c_opusG1_dots_hocr_anchor
+8992408,person,Alexander von Homeyer,boxed,"(8992408, 851, 872, 'person')",False,0.9043860874423802,1,R4c_opusG1_dots_hocr_anchor
+8992408,person,Howard Saunders,boxed,"(8992408, 1215, 1230, 'person')",False,0.8503066078285288,1,R4c_opusG1_dots_hocr_anchor
+8992489,taxon,Fringilla montifringilla,text_verified_box_missing,"(8992489, 81, 105, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992489,person,LINN.,text_verified_box_missing,"(8992489, 107, 112, 'person')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992489,person,Howard Saunders,boxed,"(8992489, 150, 165, 'person')",False,0.8650277175222946,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Faroes,boxed,"(8992489, 180, 186, 'locality')",False,0.9667786487495335,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Norway,boxed,"(8992489, 314, 320, 'locality')",False,0.8296795952782462,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,valley of the Amur,boxed,"(8992489, 328, 346, 'locality')",False,0.954175704989154,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Japan,boxed,"(8992489, 380, 385, 'locality')",False,0.7904191616766467,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,China,boxed,"(8992489, 387, 392, 'locality')",False,0.7508324084350722,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Northern India,boxed,"(8992489, 394, 408, 'locality')",False,0.8261851015801355,2,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Asia Minor,boxed,"(8992489, 410, 420, 'locality')",False,0.7624464226838114,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Europe,boxed,"(8992489, 439, 445, 'locality')",False,0.8761274804570054,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,African side of the Mediterranean,boxed,"(8992489, 522, 555, 'locality')",False,0.8716398713826367,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Belgium,boxed,"(8992489, 587, 594, 'locality')",False,0.7642578487832064,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Holland,boxed,"(8992489, 596, 603, 'locality')",False,0.6679841897233202,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Germany,boxed,"(8992489, 605, 612, 'locality')",False,0.7935265872310154,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Heligoland,boxed,"(8992489, 618, 628, 'locality')",False,0.9261213720316622,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Pyrenees,boxed,"(8992489, 683, 691, 'locality')",False,0.840443686006826,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Alps,boxed,"(8992489, 697, 701, 'locality')",False,0.6854017924958226,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Ardennes,boxed,"(8992489, 710, 718, 'locality')",False,0.963302752293578,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Great Britain,boxed,"(8992489, 783, 796, 'locality')",False,0.865499008592201,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Scotland,boxed,"(8992489, 1053, 1061, 'locality')",False,0.7914464199903892,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,England,boxed,"(8992489, 1070, 1077, 'locality')",False,0.7715808170515097,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,Cornwall,boxed,"(8992489, 1089, 1097, 'locality')",False,0.7043005337899083,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,west of England,boxed,"(8992489, 1103, 1118, 'locality')",False,0.8640552995391705,1,R4c_opusG1_dots_hocr_anchor
+8992489,locality,south of Ireland,boxed,"(8992489, 1128, 1144, 'locality')",False,0.8759396371446335,1,R4c_opusG1_dots_hocr_anchor
+8992643,taxon,TURDIDÆ,boxed,"(8992643, 22, 29, 'taxon')",False,0.0,1,R4c_opusG1_dots_hocr_anchor
+8992643,taxon,SYLVIINÆ,text_verified_box_missing,"(8992643, 42, 50, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992643,taxon,Phylloscopus proregulus,text_verified_box_missing,"(8992643, 78, 101, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992643,taxon,TURDIDÆ,box_ambiguous,"(8992643, 387, 394, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992643,taxon,SYLVIINÆ,text_verified_box_missing,"(8992643, 407, 415, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992643,taxon,Phylloscopus tristis,text_verified_box_missing,"(8992643, 444, 464, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992643,taxon,TURDIDÆ,boxed,"(8992643, 546, 553, 'taxon')",False,0.24981251131397245,1,R4c_opusG1_dots_hocr_anchor
+8992643,taxon,SYLVIINÆ,text_verified_box_missing,"(8992643, 566, 574, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992643,taxon,Phylloscopus viridanus,text_verified_box_missing,"(8992643, 607, 629, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992643,person,John S. Tulloch,boxed,"(8992643, 303, 318, 'person')",False,0.8692971639950678,1,R4c_opusG1_dots_hocr_anchor
+8992643,person,BLYTH,boxed,"(8992643, 466, 471, 'person')",False,0.8751551693562688,1,R4c_opusG1_dots_hocr_anchor
+8992643,person,BLYTH,text_verified_box_missing,"(8992643, 631, 636, 'person')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992643,locality,Norfolk,boxed,"(8992643, 152, 159, 'locality')",False,0.6853399593404111,1,R4c_opusG1_dots_hocr_anchor
+8992643,locality,Shetlands,boxed,"(8992643, 214, 223, 'locality')",False,0.8362734288864389,1,R4c_opusG1_dots_hocr_anchor
+8992643,locality,Lerwick,boxed,"(8992643, 322, 329, 'locality')",False,0.7499161542761319,1,R4c_opusG1_dots_hocr_anchor
+8992643,locality,Orkneys,boxed,"(8992643, 521, 528, 'locality')",False,0.8338368580060423,1,R4c_opusG1_dots_hocr_anchor
+8992643,locality,Lincolnshire,boxed,"(8992643, 665, 677, 'locality')",False,0.753700414446418,1,R4c_opusG1_dots_hocr_anchor
+8992643,locality,Sule Skerry,boxed,,False,,1,R4c_opusG1_dots_hocr_anchor
+8992643,locality,Sutherlandshire,boxed,,False,,1,R4c_opusG1_dots_hocr_anchor
+8992643,date,"October, 1896",boxed,"(8992643, 164, 177, 'date')",False,0.9523935118027166,1,R4c_opusG1_dots_hocr_anchor
+8992643,date,"April 15th and 24th, 1904",boxed,"(8992643, 232, 257, 'date')",False,0.791341049230059,2,R4c_opusG1_dots_hocr_anchor
+8992643,date,May,boxed,,False,,1,R4c_opusG1_dots_hocr_anchor
+8992643,date,May 27th,boxed,"(8992643, 338, 346, 'date')",False,0.7938718662952646,1,R4c_opusG1_dots_hocr_anchor
+8992643,date,1902,boxed,"(8992643, 532, 536, 'date')",False,0.8241875332978157,1,R4c_opusG1_dots_hocr_anchor
+8992643,date,"September 5th, 1896",boxed,"(8992643, 682, 701, 'date')",False,0.8461657151674125,1,R4c_opusG1_dots_hocr_anchor
+8992643,date,"September 5th, 1902",boxed,"(8992643, 764, 783, 'date')",False,0.96,1,R4c_opusG1_dots_hocr_anchor
+8992644,taxon,TURDIDÆ,boxed,"(8992644, 204, 211, 'taxon')",False,0.0,1,R4c_opusG1_dots_hocr_anchor
+8992644,taxon,SYLVIINÆ,text_verified_box_missing,"(8992644, 224, 232, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992644,taxon,Aedon galactodes,text_verified_box_missing,"(8992644, 256, 272, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992644,taxon,TURDIDÆ,boxed,"(8992644, 355, 362, 'taxon')",False,0.0,1,R4c_opusG1_dots_hocr_anchor
+8992644,taxon,SYLVIINÆ,text_verified_box_missing,"(8992644, 375, 383, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992644,taxon,Aedon familiaris,text_verified_box_missing,"(8992644, 412, 428, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992644,taxon,TURDIDÆ,boxed,"(8992644, 490, 497, 'taxon')",False,0.7573099415204678,1,R4c_opusG1_dots_hocr_anchor
+8992644,taxon,SYLVIINÆ,text_verified_box_missing,"(8992644, 510, 518, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992644,taxon,Lusciniola schwarzi,text_verified_box_missing,"(8992644, 544, 563, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992644,person,TEMM.,text_verified_box_missing,"(8992644, 274, 279, 'person')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992644,person,RADDE,boxed,"(8992644, 565, 570, 'person')",False,0.8723296032553408,1,R4c_opusG1_dots_hocr_anchor
+8992644,person,Haigh,boxed,"(8992644, 661, 666, 'person')",False,0.8820017059994313,1,R4c_opusG1_dots_hocr_anchor
+8992644,locality,Shetlands,boxed,"(8992644, 102, 111, 'locality')",False,0.8168365669187767,1,R4c_opusG1_dots_hocr_anchor
+8992644,locality,Isle of Man,boxed,"(8992644, 161, 172, 'locality')",False,0.7202494106912022,1,R4c_opusG1_dots_hocr_anchor
+8992644,locality,Sussex,boxed,"(8992644, 315, 321, 'locality')",False,0.796293528620535,1,R4c_opusG1_dots_hocr_anchor
+8992644,locality,Devon,boxed,"(8992644, 326, 331, 'locality')",False,0.7790794979079498,1,R4c_opusG1_dots_hocr_anchor
+8992644,locality,"Hythe, Kent",boxed,"(8992644, 449, 460, 'locality')",False,0.8406819517930629,1,R4c_opusG1_dots_hocr_anchor
+8992644,locality,Lincolnshire side of the Humber,boxed,"(8992644, 621, 652, 'locality')",False,0.8357939424661006,2,R4c_opusG1_dots_hocr_anchor
+8992644,date,"May, 1901",boxed,"(8992644, 115, 124, 'date')",False,0.9006265227984686,1,R4c_opusG1_dots_hocr_anchor
+8992644,date,May 1901 and 1905,boxed,,False,,1,R4c_opusG1_dots_hocr_anchor
+8992644,date,"July 15th, 1907",boxed,"(8992644, 465, 480, 'date')",False,0.9490182954038375,1,R4c_opusG1_dots_hocr_anchor
+8992644,date,"October, 1898",boxed,"(8992644, 599, 612, 'date')",False,0.8431605172618342,1,R4c_opusG1_dots_hocr_anchor
+8992647,taxon,MOTACILLIDÆ,boxed,"(8992647, 22, 33, 'taxon')",False,0.6501986097318768,1,R4c_opusG1_dots_hocr_anchor
+8992647,taxon,Motacilla melanocephala,text_verified_box_missing,"(8992647, 63, 86, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992647,taxon,M. flava,boxed,"(8992647, 168, 175, 'taxon')",False,0.6791744840525328,2,R4c_opusG1_dots_hocr_anchor
+8992647,taxon,MOTACILLIDÆ,text_verified_box_missing,"(8992647, 211, 222, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992647,taxon,Motacilla beema,text_verified_box_missing,"(8992647, 242, 257, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992647,taxon,MOTACILLIDÆ,text_verified_box_missing,"(8992647, 339, 350, 'taxon')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992647,taxon,Motacilla cinereocapilla,boxed,"(8992647, 379, 403, 'taxon')",False,0.8802901091894477,1,R4c_opusG1_dots_hocr_anchor
+8992647,taxon,M. flava,boxed,"(8992647, 614, 621, 'taxon')",False,0.8153875165000943,1,R4c_opusG1_dots_hocr_anchor
+8992647,person,LICHT.,text_verified_box_missing,"(8992647, 88, 94, 'person')",False,0.0,0,R4c_opusG1_dots_hocr_anchor
+8992647,person,SYKES,boxed,"(8992647, 259, 264, 'person')",False,0.409140201394268,1,R4c_opusG1_dots_hocr_anchor
+8992647,person,SAVI,boxed,"(8992647, 405, 409, 'person')",False,0.004152551633701235,1,R4c_opusG1_dots_hocr_anchor
+8992647,locality,Willingdon,boxed,"(8992647, 116, 126, 'locality')",False,0.8192612137203166,1,R4c_opusG1_dots_hocr_anchor
+8992647,locality,"Rottingdean, Sussex",boxed,"(8992647, 289, 308, 'locality')",False,0.8943736299423561,1,R4c_opusG1_dots_hocr_anchor
+8992647,locality,Penzance,boxed,"(8992647, 458, 466, 'locality')",False,0.6919323019416468,1,R4c_opusG1_dots_hocr_anchor
+8992647,locality,"Sheringham, Norfolk",boxed,"(8992647, 484, 503, 'locality')",False,0.9016184686164969,1,R4c_opusG1_dots_hocr_anchor
+8992647,date,"May 13th, 1906",boxed,"(8992647, 131, 145, 'date')",False,0.809254965218268,1,R4c_opusG1_dots_hocr_anchor
+8992647,date,"April 20th, 1898",boxed,"(8992647, 313, 329, 'date')",False,0.9269331585845347,1,R4c_opusG1_dots_hocr_anchor
+8992647,date,May,boxed,,False,,1,R4c_opusG1_dots_hocr_anchor
+8992647,date,1842,boxed,"(8992647, 515, 519, 'date')",False,0.8323036187113857,1,R4c_opusG1_dots_hocr_anchor
