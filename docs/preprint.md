@@ -30,7 +30,9 @@ correctness. **[exploratory]** Across 24 OCR versions of the same pages, the sha
 survived OCR intact predicted extraction almost exactly (Spearman 0.95 and 1.00), while page character
 error rate did not (−0.11 and −0.61). Four Claude models differed by at most 0.05 in extraction F1 but by
 0.15 in linking recall. Three routes past bad OCR (modern OCR, LLM repair of legacy OCR, reading the page
-image) reached similar F1 but left very different evidence for an auditor. On these books, OCR was the
+image) reached similar F1 but left very different evidence for an auditor; against hand-drawn boxes, image
+positions borrowed from BHL's existing OCR word boxes through the quote were right for 96% of boxed values,
+against 40% for boxes drawn by a vision model. On these books, OCR was the
 first bottleneck and modern OCR removed most of it; after that, trust was limited by entity resolution and
 by the definition of what counts as a datum, not by the extraction model. We do not claim this for other
 languages, layouts, print eras, tables or handwriting. **[separate study]** In a pre-registered training
@@ -332,10 +334,41 @@ Each row is a short check on the same 16 test pages unless stated; details and r
 | --- | --- |
 | Does a cheaper or stronger extraction model change the picture? | Value F1 (G1, Butler / Reeve) on modern OCR: Haiku 5.5 0.94 / 0.95, Sonnet 5.5 0.93 / 0.97, Opus 5.5 0.95 / 0.98, Fable 5.2 0.96 / 0.98; on legacy OCR all 0.58–0.65. Cost per 1,000 page-passes: Haiku US$0.6 (batch), Sonnet 10 (sync), Opus 11 (batch), Fable 43 (sync). The model gap (≤ 0.05) is small next to the OCR gap (about 0.35). |
 | Is repair driven by a remembered page? | No sign of it. In the expert text, 69 gold names got a visible typo (two letters swapped) and 29 binomials got a fluent epithet swap from elsewhere in the same book. Opus and Fable restored 65–68 of the typos, Haiku 54; none of the three restored any of the 29 fluent swaps. This does not rule out memorisation in general. |
-| Can a vision model give image-level evidence? | Values yes, boxes no. Reading the image and drawing a box per mention (V3), Opus got 96–98% of values right, but the box contained the right word (Internet Archive hOCR words, lenient match) for 67% (Butler) and 40% (Reeve, dense two-column pages); with a strict criterion (IoU ≥ 0.5 against the whole printed value) 52% and 23%. |
+| Can a vision model give image-level evidence? | Values yes, boxes no. Reading the image and drawing a box per mention (V3), Opus got 96–98% of values right, but the box contained the right word (Internet Archive hOCR words, lenient match) for 67% (Butler) and 40% (Reeve, dense two-column pages); with a strict criterion (IoU ≥ 0.5 against the whole printed value) 52% and 23%. Against hand-drawn boxes, see 6.5. |
 | Do cheap signals find the errors? | On legacy OCR, two mechanical checks (OCR-junk characters; no exact GBIF match for a taxon) flagged 25% of outputs and caught 55% of errors at 77% precision; model disagreement caught 7%. On modern OCR errors were rare (about 3%) and no cheap signal found them. |
 | Does it run on whole books? | The frozen G1 prompt on 682 pages: 7.5 minutes per batch, US$7.64 (Opus), US$0.40 (Haiku); the 16 test pages inside the run reproduced the evaluated F1 (0.96 / 0.98). In a 60-item blind spot-check, all 25 decided Opus outputs outside the sample were correct; 19 of 21 "unsure" items were index entries, and ruling BHL `Index` pages out of scope cut the review queue from 1,404 to 555 mentions. Median review time 30 s per item (9 timed items). |
 | Does it hold on another discipline? | 8 botany pages (PCAS 1898, no expert transcription, value-level, pages pooled, Opus): legacy OCR 0.70, repair 0.83, image only 0.83 as labelled (taxa 0.73, 0.96, 0.99). After five boundary conventions were adjudicated, having seen model output: 0.80, 0.94, 0.94. Both versions are reported. |
+
+### 6.5 Where image coordinates should come from
+
+The check above used hOCR as its reference, and hOCR misses the names legacy OCR broke. So the author drew
+gold boxes by hand on blank scans for all 350 primary test mentions (360 boxes, one per line segment;
+84 minutes; no OCR or model box shown), and the plan, scorer, quote-anchor matcher and its threshold
+(chosen on development pages) were frozen before any route ran. A box is right when the union of predicted
+boxes overlaps the union of gold boxes with IoU ≥ 0.5. Two measures: *grounded value F1* (field, value and
+box all right; all gold mentions in the denominator) and, holding one extraction fixed (Opus G1 on
+dots.mocr), the quality of the box alone.
+
+| Coordinate source (fixed extraction) | Given a box | Right when given | Wrong (IoU < 0.1) | Grounded F1, Butler / Reeve |
+| --- | --- | --- | --- | --- |
+| BHL legacy hOCR word boxes + local quote anchor | 0.88 | **0.96** | 0.02 | 0.73 / 0.87 |
+| OCRia-nano-1 line boxes + local quote anchor | 0.94 | 0.71 | 0.03 | 0.74 / 0.59 |
+| OCRia-1 attention word positions (`ocria_grounding`) | 1.00 | 0.27 | 0.12 | 0.40 / 0.17 |
+| Opus reading the image, own boxes (V3; own extraction) | 1.00 | 0.40 | 0.37 | 0.60 / 0.25 |
+
+*Image-level grounding on the 16 test pages (exploratory). The quote anchor matches the value with
+15 characters of context on each side against the OCR layer's lines and returns one box per line, or
+`box missing` / `ambiguous`; V3 values carry no text position and are paired with gold by maximum IoU, in
+their favour. Results: `results/level3_anchor/`.*
+
+Borrowing the word boxes BHL already has, through the quote, gave right boxes for 96% of the values it
+boxed; what it could not place it marked as missing rather than guessing (35 values, mostly names that
+legacy OCR broke). Line boxes from a small layout model need no legacy OCR, but placing a word inside a
+line by character position makes the box loose. A document model's attention put words on the right line
+(median vertical offset 0) but small and shifted along it (median area 0.36 of the gold box). With OCRia-1's
+own text instead of dots.mocr, extraction fell to 0.91 / 0.92 and the ranking held. Shrinking every gold box
+to the ink inside it (median area 0.93 of the drawn box) or leaving out the 10 values broken across lines
+changed no ranking. GPU cost US$0.29; extraction US$0.19.
 
 ---
 
@@ -357,7 +390,8 @@ extraction yields values sliced from text, with a line and a quote an auditor ca
 Repair yields the model's reading, of which about one in twelve changed values is a confident wrong
 reading. Image reading yields a transcription with no text anchor and boxes that cannot be trusted as
 pointers. Where records go to GBIF or into a citable dataset, the route should be chosen on audit cost per
-value as well as on F1, and image coordinates should come from OCR word boxes.
+value as well as on F1, and image coordinates should come from an OCR layer's word boxes, matched by the
+quote, not from the model (Section 6.5).
 
 ### 7.3 What the null evidence result means
 
@@ -413,6 +447,8 @@ does not replace re-OCR. GPU cost was about US$5.93.
   the prompt are reported both ways. The development pages are not blind.
 - **Exploratory work** was designed after unsealing and needs a fresh test.
 - **Linking** was scored on birds only (34 names); molluscs, with heavier synonymy, were deferred.
+- **Image boxes** were drawn by one person on 16 pages; the hOCR route only applies where a page's legacy
+  OCR exists and the name survived it.
 - **Review time** comes from 9 timed spot-check items, not a review-time study.
 - **The training study** used one 0.6B model, one reward family and two seeds, and measured line repair, not
   extraction; its test inside the extraction pipeline was designed after unsealing (exploratory).

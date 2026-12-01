@@ -1,0 +1,55 @@
+subset,book,value_correct,coverage,strict_hit_among_boxed,wrong_box_rate,hit_among_all,box_missing,box_ambiguous,route,setting
+all,both,343,1.0,0.397,0.367,0.397,0,0,R1_opus_V3_image,as drawn
+all,Butler,132,1.0,0.629,0.167,0.629,0,0,R1_opus_V3_image,as drawn
+all,Reeve,211,1.0,0.251,0.493,0.251,0,0,R1_opus_V3_image,as drawn
+all,both,322,0.997,0.277,0.115,0.276,1,0,R2_ocria_text_ocria_attention,as drawn
+all,Butler,125,0.992,0.435,0.016,0.432,1,0,R2_ocria_text_ocria_attention,as drawn
+all,Reeve,197,1.0,0.178,0.178,0.178,0,0,R2_ocria_text_ocria_attention,as drawn
+all,both,339,0.997,0.266,0.124,0.265,1,0,R2c_opusG1_dots_ocria_attention,as drawn
+all,Butler,130,0.992,0.419,0.023,0.415,1,0,R2c_opusG1_dots_ocria_attention,as drawn
+all,Reeve,209,1.0,0.172,0.187,0.172,0,0,R2c_opusG1_dots_ocria_attention,as drawn
+all,both,322,0.947,0.715,0.033,0.677,6,11,R3_ocria_text_nano_anchor,as drawn
+all,Butler,125,0.968,0.81,0.017,0.784,0,4,R3_ocria_text_nano_anchor,as drawn
+all,Reeve,197,0.934,0.652,0.043,0.609,6,7,R3_ocria_text_nano_anchor,as drawn
+all,both,339,0.941,0.712,0.031,0.67,6,14,R3c_opusG1_dots_nano_anchor,as drawn
+all,Butler,130,0.946,0.821,0.0,0.777,0,7,R3c_opusG1_dots_nano_anchor,as drawn
+all,Reeve,209,0.938,0.643,0.051,0.603,6,7,R3c_opusG1_dots_nano_anchor,as drawn
+all,both,339,0.879,0.963,0.017,0.847,35,6,R4c_opusG1_dots_hocr_anchor,as drawn
+all,Butler,130,0.831,0.926,0.037,0.769,21,1,R4c_opusG1_dots_hocr_anchor,as drawn
+all,Reeve,209,0.909,0.984,0.005,0.895,14,5,R4c_opusG1_dots_hocr_anchor,as drawn
+all,both,343,1.0,0.382,0.373,0.382,0,0,R1_opus_V3_image,(a) ink-tightened
+all,Butler,132,1.0,0.606,0.167,0.606,0,0,R1_opus_V3_image,(a) ink-tightened
+all,Reeve,211,1.0,0.242,0.502,0.242,0,0,R1_opus_V3_image,(a) ink-tightened
+all,both,322,0.997,0.315,0.109,0.314,1,0,R2_ocria_text_ocria_attention,(a) ink-tightened
+all,Butler,125,0.992,0.476,0.016,0.472,1,0,R2_ocria_text_ocria_attention,(a) ink-tightened
+all,Reeve,197,1.0,0.213,0.168,0.213,0,0,R2_ocria_text_ocria_attention,(a) ink-tightened
+all,both,339,0.997,0.302,0.121,0.301,1,0,R2c_opusG1_dots_ocria_attention,(a) ink-tightened
+all,Butler,130,0.992,0.457,0.023,0.454,1,0,R2c_opusG1_dots_ocria_attention,(a) ink-tightened
+all,Reeve,209,1.0,0.206,0.182,0.206,0,0,R2c_opusG1_dots_ocria_attention,(a) ink-tightened
+all,both,322,0.947,0.59,0.033,0.559,6,11,R3_ocria_text_nano_anchor,(a) ink-tightened
+all,Butler,125,0.968,0.678,0.017,0.656,0,4,R3_ocria_text_nano_anchor,(a) ink-tightened
+all,Reeve,197,0.934,0.533,0.043,0.497,6,7,R3_ocria_text_nano_anchor,(a) ink-tightened
+all,both,339,0.941,0.596,0.031,0.56,6,14,R3c_opusG1_dots_nano_anchor,(a) ink-tightened
+all,Butler,130,0.946,0.699,0.0,0.662,0,7,R3c_opusG1_dots_nano_anchor,(a) ink-tightened
+all,Reeve,209,0.938,0.531,0.051,0.498,6,7,R3c_opusG1_dots_nano_anchor,(a) ink-tightened
+all,both,339,0.879,0.963,0.017,0.847,35,6,R4c_opusG1_dots_hocr_anchor,(a) ink-tightened
+all,Butler,130,0.831,0.926,0.037,0.769,21,1,R4c_opusG1_dots_hocr_anchor,(a) ink-tightened
+all,Reeve,209,0.909,0.984,0.005,0.895,14,5,R4c_opusG1_dots_hocr_anchor,(a) ink-tightened
+all,both,333,1.0,0.402,0.366,0.402,0,0,R1_opus_V3_image,(b) no multi-line values
+all,Butler,126,1.0,0.643,0.167,0.643,0,0,R1_opus_V3_image,(b) no multi-line values
+all,Reeve,207,1.0,0.256,0.488,0.256,0,0,R1_opus_V3_image,(b) no multi-line values
+all,both,313,0.997,0.269,0.115,0.268,1,0,R2_ocria_text_ocria_attention,(b) no multi-line values
+all,Butler,119,0.992,0.415,0.017,0.412,1,0,R2_ocria_text_ocria_attention,(b) no multi-line values
+all,Reeve,194,1.0,0.18,0.175,0.18,0,0,R2_ocria_text_ocria_attention,(b) no multi-line values
+all,both,329,0.997,0.259,0.125,0.258,1,0,R2c_opusG1_dots_ocria_attention,(b) no multi-line values
+all,Butler,124,0.992,0.398,0.024,0.395,1,0,R2c_opusG1_dots_ocria_attention,(b) no multi-line values
+all,Reeve,205,1.0,0.176,0.185,0.176,0,0,R2c_opusG1_dots_ocria_attention,(b) no multi-line values
+all,both,313,0.949,0.721,0.034,0.684,5,11,R3_ocria_text_nano_anchor,(b) no multi-line values
+all,Butler,119,0.966,0.817,0.017,0.79,0,4,R3_ocria_text_nano_anchor,(b) no multi-line values
+all,Reeve,194,0.938,0.659,0.044,0.619,5,7,R3_ocria_text_nano_anchor,(b) no multi-line values
+all,both,329,0.942,0.719,0.029,0.678,5,14,R3c_opusG1_dots_nano_anchor,(b) no multi-line values
+all,Butler,124,0.944,0.829,0.0,0.782,0,7,R3c_opusG1_dots_nano_anchor,(b) no multi-line values
+all,Reeve,205,0.941,0.653,0.047,0.615,5,7,R3c_opusG1_dots_nano_anchor,(b) no multi-line values
+all,both,329,0.875,0.962,0.017,0.842,35,6,R4c_opusG1_dots_hocr_anchor,(b) no multi-line values
+all,Butler,124,0.823,0.922,0.039,0.758,21,1,R4c_opusG1_dots_hocr_anchor,(b) no multi-line values
+all,Reeve,205,0.907,0.984,0.005,0.893,14,5,R4c_opusG1_dots_hocr_anchor,(b) no multi-line values

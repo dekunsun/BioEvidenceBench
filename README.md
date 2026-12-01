@@ -152,6 +152,17 @@ An AI result is more useful to a curator when the underlying record can be check
 
 In the repair experiment, about **92% of changed values** were correct; the rest illustrate why a repaired word must not be treated as automatically verified. Vision-model boxes located the right word for only **67% of Butler** and **40% of Reeve** values in a separate exploratory check, and overlapped the printed value well (IoU ≥ 0.5) for only **52%** and **23%**.
 
+**Where do trustworthy image positions come from?** A later exploratory test answered this against boxes the author drew by hand on blank scans for all 350 test mentions (plan frozen before any route ran). With the extraction held fixed (Opus, quote-checked, on modern OCR) and only the source of coordinates changed:
+
+| Coordinates from | Value given a box | Box right (IoU ≥ 0.5) when given | Confidently wrong box |
+| --- | --- | --- | --- |
+| **BHL's existing legacy-OCR word boxes**, matched to the modern text by its quote | 88% | **96%** | 2% |
+| OCRia-nano-1 line boxes, matched the same way | 94% | 71% | 3% |
+| OCRia-1's own word positions (from attention) | 100% | 27% | 12% |
+| The vision model's own boxes (separate extraction from the image) | 100% | 40% | 37% |
+
+Boxes should be borrowed from an OCR layer, not drawn by the model. BHL's 64 million pages already carry such a layer, and modern text can inherit it; the cost is names that legacy OCR broke, which more often get no box (honestly marked as missing). Shrinking the author's boxes to the ink inside them changed no ranking.
+
 Requiring a quote in the **pre-registered** extraction comparison did not improve measured accuracy, but **both conditions already extracted source values through code**. That result cannot establish that evidence is unnecessary. Its benefits — traceability and reduced audit effort — need different measures.
 
 ## Finding 5 — Two models can agree on the same mistake
@@ -246,8 +257,9 @@ Some of the most useful lessons came from unexpected issues: annotation boundari
 ## Work in progress and future work
 
 Now (exploratory, reported separately when done):
-- **Image-level grounding.** Can each extracted value be traced to its place on the scan? Four routes compared against boxes the author draws by hand on blank scans (`docs/notes/level3_plan.md`).
 - **Handwriting.** A small sample (up to about 10 pages) of William Roxburgh's 1794 handwritten report on Bengal fibre plants (British Library IOR/H/375, photographed by the author; photos not published).
+
+Done since: image-level grounding (Finding 4; `results/level3_anchor/`).
 
 Later, not scheduled: the frozen 本草綱目 test set (8 half-leaves); linking for the Reeve names; a second pre-registered round on new sealed pages (`PREREGISTRATION_v2.md`, draft); an evidence-sufficiency dataset (does an agent know when its evidence is not enough?).
 

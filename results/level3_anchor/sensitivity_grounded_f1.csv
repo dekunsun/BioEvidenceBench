@@ -1,0 +1,37 @@
+book,pages,tp,fp,fn,grounded_value_F1,lo,hi,route,setting
+Butler,7,83,55,54,0.604,0.344,0.817,R1_opus_V3_image,as drawn
+Reeve,9,53,164,160,0.247,0.096,0.633,R1_opus_V3_image,as drawn
+Butler,7,54,83,83,0.394,0.282,0.52,R2_ocria_text_ocria_attention,as drawn
+Reeve,9,35,180,178,0.164,0.123,0.2,R2_ocria_text_ocria_attention,as drawn
+Butler,7,54,82,83,0.396,0.287,0.521,R2c_opusG1_dots_ocria_attention,as drawn
+Reeve,9,36,179,177,0.168,0.135,0.21,R2c_opusG1_dots_ocria_attention,as drawn
+Butler,7,98,39,39,0.715,0.598,0.852,R3_ocria_text_nano_anchor,as drawn
+Reeve,9,120,95,93,0.561,0.517,0.638,R3_ocria_text_nano_anchor,as drawn
+Butler,7,101,35,36,0.74,0.63,0.853,R3c_opusG1_dots_nano_anchor,as drawn
+Reeve,9,126,89,87,0.589,0.544,0.686,R3c_opusG1_dots_nano_anchor,as drawn
+Butler,7,100,36,37,0.733,0.585,0.881,R4c_opusG1_dots_hocr_anchor,as drawn
+Reeve,9,187,28,26,0.874,0.76,0.926,R4c_opusG1_dots_hocr_anchor,as drawn
+Butler,7,80,58,57,0.582,0.337,0.768,R1_opus_V3_image,(a) ink-tightened
+Reeve,9,51,166,162,0.237,0.093,0.607,R1_opus_V3_image,(a) ink-tightened
+Butler,7,59,78,78,0.431,0.306,0.574,R2_ocria_text_ocria_attention,(a) ink-tightened
+Reeve,9,42,173,171,0.196,0.134,0.251,R2_ocria_text_ocria_attention,(a) ink-tightened
+Butler,7,59,77,78,0.432,0.302,0.578,R2c_opusG1_dots_ocria_attention,(a) ink-tightened
+Reeve,9,43,172,170,0.201,0.145,0.259,R2c_opusG1_dots_ocria_attention,(a) ink-tightened
+Butler,7,82,55,55,0.599,0.491,0.71,R3_ocria_text_nano_anchor,(a) ink-tightened
+Reeve,9,98,117,115,0.458,0.364,0.585,R3_ocria_text_nano_anchor,(a) ink-tightened
+Butler,7,86,50,51,0.63,0.537,0.721,R3c_opusG1_dots_nano_anchor,(a) ink-tightened
+Reeve,9,104,111,109,0.486,0.403,0.637,R3c_opusG1_dots_nano_anchor,(a) ink-tightened
+Butler,7,100,36,37,0.733,0.585,0.881,R4c_opusG1_dots_hocr_anchor,(a) ink-tightened
+Reeve,9,187,28,26,0.874,0.76,0.926,R4c_opusG1_dots_hocr_anchor,(a) ink-tightened
+Butler,7,81,51,50,0.616,0.362,0.818,R1_opus_V3_image,(b) no multi-line values
+Reeve,9,53,160,156,0.251,0.099,0.633,R1_opus_V3_image,(b) no multi-line values
+Butler,7,49,82,82,0.374,0.278,0.49,R2_ocria_text_ocria_attention,(b) no multi-line values
+Reeve,9,35,177,174,0.166,0.125,0.201,R2_ocria_text_ocria_attention,(b) no multi-line values
+Butler,7,49,81,82,0.375,0.281,0.49,R2c_opusG1_dots_ocria_attention,(b) no multi-line values
+Reeve,9,36,175,173,0.171,0.137,0.213,R2c_opusG1_dots_ocria_attention,(b) no multi-line values
+Butler,7,94,37,37,0.718,0.602,0.857,R3_ocria_text_nano_anchor,(b) no multi-line values
+Reeve,9,120,92,89,0.57,0.533,0.638,R3_ocria_text_nano_anchor,(b) no multi-line values
+Butler,7,97,33,34,0.743,0.639,0.858,R3c_opusG1_dots_nano_anchor,(b) no multi-line values
+Reeve,9,126,85,83,0.6,0.563,0.686,R3c_opusG1_dots_nano_anchor,(b) no multi-line values
+Butler,7,94,36,37,0.72,0.57,0.874,R4c_opusG1_dots_hocr_anchor,(b) no multi-line values
+Reeve,9,183,28,26,0.871,0.76,0.924,R4c_opusG1_dots_hocr_anchor,(b) no multi-line values
