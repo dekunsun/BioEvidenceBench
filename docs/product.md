@@ -31,7 +31,10 @@ languages, layouts, eras, tables, plates and handwriting were not tested.
 repairs legacy OCR, and reading the page image all reach value F1 of about 0.91–0.98. Only the first
 gives every value a mechanical trail back to the page; the others need a person for every repaired
 or unanchored value. Requiring evidence did not change accuracy, which says accuracy does not
-measure what evidence is for, not that evidence has no value.
+measure what evidence is for, not that evidence has no value. Pointing at the place on the scan
+works the same way: against boxes drawn by hand, positions borrowed from BHL's existing OCR word boxes
+through the quote were right for 96% of the values they placed; boxes a vision model drew itself, 40%
+(*exploratory*).
 
 **Recommendations**
 
@@ -74,7 +77,7 @@ person must check."*
 | --- | --- | --- | --- |
 | 1. Page → text | Re-OCR with a modern open model (or LLM repair, or reading the image) | Legacy OCR value F1 0.60 / 0.64; modern 0.95 / 0.98 *(pre-registered)*. Name preservation predicts extraction (Spearman 0.95 / 1.00), page CER does not | Keep investing in OCR, accepted per material type on name preservation |
 | 2. Text → mentions | The LLM returns a line + verbatim quote; code slices the value | Haiku 0.94 / 0.95, Opus 0.95 / 0.98 on modern OCR | The cheapest model that is good enough |
-| 3. Mentions → evidence | Quote checked character by character; image coordinates from OCR word boxes | No accuracy cost *(pre-registered)*; vision-model boxes hit the right word only 67% / 40% | Line + quote on every value; image coordinates from OCR |
+| 3. Mentions → evidence | Quote checked character by character; image coordinates from OCR word boxes | No accuracy cost *(pre-registered)*; against hand-drawn boxes, BHL's OCR word boxes matched by the quote are right for 96% of placed values, line boxes 71%, a document model's attention 27%, a vision model's own boxes 40% *(exploratory)* | Line + quote on every value; image coordinates borrowed from an OCR layer, never drawn by the model |
 | 4. Mentions → entities | The LLM proposes today's accepted name, then a GBIF / MolluscaBase lookup | Plain lookup loses 14 of 34 *(pre-registered)*; LLM linker 0.59 → 0.91; Opus 0.91 vs Haiku 0.76 | Its own workstream; a curator owns the taxonomy policy |
 | 5. Scope | A written definition of what counts as a datum | Botany F1 0.83 → 0.94 from five conventions; index pages were 16% of output | Write the scope first; filter BHL `Index` pages |
 | 6. Review | Random-sample QA plus targeted checks | Spot-check 25 / 25 correct on modern OCR; a second model found 10 real misses of 14; about 30 s per item | Route by text quality; never skip review on agreement |
@@ -151,7 +154,7 @@ is [published as a research model](https://github.com/dekunsun/BioEvidenceBench/
 
 **结论。** 在这两本英文印刷书上，可靠性损失最大的一环是 OCR，而现代 OCR 补回了大部分损失（值 F1 0.60 / 0.64 → 0.95 / 0.98，预注册）。OCR 的问题解决之后，拖后腿的不再是抽取模型，而是两件事：一是学名关联，直接查 GBIF，34 个已经正确抽出的鸟类学名里有 14 个没能关联到正确的物种（预注册）；二是"什么算一条数据"没有定义清楚，统一五条边界约定后，植物学 F1 就从 0.83 升到 0.94。这不等于 OCR 已经不用再投：其他语言、版式、年代、表格、图版和手写材料都没测过。
 
-**准确率相同，不等于证据相同。** 现代 OCR + 引语核对的抽取、LLM 读正旧 OCR、直接读扫描图，值 F1 都在约 0.91–0.98。只有第一条路线能让每个值机械地追溯回原页；另外两条，凡是读正过或没有锚点的值都要人来核。要求给证据没有改变准确率，这说明准确率衡量不到证据的用途，而不是证据没有价值。
+**准确率相同，不等于证据相同。** 现代 OCR + 引语核对的抽取、LLM 读正旧 OCR、直接读扫描图，值 F1 都在约 0.91–0.98。只有第一条路线能让每个值机械地追溯回原页；另外两条，凡是读正过或没有锚点的值都要人来核。要求给证据没有改变准确率，这说明准确率衡量不到证据的用途，而不是证据没有价值。指向扫描图上的位置也是一样：对照手工画的标准框，用引语把 BHL 现有 OCR 词框借过来，给出的位置 96% 正确；视觉模型自己画的框只有 40%（探索性）。
 
 **建议**
 
@@ -182,7 +185,7 @@ is [published as a research model](https://github.com/dekunsun/BioEvidenceBench/
 | --- | --- | --- | --- |
 | 1. 扫描页 → 文字 | 用现代开源模型重新 OCR（或 LLM 读正、直接读图） | 旧 OCR 值 F1 0.60 / 0.64，现代 OCR 0.95 / 0.98（预注册）；学名保留率能预测抽取（Spearman 0.95 / 1.00），整页错字率不能 | 继续投 OCR，按材料类型用学名保留率验收 |
 | 2. 文字 → 提及 | LLM 给行号和原文引语，代码切出值 | 现代 OCR 上 Haiku 0.94 / 0.95、Opus 0.95 / 0.98 | 用够用的最便宜模型 |
-| 3. 提及 → 证据 | 引语逐字核对；图像坐标来自 OCR 词坐标 | 不降低准确率（预注册）；视觉模型画的框只有 67% / 40% 落在对的词上 | 每个值带行号和引语；图像坐标从 OCR 来 |
+| 3. 提及 → 证据 | 引语逐字核对；图像坐标来自 OCR 词坐标 | 不降低准确率（预注册）；对照手工画的标准框，用引语借 BHL 的 OCR 词框，给出的位置 96% 正确，行框 71%，文档模型注意力 27%，视觉模型自己画的框 40%（探索性） | 每个值带行号和引语；图像坐标借自 OCR 层，不让模型自己画 |
 | 4. 提及 → 实体 | LLM 先给出今天的接受名，再查 GBIF / MolluscaBase | 直接查丢 14/34（预注册）；LLM 关联器 0.59 → 0.91；Opus 0.91、Haiku 0.76 | 独立的工作；分类学口径由馆员负责 |
 | 5. 范围 | 写清"什么算一条数据" | 五条约定让植物学 F1 0.83 → 0.94；索引页占输出的 16% | 先写范围；排除 BHL 的 Index 页 |
 | 6. 审核 | 随机抽样质检加定向检查 | 现代 OCR 上抽检 25/25 全对；第二个模型找出 14 条里 10 条真漏抽；每条约 30 秒 | 按文字质量分流；不因模型一致而跳过 |

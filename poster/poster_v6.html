@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BioEvidenceBench poster · Deep Matters 2026</title>
+<!-- Version 5, built by src/build_poster_v5.py (LiveLab layout and CSS). Do not edit by hand. -->
+<style>
+@page { size: 594mm 841mm; margin: 0; }
+:root{
+  --ink:#15201c; --soft:#4d5a55; --faint:#6f7b76; --rule:#d9dee6; --panel:#ffffff; --ground:#ffffff;
+  --accent:#011F5B; --accent-soft:#e9edf5; --anom:#011F5B; --unk:#011F5B; --unk-soft:#e9edf5; --part:#4d5a55; --part-soft:#eef1f0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:594mm;height:841mm;overflow:hidden;background:var(--ground);color:var(--ink);
+  font-family:"Helvetica Neue",Helvetica,Arial,"Noto Sans","WenQuanYi Zen Hei",sans-serif;font-size:24px;line-height:1.33}
+.poster{zoom:0.9744;width:24in;height:33.92in;overflow:hidden;box-sizing:border-box;padding:0.733in 0.8in 0.533in;display:grid;grid-template-rows:auto 1fr;gap:0.3in}
+header{display:grid;grid-template-columns:1fr auto;gap:0.533in;align-items:center;background:var(--accent);color:#fff;margin:-0.733in -0.8in 0;padding:0.46in 0.8in 0.40in}
+.brand{display:grid;justify-items:center;gap:.75in;align-self:center}
+.brand .penn{width:3.5in;display:block}
+.hqr img{width:1.35in;height:1.35in;display:block;background:#fff;padding:.08in;border-radius:8px;margin:0 auto}
+.hqr span{display:block;font-size:24px;color:#b9c6e6;text-align:center;margin-top:0.067in}
+.kicker{font-size:24px;color:#b9c6e6;font-weight:700;margin:0 0 0.133in}
+h1{font-size:83px;line-height:1.05;margin:0 0 0.167in;font-weight:700;color:#fff}
+.sub{font-size:32px;color:#dfe5f3;margin:0 0 0.167in;max-width:20in}
+.key{font-size:32px;color:#fff;margin:.08in 0 .2in;line-height:1.3;max-width:19.5in}
+.key b{color:#fff;font-weight:700}
+.authors{font-size:24px;margin:0;color:#fff}
+.authors b{font-weight:700}
+.authors .aff{color:#b9c6e6}
+main{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.367in;min-height:0}
+.col{display:flex;flex-direction:column;gap:0.62in;min-height:0}
+section{background:var(--panel);padding:0 0 0.133in}
+.act{font-size:32px;color:#fff;background:var(--accent);font-weight:700;margin:0 0 0.2in;padding:0.107in 0.2in;border-radius:4px}
+h2{font-size:24px;line-height:1.3;margin:0 0 .14in;font-weight:700}
+h3{font-size:32px;margin:0.12in 0 0.067in;font-weight:700}
+p{margin:0 0 0.133in;max-width:none}
+ul{margin:0 0 0.1in;padding-left:0.367in}
+li{margin-bottom:0.067in}
+.callout{border:0;background:none;padding:0;margin:.14in 0;font-size:24px}
+.callout b{font-weight:700}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:24px;margin:0.067in 0 0.167in}
+th,td{text-align:left;padding:0.13in 0.12in;border-bottom:2px solid var(--rule);vertical-align:top}
+th{font-size:24px;color:var(--faint);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline;font-size:24px;font-weight:700;color:var(--accent);margin-left:.06in;white-space:nowrap}
+figure{margin:0.1in 0 0.067in}
+figure img{width:100%;display:block;border:0;border-radius:0;background:#fff}
+.crop{overflow:hidden;border:0;background:#fff}
+.crop img{border:0;border-radius:0}
+figcaption{font-size:24px;color:var(--faint);margin-top:0.08in;line-height:1.35}
+.q{display:grid;grid-template-columns:0.6in 1fr;gap:0.167in;align-items:start;margin-top:0.067in}
+.q .n{font-size:24px;font-weight:700;color:var(--accent);line-height:1}
+.q h3{margin-top:0.033in}
+.stats{display:grid;grid-template-columns:1fr;gap:0.093in;margin:0.067in 0 0.067in}
+.stat{display:grid;grid-template-columns:1.733in 1fr;gap:0.167in;align-items:center}
+.stat .d{font-size:24px;color:var(--soft);margin-top:0;line-height:1.3}
+.stat{background:#f3f5f9;border:2px solid var(--rule);border-radius:8px;padding:0.08in 0.2in}
+.stat .v{font-size:24px;white-space:nowrap;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stat .v.unk{color:var(--unk)} .stat .v.anom{color:var(--anom)}
+.stat .d{font-size:24px;color:var(--soft);margin-top:0.1in;line-height:1.3}
+.flowcap{font-size:24px;color:var(--soft);margin:0.067in 0 0}
+.flowcap b{color:var(--ink)}
+footer{display:block;border-top:6px solid var(--accent);padding-top:.3in}
+footer h2{font-size:32px}
+footer p,footer li{font-size:24px}
+.promo{background:#fff;border:2px solid var(--rule);border-radius:16px;padding:.15in .35in;display:grid;grid-template-columns:auto 1fr auto;gap:.5in;align-items:center}
+.promo .logo{width:3.4in;display:block;margin:0}
+.promo .tag-line{font-size:24px;color:var(--soft);font-weight:700;margin:0 0 .08in}
+.promo p{color:var(--soft);margin:0 0 .06in;font-size:24px}
+.promo .handle{font-size:24px;color:var(--ink);font-weight:700}
+.promo .qrs{display:grid;grid-template-columns:auto auto;gap:.3in;text-align:center;font-size:24px;color:var(--soft)}
+.promo .qrs img{width:1.25in;height:1.25in;display:block;margin:0 auto .04in;border:2px solid var(--rule);border-radius:8px;padding:.05in;background:#fff}
+.case{border:0;background:none;padding:0;margin:.12in 0 .1in;font-size:24px;line-height:1.38}
+.case h4{font-size:24px;margin:0 0 0.08in;font-weight:700}
+.case .ctx{color:var(--faint);margin:0 0 0.1in;font-size:24px}
+.case .step{margin:0 0 0.067in}
+.case code{font-family:inherit;font-size:24px;background:none;padding:0}
+.case q{font-style:normal}
+.case .truth{font-weight:700;color:var(--accent)}
+figure .case{margin:0.1in 0 0.067in}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.12in}
+.trio>div{background:none;border:0;padding:.1in 0;text-align:left}
+.trio .v{font-size:24px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.trio .m{font-size:24px;color:var(--soft);margin-top:.07in}
+.trio-cap{font-size:24px;color:var(--soft);margin:.08in 0 .1in;line-height:1.3}
+svg text{font-family:inherit}
+.small{font-size:24px;color:var(--faint)}
+
+/* flexible grid of boxed panels */
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:0.45in;align-items:stretch;min-height:0}
+.box{border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.box.tall>.in{display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.box>.act{margin:0;border-radius:0;padding:0.13in 0.25in}
+.box>.in{padding:0.52in 0.34in 0.40in}
+.stack{display:flex;flex-direction:column;gap:0.32in}
+.stack .box{flex:1}
+.w2{grid-column:span 2}
+.w3{grid-column:span 3}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4in;padding-left:.3in}
+.row3 li{margin:0}
+.three{display:grid;grid-template-columns:1.45fr 0.75fr 1fr;gap:0.35in;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0.45in;align-items:start}
+.two.l3{grid-template-columns:0.36fr 0.64fr}
+.two.sys{grid-template-columns:1fr 1.25fr}
+.box h2{font-size:24px;margin:0 0 .14in;font-weight:700;color:var(--ink)}
+.box h3{margin:.05in 0 .1in}
+.box figure{margin:.1in 0 .05in}
+.box .q{margin-top:0}
+.sub-h{font-size:24px;font-weight:700;margin:0 0 .08in;color:var(--ink)}
+
+/* lighter panels */
+.box{border:1.5px solid var(--rule) !important;border-radius:10px}
+.box>.act{background:#eef1f7 !important;color:var(--accent) !important;border-bottom:1.5px solid var(--rule)}
+
+.callout{border-left-width:5px !important}
+/* rows with their own split, like the reference posters */
+main{display:flex !important;flex-direction:column;gap:0.55in;min-height:0}
+.row{display:grid;gap:0.4in;align-items:stretch}
+#r1{grid-template-columns:0.38fr 0.62fr}
+#r2{grid-template-columns:0.72fr 0.28fr}
+#r3{grid-template-columns:0.61fr 0.39fr}
+.box>.in{flex:1}
+#r1 .two{grid-template-columns:0.44fr 0.56fr}
+.two.r2b{grid-template-columns:0.62fr 0.38fr;margin-top:.3in}
+ul.concl li{margin-bottom:.08in;font-size:24px}
+figure.arms{width:100%;margin-left:auto;margin-right:auto}
+.note{margin:.18in 0 0;color:var(--soft)}
+footer.bar{display:grid;grid-template-columns:auto 1fr auto;gap:.5in;align-items:center;border-top:6px solid var(--accent);padding-top:.25in}
+footer.bar .logo{width:3.0in;display:block}
+footer.bar .bar-text{margin:0;color:var(--soft)}
+footer.bar .qrs{display:grid;grid-template-columns:auto auto;gap:.3in;text-align:center;font-size:24px;color:var(--soft)}
+footer.bar .qrs img{width:1.1in;height:1.1in;display:block;margin:0 auto .04in}
+.stack{display:flex;flex-direction:column;gap:0.4in}
+.stack>.box:first-child{flex:1}
+.stack>.box.contact{flex:none}
+.box.contact .ct{display:grid;grid-template-columns:1fr auto;gap:.3in;align-items:center}
+.box.contact .ct p{margin:.04in 0}
+.box.contact .logo{width:2.6in;display:block;margin:0 0 .08in}
+.box.contact .qrs{display:grid;grid-template-columns:auto auto;gap:.2in;text-align:center;color:var(--soft)}
+.box.contact .qrs img{width:0.9in;height:0.9in;display:block;margin:0 auto .04in}
+.box.contact>.in{padding:0.26in 0.34in 0.2in}
+#r1 .two figure img{margin:0 auto}
+#r2 > .box:nth-child(2) > .in{display:flex;flex-direction:column}
+.gate{margin:.2in 0 0;white-space:nowrap}
+.social{display:flex;align-items:center;gap:.1in}
+.social .sico{display:block}
+.social span{margin-left:.04in}
+
+.ct2{display:grid;grid-template-columns:1fr auto;gap:.35in;align-items:start}
+.ct2-text .ai4s{width:2.6in;display:block;margin:0 0 .12in -.04in}
+.ct2-text p{margin:0;color:var(--soft)}
+.ct2-qr{text-align:center;color:var(--soft)}
+.ct2-qr img{width:0.92in;height:0.92in;display:block;margin:0 auto .06in}
+.ct2-social{display:flex;align-items:center;gap:.12in;margin-top:.14in}
+.ct2-social .sico{display:block;width:32px;height:32px}
+.ct2-social span{margin-left:.06in;font-weight:700;color:var(--ink)}
+.cx{display:grid;grid-template-columns:1fr auto;gap:.3in;align-items:center}
+.cx-sep{margin-top:.12in;padding-top:.12in;border-top:1.5px solid var(--rule)}
+.cx-text p{margin:0 0 .03in;color:var(--soft)}
+.cx-text .ai4s{width:2.6in;display:block;margin:0 0 .1in -.04in}
+.cx-name{display:flex;align-items:center;gap:.1in;flex-wrap:wrap}
+.cx-name b,.cx-name span{color:var(--ink)}
+.cx-name .sico{display:block;width:30px;height:30px}
+.cx-qr{text-align:center;color:var(--soft)}
+.cx-qr img{width:100%;max-width:1.45in;aspect-ratio:1;height:auto;display:block;margin:0 auto .06in}
+.ink{color:var(--ink)}
+.cx-text .ai4s{width:2.1in;margin-bottom:.06in}
+.box.contact>.in{padding:0.3in 0.34in 0.24in}
+.cw{display:grid;grid-template-columns:max-content 1fr;gap:.3in;align-items:start}
+.cw-qrs{display:grid;grid-template-columns:1fr 1fr;gap:.2in}
+.box.contact .cw-left .ai4s{width:3.3in;display:block;margin:0 0 .14in -.05in}
+.cw-left p{margin:0;color:var(--soft)}
+.cw-rule{border-top:1.5px solid var(--rule);margin:.14in 0 .12in}
+.cw-line{margin:.16in 0 0;padding-top:.14in;border-top:1.5px solid var(--rule);color:var(--soft);white-space:nowrap}
+
+/* BioEvidenceBench additions */
+#r1{grid-template-columns:0.5fr 0.5fr}
+#r2{grid-template-columns:0.62fr 0.38fr}
+#r3{grid-template-columns:0.6fr 0.4fr}
+main{gap:0.16in !important}
+main>.row{flex:1 1 auto}
+.box>.in{padding:0.26in 0.34in 0.22in}
+h1{font-size:72px}
+.kicker .proj{color:#fff;font-weight:700;font-size:32px;margin-right:.06in}
+.brand{display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:.34in}  /* Penn logo above, QR below (as in LiveLab) */
+header{gap:.3in !important}
+.brand .hqr{display:flex;flex-direction:column;align-items:center}
+.brand .hqr img{width:1.05in !important;height:1.05in !important;margin:0}
+.brand .hqr span{font-size:20px !important;margin-top:.06in;line-height:1.25;text-align:center}
+.brand{position:relative}
+.brand .hqr{position:relative}
+.brand .logos{display:flex;gap:.3in;align-items:center;justify-content:center}
+.brand .penn,.brand .cas{height:.8in !important;width:auto !important;display:block}  /* one row, same height */
+.brand{justify-items:center}
+h1{font-size:80px}
+.concl-wrap{margin:auto 0}  /* 06: one block, centred in the card */
+ol.concl2{margin:0;padding-left:.36in}
+ol.concl2 li{margin:0;padding:.1in 0;line-height:1.3}
+.hqrs{display:grid;grid-template-columns:repeat(3,auto);gap:.18in}
+.hqrs .hqr img{width:1.0in;height:1.0in}
+.hqrs .hqr span{font-size:20px}
+.pairs{display:grid;grid-template-columns:.4in 1fr 1fr;gap:.1in .12in;align-items:center}
+.pairs .n{font-size:30px;font-weight:600;color:var(--accent);text-align:center}
+.pairs div{border:2px solid var(--rule);border-radius:10px;padding:.08in .12in;background:#fafbfc;font-size:25px;line-height:1.2}
+.pairs div i{color:var(--ink)}
+/* 04: two light panels, one type scale (title 24 bold, body 24, notes 20) */
+.quiz .panel{border:1.5px solid var(--rule);border-radius:10px;background:#f7f8fb;padding:.16in .2in}
+
+.quiz .panel p{margin:0}
+.quiz .ph{font-weight:700;color:var(--accent);margin-bottom:.12in !important}
+.quiz .pn{font-size:20px;color:var(--soft);margin-top:.06in !important}
+.quiz .pq{margin:.14in 0 .08in !important}
+.quiz .pk{font-weight:600;color:var(--accent);margin-top:.12in !important}
+.quiz .panel .flip{transform:rotate(180deg);text-align:right;background:none;border-radius:0;border-bottom:1.5px solid var(--rule);padding:0 0 .06in;margin-top:.14in !important}
+.quiz .panel .bencao img{mix-blend-mode:multiply}
+.quiz .panel .opts .opt{background:#fff}
+.quiz .panel .opts .opt b,.quiz .panel .opts .opt i{font-size:24px}
+.quiz .panel .zh{font-size:32px;color:var(--accent)}
+.quiz .qh{font-size:32px;line-height:1.15;color:var(--accent);margin:0 0 .08in}
+.quiz .ans.flipped{transform:rotate(180deg);text-align:right;border-top:0;border-bottom:1.5px solid var(--rule);padding:0 0 .08in;margin-top:.12in}
+.quiz .opts{display:grid;grid-template-columns:1fr 1fr;gap:.1in}
+.quiz .opts .opt{margin:0;padding:.1in .14in;gap:.12in}
+.quiz .opts .opt b{font-size:24px}
+.quiz .opts .opt i{font-size:24px}
+.quiz .opt{display:flex;gap:.25in;align-items:baseline;border:2px solid var(--rule);border-radius:12px;padding:.14in .25in;margin:0 0 .14in;background:#fafbfc}
+.quiz .opt b{font-size:36px;color:var(--accent);font-weight:600}
+.quiz .opt i{font-size:40px;color:var(--ink)}
+.quiz .qscan{width:100%;display:block;border:1.5px solid var(--rule);border-radius:6px}
+.quiz .ans{margin-top:.08in;padding-top:.08in;border-top:1.5px solid var(--rule);font-size:20px;color:var(--soft)}
+.quiz .ans b{color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.3in;margin-top:.1in;padding:.12in .2in;background:#f3f5f9;border-radius:10px}
+.facts div{display:flex;flex-direction:column;gap:.02in}
+.facts .v{font-size:32px;font-weight:600;color:var(--accent)}
+.facts .d{color:var(--ink);line-height:1.25}
+.facts .d small{display:block;font-size:20px;color:var(--soft)}
+#r3 .box:first-child svg{display:block}
+#r1 .two{grid-template-columns:minmax(0,0.45fr) minmax(0,0.55fr) !important}
+#r1 .two>div:first-child svg{width:100% !important;display:block}
+.zhbars{width:100%;max-width:none;display:block;margin:.08in auto 0;mix-blend-mode:multiply}
+.zhtab{font-size:24px;margin:.1in 0 0;table-layout:auto}
+.zhtab th,.zhtab td{padding:.03in .1in;font-size:24px}
+.box.contact .cx-qr img{max-width:1.0in}
+.box.contact .cw-left .ai4s{width:2.6in !important}
+.box.contact>.in{padding:0.14in 0.34in 0.1in !important}
+#r3 .stack .box:first-child>.in{padding-top:.22in;padding-bottom:.18in}
+.box.contact .cw-line{margin-top:.08in;padding-top:.08in}
+.big3 .agree{grid-column:1 / -1;border-top:1.5px solid var(--rule);padding-top:.1in}
+.big3 .punch2{font-weight:600;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.18in;margin:.06in 0 0}
+.kpis>div{background:#f1f3f7;border-radius:10px;padding:.14in .2in}
+.kpis p{margin:0}
+.kpis .lab{color:var(--soft)}
+.kpis .num{font-size:52px;font-weight:700;color:var(--accent);line-height:1.15;margin:.04in 0 .06in;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpis .kt{font-weight:700;color:var(--ink)}
+.big3{display:grid;grid-template-columns:1fr 0.85fr 1.35fr;gap:.3in;margin:.08in 0 .05in;padding:.12in .25in;background:#f3f5f9;border-radius:10px}
+.big3 p{margin:0}
+.big3 .lab{color:var(--soft)}
+.big3 .num{font-size:58px;font-weight:700;color:var(--accent);line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big3 .what{color:var(--ink);line-height:1.3}
+.punch{font-size:30px;font-weight:600;color:var(--accent);margin:.1in 0 .12in}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.3in}
+.grid3 figure{margin:.04in 0 0}
+.dq{display:grid;grid-template-columns:auto 1.1fr 1fr;gap:.25in;align-items:center;margin-top:.14in;padding-top:.14in;border-top:1.5px solid var(--rule)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.3in .45in}
+.grid2 figure{margin:.05in 0 0}
+.plates{display:grid;grid-template-columns:auto auto;justify-content:center;gap:.3in;margin:.05in 0 .12in}
+.plates figure{margin:0}
+.plates img{height:3.75in;width:auto;display:block;border:1.5px solid var(--rule);border-radius:6px}
+.plates figcaption{font-size:20px;margin-top:.04in}
+img.line{width:100%;display:block;border:1.5px solid var(--rule);border-radius:6px;margin:0 0 .14in}
+.scans{display:grid;grid-template-columns:auto 1fr;gap:.2in;align-items:center;margin:.05in 0 .2in}
+.scans img{display:block;border:1.5px solid var(--rule);border-radius:6px}
+.code{background:#f3f5f9;border:1.5px solid var(--rule);border-radius:10px;padding:.16in .2in;font-size:24px}
+.code .ln{font-family:"DejaVu Sans Mono",monospace;font-size:20px;white-space:pre;color:var(--ink)}
+.code .ln i{color:var(--faint);font-style:normal}
+.code .hl{background:#dfe6f3;outline:2px solid var(--accent);border-radius:3px}
+.code .out{font-family:"DejaVu Sans Mono",monospace;font-size:20px;color:var(--accent);margin:.1in 0}
+.code p{margin:.08in 0 0;color:var(--soft)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.15in;margin:.1in 0}
+.choices div{border:2px solid var(--accent);border-radius:10px;padding:.1in;text-align:center;font-style:italic;font-weight:400;color:var(--accent)}
+.flip{transform:rotate(180deg);color:var(--soft);background:#f3f5f9;border-radius:8px;padding:.1in .15in;margin:.1in 0 .2in}
+.lost{color:#a8463c}
+.dl .d b{font-weight:600}
+.dl{display:grid;grid-template-columns:1.25in 1fr;gap:.12in .2in;align-items:baseline;margin:.1in 0 .1in}
+.dl .v{font-size:32px;font-weight:600;color:var(--accent);text-align:right;font-variant-numeric:tabular-nums}
+.dl .d b{display:block}
+.dl .d span{color:var(--soft)}
+.zh{font-family:"WenQuanYi Zen Hei",sans-serif}
+.bencao{display:grid;grid-template-columns:auto auto 1fr;gap:.2in;align-items:center;margin-top:.1in}
+.bencao img{height:.62in;display:block}
+/* spacing (2026-11-25): spread spare height evenly instead of leaving it at the bottom of a box */
+#r1 .two{align-items:center;flex:1}
+#r1 .box:nth-child(2)>.in{display:flex;flex-direction:column}
+#r3 .box:first-child>.in{display:flex;flex-direction:column;justify-content:flex-start}
+#r3 .box:first-child>.in>svg{margin:auto 0}
+#r3 .box:first-child>.in>h2{margin-bottom:0}
+.grid2>div:nth-child(4){align-self:center}
+
+.box>.in{display:flex !important;flex-direction:column;justify-content:space-between !important}
+.box>.in>*{flex:none}
+#r1 .box:first-child svg{width:100% !important;margin:0 auto;display:block}
+</style>
+</head>
+<body>
+<div class="poster">
+
+<header>
+  <div>
+    <p class="kicker"><span class="proj">BioEvidenceBench</span> · Work in progress · Deep Matters 2026 · Agents for Science · London</p>
+    <h1>From historical page to database record:<br>where do AI agents lose evidence?</h1>
+    <p class="key"><b>Key finding:</b> modern OCR lifted value F1 from 0.60–0.64 to 0.95–0.98, yet 14 of 34 correctly extracted bird names still failed direct database linking. Accurate extraction is not enough for trustworthy scientific evidence.</p>
+    <p class="authors"><b>Dekun Sun</b> <span class="aff">· University of Pennsylvania, MAS-CS · Research Collaborator, California Academy of Sciences, Scientific Computing</span></p>
+  </div>
+  <div class="brand">
+    <div class="logos"><img class="penn" src="fig/penn_logo_reverse.png" alt="University of Pennsylvania"></div>
+    <div class="hqr"><img src="fig/qr_repo.svg" alt="QR code to the BioEvidenceBench repository"><span>GitHub</span></div>
+  </div>
+</header>
+
+<main>
+<div class="row" id="r1">
+<div class="box">
+  <p class="act">01 · Motivation</p>
+  <div class="in">
+    <h2>An agent that quotes the OCR faithfully can still file the wrong species.</h2>
+    <div class="scans">
+      <img src="fig/v5/hook_shell_grey.png" alt="Bulimus chilensis, Reeve plate XVII" style="height:2.3in">
+      <img src="fig/v5/hook_scan_grey.png" alt="BULIMUS CHILENSIS printed in Reeve 1849, BHL page 8966790" style="width:100%">
+    </div>
+    <svg viewBox="-3 -3 806 258" width="100%" role="img" aria-label="The printed name BULIMUS CHILENSIS, the library OCR BuLlMLS CiilLE.NSls, and the name the database needs, Bulimus chilensis. Five steps must hold: read, extract, ground, link, review; most evidence was lost at read and link."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4d5a55"/></marker></defs>
+<rect x="0" y="0" width="240" height="122" rx="12" fill="#fff" stroke="#d9dee6" stroke-width="2.5"/>
+<text x="120" y="32" text-anchor="middle" font-size="24" font-weight="400" fill="#4d5a55">Printed, 1849</text>
+<text x="120" y="72" text-anchor="middle" font-size="27" style="font-family:'DejaVu Sans Mono',monospace" fill="#15201c">BULIMUS</text>
+<text x="120" y="104" text-anchor="middle" font-size="27" style="font-family:'DejaVu Sans Mono',monospace" fill="#15201c">CHILENSIS</text>
+<path d="M246 61 H274" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="280" y="0" width="240" height="122" rx="12" fill="#fff" stroke="#d9dee6" stroke-width="2.5"/>
+<text x="400" y="32" text-anchor="middle" font-size="24" font-weight="400" fill="#4d5a55">Library OCR ✗</text>
+<text x="400" y="72" text-anchor="middle" font-size="27" style="font-family:'DejaVu Sans Mono',monospace" fill="#a8463c">BuLlMLS</text>
+<text x="400" y="104" text-anchor="middle" font-size="27" style="font-family:'DejaVu Sans Mono',monospace" fill="#a8463c">CiilLE.NSls</text>
+<path d="M526 61 H554" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="560" y="0" width="240" height="122" rx="12" fill="#fff" stroke="#011F5B" stroke-width="2.5"/>
+<text x="680" y="32" text-anchor="middle" font-size="24" font-weight="400" fill="#4d5a55">Database needs ✓</text>
+<text x="680" y="72" text-anchor="middle" font-size="27" font-style="italic" fill="#011F5B">Bulimus</text>
+<text x="680" y="104" text-anchor="middle" font-size="27" font-style="italic" fill="#011F5B">chilensis</text>
+<text x="0" y="178" font-size="25" fill="#4d5a55">Five steps must hold; most evidence was lost at the two in red:</text>
+<rect x="0" y="198" width="128" height="50" rx="25" fill="#f8eceb" stroke="#a8463c" stroke-width="3"/>
+<text x="64" y="232" text-anchor="middle" font-size="26" font-weight="600" fill="#a8463c">read</text>
+<path d="M131 223 H159" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="163" y="198" width="128" height="50" rx="25" fill="#fff" stroke="#011F5B" stroke-width="2"/>
+<text x="227" y="232" text-anchor="middle" font-size="26" font-weight="500" fill="#011F5B">extract</text>
+<path d="M294 223 H322" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="326" y="198" width="128" height="50" rx="25" fill="#fff" stroke="#011F5B" stroke-width="2"/>
+<text x="390" y="232" text-anchor="middle" font-size="26" font-weight="500" fill="#011F5B">ground</text>
+<path d="M457 223 H485" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="489" y="198" width="128" height="50" rx="25" fill="#f8eceb" stroke="#a8463c" stroke-width="3"/>
+<text x="553" y="232" text-anchor="middle" font-size="26" font-weight="600" fill="#a8463c">link</text>
+<path d="M620 223 H648" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="652" y="198" width="128" height="50" rx="25" fill="#fff" stroke="#011F5B" stroke-width="2"/>
+<text x="716" y="232" text-anchor="middle" font-size="26" font-weight="500" fill="#011F5B">review</text></svg>
+    <p class="note" style="margin:.08in 0 0">Reeve, 1849 · BHL page 8966790</p>
+  </div>
+</div>
+<div class="box">
+  <p class="act">02 · Methodology</p>
+  <div class="in">
+    <h2>Same page, three texts: the model points, code writes the value</h2>
+    <div class="two">
+      <div><svg viewBox="-3 -3 566 606" width="100%" role="img" aria-label="One scanned page, read three ways: library OCR, modern OCR, expert transcription. The model returns a line and a verbatim quote; code checks the quote and slices the value; scored against 607 hand labels."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4d5a55"/></marker></defs>
+<rect x="120" y="0" width="320" height="56" rx="28" fill="#fff" stroke="#011F5B" stroke-width="2.5"/>
+<text x="280" y="37" text-anchor="middle" font-size="30.2" font-weight="600" fill="#011F5B">One scanned page</text>
+<text x="280" y="94" text-anchor="middle" font-size="26" fill="#4d5a55">read three ways</text>
+<path d="M280 58 V70" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="0" y="112" width="175" height="90" rx="12" fill="#fff" stroke="#d9dee6" stroke-width="2"/>
+<text x="87.5" y="151" text-anchor="middle" font-size="30.2" font-weight="500" fill="#15201c">Library</text>
+<text x="87.5" y="183" text-anchor="middle" font-size="30.2" font-weight="500" fill="#15201c">OCR</text>
+<path d="M87 204 V250" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="190" y="112" width="175" height="90" rx="12" fill="#fff" stroke="#d9dee6" stroke-width="2"/>
+<text x="277.5" y="151" text-anchor="middle" font-size="30.2" font-weight="500" fill="#15201c">Modern</text>
+<text x="277.5" y="183" text-anchor="middle" font-size="30.2" font-weight="500" fill="#15201c">OCR</text>
+<path d="M277 204 V250" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="380" y="112" width="175" height="90" rx="12" fill="#fff" stroke="#d9dee6" stroke-width="2"/>
+<text x="467.5" y="151" text-anchor="middle" font-size="30.2" font-weight="500" fill="#15201c">Expert</text>
+<text x="467.5" y="183" text-anchor="middle" font-size="30.2" font-weight="500" fill="#15201c">transcript</text>
+<path d="M467 204 V250" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="70" y="256" width="420" height="90" rx="12" fill="#fff" stroke="#4d5a55" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="280.0" y="295" text-anchor="middle" font-size="30.2" font-weight="600" fill="#15201c">Model returns</text>
+<text x="280.0" y="327" text-anchor="middle" font-size="30.2" font-weight="400" fill="#4d5a55">line + verbatim quote</text>
+<path d="M280 348 V384" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="70" y="390" width="420" height="90" rx="12" fill="#fff" stroke="#d9dee6" stroke-width="2"/>
+<text x="280.0" y="429" text-anchor="middle" font-size="30.2" font-weight="600" fill="#15201c">Code checks the quote,</text>
+<text x="280.0" y="461" text-anchor="middle" font-size="30.2" font-weight="400" fill="#4d5a55">slices the value</text>
+<path d="M280 482 V518" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="20" y="524" width="520" height="64" rx="32" fill="#011F5B"/>
+<text x="280" y="566" text-anchor="middle" font-size="30.2" font-weight="600" fill="#fff">Scored on 421 test-page labels</text></svg></div>
+      <div>
+        <p class="sub-h">Point, not write</p>
+        <div class="code">
+          <div class="ln"><i>1 </i> Species 102. (Mus. Cuming.)</div>
+          <div class="ln"><i>2 </i> <span class="hl">BULIMUS CHILENSIS</span>. Bul. testâ</div>
+          <div class="ln"><i>3 </i> oblongo-ovatâ, tenui, subtiliter</div>
+          <div class="out">model → {"line": 2, "quote": "BULIMUS CHILENSIS"}</div>
+          <p>Code verifies the quote and extracts the source value.</p>
+        </div>
+
+      </div>
+    </div>
+    <div class="facts">
+      <div><span class="v">16</span><span class="d">Locked test pages</span></div>
+      <div><span class="v">421</span><span class="d">Test mentions<small>607 total</small></span></div>
+      <div><span class="v">0.90</span><span class="d">Exact-span agreement</span></div>
+    </div>
+    <p class="note" style="margin:.08in 0 0">Pre-registered · Evaluation design informed by Lei, Docherty &amp; Cooper (2024).</p>
+  </div>
+</div>
+</div>
+
+<div class="row" id="r2">
+<div class="box">
+  <p class="act">03 · Results</p>
+  <div class="in">
+    <h2>Where does reliability break down?</h2>
+    <div class="kpis">
+      <div><p class="lab">01 · Reading</p><p class="num">0.60 → 0.95</p><p class="kt">Better OCR</p><p class="lab">Value F1 on Butler's pages</p></div>
+      <div><p class="lab">02 · Linking</p><p class="num">14 / 34</p><p class="kt">Failed links</p><p class="lab">Despite correct extraction</p></div>
+      <div><p class="lab">03 · Verification</p><p class="num">99–100%</p><p class="kt">Model agreement</p><p class="lab">Yet shared errors persist</p></div>
+    </div>
+    <p class="note" style="margin:.06in 0 0">On legacy OCR, proposed auto-accept sets contained 50 (Butler) and 75 (Reeve) errors.</p>
+    <div class="grid3">
+      <div><p class="sub-h">A · OCR quality matters</p>
+        <figure><img src="fig/v5/f1_by_text.png" alt="Value F1 by text: library OCR 0.60 and 0.64, modern OCR 0.95 and 0.98, expert transcription 0.98 and 0.98, with 95% intervals"></figure></div>
+      <div><p class="sub-h">B · Name preservation vs F1</p>
+        <figure><img src="fig/v5/names_vs_f1.png" alt="Value F1 against share of names intact after OCR, Spearman 0.95 Butler and 1.00 Reeve"></figure>
+        <p class="note" style="margin:.06in 0 0"><b class="ink">Name preservation tracks F1 more closely than CER</b> <span style="white-space:nowrap">(ρ = −0.11 / −0.61)</span></p></div>
+      <div><p class="sub-h">C · Correct names, failed links</p>
+        <figure><img src="fig/v5/link_recall.png" alt="Link recall: plain GBIF lookup 0.59, with context hint 0.62, LLM linker Haiku 0.76, Opus 0.91 (exploratory)"></figure>
+        <p class="note" style="margin:.06in 0 0"><b class="ink">* LLM-assisted linking: exploratory</b></p></div>
+    </div>
+  </div>
+</div>
+<div class="box quiz">
+  <p class="act">04 · Try it</p>
+  <div class="in">
+    <div class="panel">
+      <p class="ph">Printed, or written by OCR?</p>
+      <img class="qscan" src="fig/v5/quiz_granulosus.png" alt="The printed lines: Lesson, Voy. de la Coquille, pl. 8. f. 3. Bulimus granulosus, Broderip.">
+      <p class="pn" style="margin-bottom:.12in !important">Reeve 1849, BHL page 8966790</p>
+      <div class="opts"><div class="opt"><b>A</b><i>Bulimus granulatus</i></div><div class="opt"><b>B</b><i>Bulimus granulosus</i></div></div>
+      <p class="pn flip">Answer: B. A is a modern OCR model's reading.</p>
+    </div>
+    <div class="panel">
+      <p class="ph">Exploratory: classical Chinese</p>
+      <div class="bencao"><img src="fig/v2/bencao_chars.png" alt="陶弘景 as written in the Siku quanshu manuscript of the Bencao gangmu, 弘 one stroke short"><span class="zh">→ 陶弘景</span></div>
+      <p class="pn">本草綱目: the model writes the modern form.</p>
+      <img class="zhbars" src="fig/v5/bencao_bars.png" alt="Value F1 on six development half-leaves of the Bencao gangmu: scan-verified text 0.98 (CER 0), Opus OCR 0.87 (CER 0.03), Haiku OCR 0.68 (CER 0.15), PaddleOCR 0.72 (CER 0.26)">
+      <p class="pn">Six development half-leaves; exploratory.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="row" id="r3">
+<div class="box">
+  <p class="act">05 · Proposed Framework</p>
+  <div class="in">
+    <h2>Code owns the text; the model points, quotes, and defers.</h2>
+    <svg viewBox="-3 -3 1466 806" width="100%" role="img" aria-label="Two designs. Model writes: scanned page, model repairs, writes value, record; silent changes. Evidence-aware workflow: OCR text, the model (drawn as a robot) points and quotes, code verifies the quote and slices the value, resolve entity; these steps were tested. Proposed: if the evidence is sufficient, an auditable record; if not, re-check or defer."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4d5a55"/></marker></defs>
+<rect x="0" y="0" width="430" height="798" rx="16" fill="#f2f3f5" stroke="#c4cbd0" stroke-width="2"/>
+<text x="215" y="58" font-size="32" font-weight="700" fill="#4d5a55" text-anchor="middle">Model writes</text>
+<rect x="40" y="92" width="350" height="80" rx="12" fill="#fff" stroke="#c4cbd0" stroke-width="2.5"/>
+<text x="215" y="142" font-size="28" font-weight="400" fill="#15201c" text-anchor="middle">Scanned page</text>
+<rect x="40" y="236" width="350" height="124" rx="12" fill="#fbf1f0" stroke="#a8463c" stroke-width="2.5"/>
+<text x="215" y="276" font-size="28" font-weight="400" fill="#15201c" text-anchor="middle">Model repairs</text>
+<text x="215" y="312" font-size="22" font-weight="400" fill="#a8463c" text-anchor="middle">~8% of changed</text>
+<text x="215" y="340" font-size="22" font-weight="400" fill="#a8463c" text-anchor="middle">values incorrect*</text>
+<path d="M215 174 V231" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="40" y="424" width="350" height="80" rx="12" fill="#fff" stroke="#c4cbd0" stroke-width="2.5"/>
+<text x="215" y="474" font-size="28" font-weight="400" fill="#15201c" text-anchor="middle">Writes value</text>
+<path d="M215 362 V419" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="40" y="568" width="350" height="80" rx="12" fill="#fff" stroke="#c4cbd0" stroke-width="2.5"/>
+<text x="215" y="618" font-size="28" font-weight="400" fill="#15201c" text-anchor="middle">Record</text>
+<path d="M215 506 V563" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="215" y="728" font-size="28" font-weight="400" fill="#a8463c" text-anchor="middle" font-style="italic">Silent changes</text>
+<text x="215" y="768" font-size="22" font-weight="400" fill="#4d5a55" text-anchor="middle">* exploratory</text>
+<rect x="460" y="0" width="998" height="798" rx="16" fill="#f6f8fc" stroke="#9fb0d0" stroke-width="2.5"/>
+<text x="770" y="58" font-size="32" font-weight="700" fill="#011F5B" text-anchor="middle">Evidence-aware workflow</text>
+<rect x="500" y="86" width="540" height="92" rx="12" fill="#fbf1f0" stroke="#a8463c" stroke-width="2.5"/>
+<text x="770" y="126" font-size="28" font-weight="500" fill="#011F5B" text-anchor="middle">OCR text</text>
+<text x="770" y="161" font-size="22" font-weight="400" fill="#a8463c" text-anchor="middle">value F1 0.60 → 0.95</text>
+<rect x="500" y="198" width="540" height="92" rx="12" fill="#fff" stroke="#9fb0d0" stroke-width="2.5"/>
+<text x="748" y="238" font-size="28" font-weight="500" fill="#011F5B" text-anchor="middle">Model points + quotes</text>
+<text x="748" y="273" font-size="22" font-weight="400" fill="#4d5a55" text-anchor="middle">value F1 0.93–0.98</text>
+<path d="M770 180 V193" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="500" y="310" width="540" height="92" rx="12" fill="#fff" stroke="#9fb0d0" stroke-width="2.5"/>
+<text x="770" y="350" font-size="28" font-weight="500" fill="#011F5B" text-anchor="middle">Code verifies + slices</text>
+<text x="770" y="385" font-size="22" font-weight="400" fill="#4d5a55" text-anchor="middle">no recall lost to quoting</text>
+<path d="M770 292 V305" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="500" y="422" width="540" height="92" rx="12" fill="#fbf1f0" stroke="#a8463c" stroke-width="2.5"/>
+<text x="770" y="462" font-size="28" font-weight="500" fill="#011F5B" text-anchor="middle">Resolve entity</text>
+<text x="770" y="497" font-size="22" font-weight="400" fill="#a8463c" text-anchor="middle">14 of 34 names not linked</text>
+<path d="M770 404 V417" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<line x1="1012" y1="212.08" x2="1012" y2="219.36" stroke="#011F5B" stroke-width="2.08"/><circle cx="1012.0" cy="212.1" r="3.1" fill="#011F5B"/><rect x="994.3" y="219.4" width="35.4" height="27.0" rx="6.8" fill="#011F5B"/><rect x="990.2" y="227.7" width="3.6" height="10.4" rx="1.6" fill="#011F5B"/><rect x="1030.2" y="227.7" width="3.6" height="10.4" rx="1.6" fill="#011F5B"/><circle cx="1005.2" cy="231.3" r="4.2" fill="#fff"/><circle cx="1018.8" cy="231.3" r="4.2" fill="#fff"/><circle cx="1006.3" cy="231.8" r="1.8" fill="#011F5B"/><circle cx="1019.8" cy="231.8" r="1.8" fill="#011F5B"/><rect x="1005.8" y="239.1" width="12.5" height="2.6" rx="1.3" fill="#fff"/><rect x="1000.6" y="248.5" width="22.9" height="11.4" rx="3.6" fill="#011F5B"/>
+<path d="M770 516 V527" fill="none" stroke="#4d5a55" stroke-width="2.5" marker-end="url(#ah)"/>
+<path d="M770 532 L1000 600 L770 668 L540 600 Z" fill="#fff" stroke="#4d5a55" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="770" y="594" font-size="28" font-weight="700" fill="#011F5B" text-anchor="middle">Evidence</text>
+<text x="770" y="628" font-size="28" font-weight="700" fill="#011F5B" text-anchor="middle">sufficient?</text>
+<rect x="1120" y="400" width="300" height="100" rx="12" fill="#fff" stroke="#4d5a55" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="1270.0" y="442" font-size="28" font-weight="500" fill="#011F5B" text-anchor="middle">Re-check</text>
+<text x="1270.0" y="476" font-size="28" font-weight="500" fill="#011F5B" text-anchor="middle">or defer</text>
+<path d="M1002 600 H1270.0 V505" fill="none" stroke="#4d5a55" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="1060" y="586" font-size="26" font-weight="400" fill="#a8463c" text-anchor="middle">No</text>
+<path d="M770 670 V707" fill="none" stroke="#4d5a55" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="790" y="698" font-size="26" font-weight="400" fill="#2e7d4f" text-anchor="start">Yes</text>
+<rect x="500" y="712" width="540" height="74" rx="12" fill="#eef6f0" stroke="#2e7d4f" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="770" y="760" font-size="28" font-weight="700" fill="#2e7d4f" text-anchor="middle">Auditable record</text>
+<rect x="1120" y="660" width="40" height="26" rx="6" fill="#fff" stroke="#9fb0d0" stroke-width="2.5"/>
+<text x="1172" y="681" font-size="22" font-weight="400" fill="#4d5a55" text-anchor="start">tested</text>
+<rect x="1120" y="702" width="40" height="26" rx="6" fill="#fff" stroke="#4d5a55" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="1172" y="723" font-size="22" font-weight="400" fill="#4d5a55" text-anchor="start">proposed</text>
+<rect x="1120" y="744" width="40" height="26" rx="6" fill="#fbf1f0" stroke="#a8463c" stroke-width="2.5"/>
+<text x="1172" y="765" font-size="22" font-weight="400" fill="#4d5a55" text-anchor="start">evidence lost</text></svg>
+  </div>
+</div>
+<div class="stack">
+<div class="box">
+  <p class="act">06 · Conclusion</p>
+  <div class="in">
+    <div class="concl-wrap">
+    <p class="sub-h" style="margin:0 0 .08in">Four rules for evidence-grounded scientific agents</p>
+    <ol class="concl2">
+      <li><b>Gate reading on name survival, not average error.</b> Page CER did not predict F1 (ρ = −0.11 / −0.61).</li>
+      <li><b>Prioritise linking once extraction is reliable.</b> Small models extract almost as well at ~1/15 the cost; an LLM linker raised recall 0.59 → 0.91.*</li>
+      <li><b>Verify against the source, not consensus.</b> 99–100% model agreement still passed 50 and 75 errors.</li>
+      <li><b>Borrow image positions from OCR word boxes, not from the model.</b> Right box 96% against 40% when the model draws it.*</li>
+    </ol>
+    <p class="note" style="margin:.06in 0 0">Scope: two English printed books, pre-registered. * Exploratory.</p>
+    </div>
+  </div>
+</div>
+<div class="box contact">
+  <p class="act">Connect &amp; Explore</p>
+  <div class="in">
+    <div class="cw">
+      <div class="cw-left">
+        <img class="ai4s" src="fig/ai4s_logo.png" alt="AI4S.fyi">
+        <p>A map of AI4S people, research,<br>companies and capital, read at source.</p>
+      </div>
+      <div class="cw-qrs">
+        <div class="cx-qr"><img src="fig/qr_ai4s.svg" alt="QR code to ai4s.fyi"><span>ai4s.fyi</span></div>
+        <div class="cx-qr"><img src="fig/qr_linkedin.svg" alt="QR code to Dekun Sun's LinkedIn profile"><span>LinkedIn</span></div>
+      </div>
+    </div>
+    <p class="cw-line">Dekun (Gloria) Sun on LinkedIn · @gloria_sun on X</p>
+  </div>
+</div>
+</div>
+</div>
+</main>
+
+</div>
+<script>
+/* Diagrams are SVG drawn in their own units, so their text would print at many sizes.
+   Snap each label to the poster scale: 24 px if it would print at 22 px or more, else 20 px. */
+for (const svg of document.querySelectorAll('svg[viewBox]')) {
+  const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+  for (const t of svg.querySelectorAll('text')) {
+    const px = parseFloat(t.getAttribute('font-size')) * scale;
+    t.setAttribute('font-size', ((px >= 22 ? 24 : 20) / scale).toFixed(2));
+  }
+}
+</script>
+</body>
+</html>
