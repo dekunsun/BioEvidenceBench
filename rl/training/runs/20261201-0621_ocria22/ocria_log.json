@@ -1,0 +1,232 @@
+[
+ {
+  "page_id": "8992582",
+  "split": "dev",
+  "chars": 2989,
+  "transcribe_s": 37.5,
+  "ground_s": 4.3,
+  "words": 510,
+  "words_boxed": 510
+ },
+ {
+  "page_id": "8992601",
+  "split": "dev",
+  "chars": 3057,
+  "transcribe_s": 40.7,
+  "ground_s": 4.2,
+  "words": 518,
+  "words_boxed": 518
+ },
+ {
+  "page_id": "8992612",
+  "split": "dev",
+  "chars": 1792,
+  "transcribe_s": 26.8,
+  "ground_s": 3.8,
+  "words": 258,
+  "words_boxed": 258
+ },
+ {
+  "page_id": "8967047",
+  "split": "dev",
+  "chars": 4089,
+  "transcribe_s": 65.0,
+  "ground_s": 5.1,
+  "words": 504,
+  "words_boxed": 504
+ },
+ {
+  "page_id": "8967060",
+  "split": "dev",
+  "chars": 2307,
+  "transcribe_s": 34.9,
+  "ground_s": 4.5,
+  "words": 295,
+  "words_boxed": 291
+ },
+ {
+  "page_id": "8967147",
+  "split": "dev",
+  "chars": 4186,
+  "transcribe_s": 61.7,
+  "ground_s": 4.7,
+  "words": 516,
+  "words_boxed": 515
+ },
+ {
+  "page_id": "8992328",
+  "split": "test",
+  "chars": 3242,
+  "transcribe_s": 47.1,
+  "ground_s": 4.3,
+  "words": 543,
+  "words_boxed": 540,
+  "dots_ground_s": 4.2,
+  "dots_words_boxed": "535/539"
+ },
+ {
+  "page_id": "8992379",
+  "split": "test",
+  "chars": 2991,
+  "transcribe_s": 52.1,
+  "ground_s": 4.6,
+  "words": 489,
+  "words_boxed": 489,
+  "dots_ground_s": 4.2,
+  "dots_words_boxed": "481/482"
+ },
+ {
+  "page_id": "8992408",
+  "split": "test",
+  "chars": 1985,
+  "transcribe_s": 29.6,
+  "ground_s": 4.4,
+  "words": 318,
+  "words_boxed": 318,
+  "dots_ground_s": 3.9,
+  "dots_words_boxed": "311/312"
+ },
+ {
+  "page_id": "8992489",
+  "split": "test",
+  "chars": 2366,
+  "transcribe_s": 30.6,
+  "ground_s": 4.5,
+  "words": 365,
+  "words_boxed": 365,
+  "dots_ground_s": 4.1,
+  "dots_words_boxed": "357/358"
+ },
+ {
+  "page_id": "8992643",
+  "split": "test",
+  "chars": 923,
+  "transcribe_s": 20.8,
+  "ground_s": 3.8,
+  "words": 112,
+  "words_boxed": 112,
+  "dots_ground_s": 4.0,
+  "dots_words_boxed": "107/108"
+ },
+ {
+  "page_id": "8992644",
+  "split": "test",
+  "chars": 805,
+  "transcribe_s": 17.6,
+  "ground_s": 3.6,
+  "words": 104,
+  "words_boxed": 104,
+  "dots_ground_s": 3.7,
+  "dots_words_boxed": "100/101"
+ },
+ {
+  "page_id": "8992647",
+  "split": "test",
+  "chars": 847,
+  "transcribe_s": 17.3,
+  "ground_s": 3.6,
+  "words": 114,
+  "words_boxed": 111,
+  "dots_ground_s": 4.1,
+  "dots_words_boxed": "107/110"
+ },
+ {
+  "page_id": "8966790",
+  "split": "test",
+  "chars": 1342,
+  "transcribe_s": 23.1,
+  "ground_s": 4.1,
+  "words": 185,
+  "words_boxed": 180,
+  "dots_ground_s": 4.1,
+  "dots_words_boxed": "175/183"
+ },
+ {
+  "page_id": "8966802",
+  "split": "test",
+  "chars": 3592,
+  "transcribe_s": 60.1,
+  "ground_s": 4.5,
+  "words": 448,
+  "words_boxed": 445,
+  "dots_ground_s": 4.7,
+  "dots_words_boxed": "444/446"
+ },
+ {
+  "page_id": "8966930",
+  "split": "test",
+  "chars": 2103,
+  "transcribe_s": 35.4,
+  "ground_s": 4.1,
+  "words": 270,
+  "words_boxed": 267,
+  "dots_ground_s": 4.4,
+  "dots_words_boxed": "265/268"
+ },
+ {
+  "page_id": "8966937",
+  "split": "test",
+  "chars": 4110,
+  "transcribe_s": 68.5,
+  "ground_s": 4.9,
+  "words": 498,
+  "words_boxed": 496,
+  "dots_ground_s": 4.8,
+  "dots_words_boxed": "494/496"
+ },
+ {
+  "page_id": "8967281",
+  "split": "test",
+  "chars": 5289,
+  "transcribe_s": 85.6,
+  "ground_s": 5.6,
+  "words": 774,
+  "words_boxed": 772,
+  "dots_ground_s": 5.5,
+  "dots_words_boxed": "765/768"
+ },
+ {
+  "page_id": "8967282",
+  "split": "test",
+  "chars": 4846,
+  "transcribe_s": 73.1,
+  "ground_s": 5.2,
+  "words": 684,
+  "words_boxed": 682,
+  "dots_ground_s": 5.3,
+  "dots_words_boxed": "679/682"
+ },
+ {
+  "page_id": "8967290",
+  "split": "test",
+  "chars": 783,
+  "transcribe_s": 12.5,
+  "ground_s": 4.0,
+  "words": 120,
+  "words_boxed": 118,
+  "dots_ground_s": 4.0,
+  "dots_words_boxed": "118/122"
+ },
+ {
+  "page_id": "8967333",
+  "split": "test",
+  "chars": 373,
+  "transcribe_s": 8.6,
+  "ground_s": 3.9,
+  "words": 63,
+  "words_boxed": 63,
+  "dots_ground_s": 3.9,
+  "dots_words_boxed": "53/53"
+ },
+ {
+  "page_id": "8967345",
+  "split": "test",
+  "chars": 295,
+  "transcribe_s": 6.7,
+  "ground_s": 3.8,
+  "words": 51,
+  "words_boxed": 48,
+  "dots_ground_s": 3.9,
+  "dots_words_boxed": "46/50"
+ }
+]

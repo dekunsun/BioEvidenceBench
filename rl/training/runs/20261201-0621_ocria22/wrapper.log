@@ -1,0 +1,4 @@
+[06:21:24] run 20261201-0621_ocria22: stage=ocria22 max=75 min at $0.89/h on pod vtzhgm4a9ufy9f
+[06:21:24] runpodctl: /usr/bin/runpodctl; RUNPOD_API_KEY set; RUNPOD_POD_ID vtzhgm4a9ufy9f
+[06:21:24] read check: Error: Unauthorized 
+[06:41:06] outcome=success minutes=19
