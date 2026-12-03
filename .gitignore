@@ -31,3 +31,6 @@ results/level3_anchor/*.html
 results/bl/*.html
 # extracted from rl/training/runs/20261201-0621_ocria22/ocria_out.tar.gz
 results/level3_anchor/ocria_pod/
+
+# scan-check page with embedded scans (built by src/bencao_test_pages.py html)
+results/bencao_test/verify_test.html
