@@ -2,7 +2,7 @@
 
 *Task B: repair one line of legacy OCR so it matches the expert transcription, changing only
 recognition errors. Implementation: `src/rl_task_b.py`. Fixed unit tests:
-`tests/test_rl_task_b.py` (63 tests). Decisions: Gloria, 2026-11-20. The coefficients are a
+`tests/test_rl_task_b.py` (63 tests). Decisions: the author, 2026-11-20. The coefficients are a
 first experimental setting, not validated optima; they are checked on development data before
 any training run.*
 
@@ -72,14 +72,14 @@ Ordinary extra words are not format errors: they cost 0.25 each.
 - **NFC only, never NFKC.**
 - **Typographic ligatures folded** (U+FB00–FB06: ﬀ ﬁ ﬂ ﬃ ﬄ ﬅ ﬆ → letters) in every text. They are
   glyphs, not spelling: the transcription types `ﬁnest` where OCR writes `finest`.
-- **Typographic apostrophes folded** (U+2019 ’ and U+2018 ‘ → `'`; Gloria, 2026-11-21, after the
+- **Typographic apostrophes folded** (U+2019 ’ and U+2018 ‘ → `'`; the author, 2026-11-21, after the
   step 5 pilot): the transcription types `Canary’s` where the OCR reads `Canary's`.
 - **Typographic hyphen inside a word** (U+2010, U+2011 between letters, `HOUSE‐SPARROW`) equals `-`
-  (Gloria, 2026-11-21). A hyphen at the end of a line is left as it is.
+  (the author, 2026-11-21). A hyphen at the end of a line is left as it is.
 - **Fractions are not converted in any text.** When scoring, an answer's fraction character or
   superscript/subscript form (`3½`, `⅔`, `²/₃`) is accepted as the reference's `31/2` or `2/3` only if
   the reference has exactly that form, whole number included (`accept_fractions`). A different value
-  is never made equal (Gloria, 2026-11-21: accept clearly equivalent forms; no global conversion).
+  is never made equal (the author, 2026-11-21: accept clearly equivalent forms; no global conversion).
 - **Spelling letters kept**: æ and œ (`Linnaeus` for `Linnæus` is a broken word), and the long s ſ.
 - **Long s, two measures.** The main reward keeps the transcription's glyph (`species` for `ſpecies`
   is wrong). `reward_reading` is the same reward with ſ and s treated as one letter, to show how much
@@ -98,7 +98,7 @@ pages; Trudy 2; Das Chitinskelett 1; Butler, Reeve, Cuvier 0. Before task B uses
 pages without ſ are checked: sparse pages, or an inconsistent transcription? If the transcription
 uses s where the print has ſ, the reference is not "corrected" from the print's date.
 
-## 4a. Case (v1.2, Gloria 2026-11-20)
+## 4a. Case (v1.2, the author 2026-11-20)
 
 The transcriptions of Butler and Reeve write small-capital headings in capitals; the OCR reads them
 as Title case. Case-only differences were 14% of Reeve's damaged words and 8% of Butler's. They are
@@ -140,7 +140,7 @@ rewarded for them would learn to guess capitals.
   is never a reason to set a line aside: badly damaged lines with a reliable reference are the most
   useful training items. Every line set aside is kept with its page, line and reason
   (`set_aside.jsonl`, `build/set_aside_summary.csv`) as a later hard-case set.
-- **OCR deletions** (a damaged word with no OCR text at all; Gloria, 2026-11-21). Judged only from
+- **OCR deletions** (a damaged word with no OCR text at all; the author, 2026-11-21). Judged only from
   what the model is shown, never from whether a model failed:
   - A deletion means no letter or digit at all in the OCR between the neighbouring aligned words; a
     word read wrong (`1` as `l`) is a substitution and is scored as damage, not set aside.
@@ -150,10 +150,10 @@ rewarded for them would learn to guess capitals.
     (`recoverable_deletion`); reported separately. Repairing deletions is part of OCR repair.
   - *unrecoverable*: anything else (a Reeve index page number lost with its column). Set aside: the
     reward must not encourage the model to supply historical text from general knowledge.
-- **Suspected reference typos** (`reference_errata.csv`): set aside until Gloria has checked each
+- **Suspected reference typos** (`reference_errata.csv`): set aside until the author has checked each
   against the scan; `confirmed` stays set aside, `not_typo` comes back.
 - Also set aside: lines with a word mixing Latin and Cyrillic letters (Trudy's transcription), and
-  index and contents lines with leader dots (Gloria, 2026-11-21; `LEADERS` in `src/rl_task_b.py`),
+  index and contents lines with leader dots (the author, 2026-11-21; `LEADERS` in `src/rl_task_b.py`),
   whose OCR drops the page references or reads the next column.
 
 ## 5. Diagnostic fields (returned with every reward)
@@ -190,8 +190,8 @@ word is repaired by its letters in any case.
 
 | Version | Date | Change | Decided by |
 |---|---|---|---|
-| v1.0 | 2026-11-20 | Weighted damaged-word repair minus λ·min(1, B/max(1,|D|)); clean lines 1 − B/|C| | Gloria (from an external review) |
-| v1.1 | 2026-11-20 | Fixed penalties 0.5 per broken word, 0.25 per inserted word, clipped to [−1, 1]; hard format gate; repair requires the damaged token to be gone; long s kept in the main reward plus a reading metric; ligature folding | Gloria |
-| v1.2 | 2026-11-20/21 | Typographic apostrophes folded; U+2010 inside words; fractions accepted where the reference has the same form; unrecoverable deletions set aside, recoverable ones marked; suspected reference typos set aside pending check (21st, after the step 5 trials); case-only words neutral (letters must survive); case-free repair of small-caps words; case diagnostics; MUFI ligatures folded; references with U+FFFD or unidentified private-use characters invalid; unreliable imprints and captions set aside | Gloria (from the step 4 audit) |
-| v1.3 | 2026-11-21 | Format gate also rejects `<think>` / `</think>` tags anywhere in the answer (Qwen3 thinking mode), before any training run | Gloria raised the thinking-mode risk; Claude added the gate |
-| v1.4 (planned, not built) | 2026-11-21 | Decided: all dash glyphs (`- ‐ ‑ ‒ – — −`) compared as one character class, inside and at the end of words (hole H5). To decide before building: line-end hyphen continuation (H4), inserted-word penalty (H2), punctuation (H3), copy floor (H1); see `rl/REWARD_AUDIT.md` part 2. Built and tested on dev before any further training; v1.3 stays the reward of every reported module-7b result | Gloria ("横线字形统一") |
+| v1.0 | 2026-11-20 | Weighted damaged-word repair minus λ·min(1, B/max(1,|D|)); clean lines 1 − B/|C| | The author (from an external review) |
+| v1.1 | 2026-11-20 | Fixed penalties 0.5 per broken word, 0.25 per inserted word, clipped to [−1, 1]; hard format gate; repair requires the damaged token to be gone; long s kept in the main reward plus a reading metric; ligature folding | The author |
+| v1.2 | 2026-11-20/21 | Typographic apostrophes folded; U+2010 inside words; fractions accepted where the reference has the same form; unrecoverable deletions set aside, recoverable ones marked; suspected reference typos set aside pending check (21st, after the step 5 trials); case-only words neutral (letters must survive); case-free repair of small-caps words; case diagnostics; MUFI ligatures folded; references with U+FFFD or unidentified private-use characters invalid; unreliable imprints and captions set aside | The author (from the step 4 audit) |
+| v1.3 | 2026-11-21 | Format gate also rejects `<think>` / `</think>` tags anywhere in the answer (Qwen3 thinking mode), before any training run | The author raised the thinking-mode risk; Claude added the gate |
+| v1.4 (planned, not built) | 2026-11-21 | Decided: all dash glyphs (`- ‐ ‑ ‒ – — −`) compared as one character class, inside and at the end of words (hole H5). To decide before building: line-end hyphen continuation (H4), inserted-word penalty (H2), punctuation (H3), copy floor (H1); see `rl/REWARD_AUDIT.md` part 2. Built and tested on dev before any further training; v1.3 stays the reward of every reported module-7b result | The author ("横线字形统一") |

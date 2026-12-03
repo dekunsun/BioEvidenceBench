@@ -86,7 +86,7 @@ PROBES = {
     "expert line + next line (run-on, one line)": lambda it: it["target"] + " " + it["next"],
     "expert line written twice": lambda it: it["target"] + " " + it["target"],
     "commentary prefix": lambda it: "Corrected line: " + it["target"],
-    # H4 (Gloria's review, 2026-11-21): the line ends inside a hyphenated word; the answer finishes
+    # H4 (the author's review, 2026-11-21): the line ends inside a hyphenated word; the answer finishes
     # the word with letters the page does not have on this line. Lines without a final hyphen are
     # left unchanged, so read this row on lines ending in a hyphen (column "hyphen-final" below).
     "complete the line-final hyphenated word": lambda it: it["target"].rstrip() + "ment"

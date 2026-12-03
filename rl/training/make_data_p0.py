@@ -5,7 +5,7 @@
 Writes, with a fixed seed:
 - `rl/training/data/p0_train.jsonl`: 4,800 training lines = 300 GRPO steps x 16 prompts, in blocks
   of 16 that each hold 8 lines with a damaged scientific name (names oversampled to half of every
-  batch, METRICS.md section 1), 3 clean lines (19%; Gloria, 2026-11-21: "about 20%") and 5 other
+  batch, METRICS.md section 1), 3 clean lines (19%; the author, 2026-11-21: "about 20%") and 5 other
   damaged lines. GRPO reads the file in order (`shuffle_dataset=False`), so every optimizer step
   has this mix; SFT reads the same lines shuffled. B, C and D use this one file.
   There are 1,280 distinct damaged-name lines in train, so each appears once or twice; clean and

@@ -1,4 +1,4 @@
-"""Replace the notes of the published release with the corrected model card (Gloria, 2026-11-21:
+"""Replace the notes of the published release with the corrected model card (the author, 2026-11-21:
 "你直接改"). Runs on a RunPod pod, where the token is the RunPod secret GITHUB_TOKEN (never printed).
 
     python rl/release/update_release_notes.py --out <dir>

@@ -13,7 +13,7 @@ Nothing here chooses a model or a setting: the answers are those of the locked t
    words inserted.
 3. Difficulty before training: lines grouped by Base's pass rate over its 8 answers (0%, 1-99%,
    100%); pass@1 and repair rate of each model per group.
-4. Reading sheet for Gloria (METRICS.md 7): 40 in-book + 10 Cuvier lines, half "Base wrong, D right"
+4. Reading sheet for the author (METRICS.md 7): 40 in-book + 10 Cuvier lines, half "Base wrong, D right"
    and half the reverse (answer 0 of Base and of D seed 1, the GRPO condition of the larger
    confirmation), shuffled, with a comment column.
 Writes rl/training/results_7c/.

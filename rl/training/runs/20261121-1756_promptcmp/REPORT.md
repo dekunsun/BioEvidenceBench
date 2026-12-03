@@ -1,7 +1,7 @@
 # Prompt revision on dev: repair_v2 vs repair_v3 (Qwen3-0.6B, thinking off)
 
 *2026-11-21 17:56 UTC, Secure RTX 4090, 4.82 min, about $0.071. A logged development-stage revision
-approved by Gloria before P0 started ("可以，做 v3 对比，跑吧"). Same 184 dev items as stage 1, same
+approved by the author before P0 started ("可以，做 v3 对比，跑吧"). Same 184 dev items as stage 1, same
 seed, K = 8 answers per item, Reward v1.3, both prompts in one run. No test line was read.*
 
 Files in this folder: `prompt_repair_v2.txt`, `prompt_repair_v3.txt` (the full prompts), `config.json`
@@ -11,7 +11,7 @@ Files in this folder: `prompt_repair_v2.txt`, `prompt_repair_v3.txt` (the full p
 ## Why a revision
 
 Stage 1 found 40% of answers running on into the context lines; 70% of those appended the NEXT line.
-Gloria asked whether the input boundary was ambiguous. No input contains a newline; the cause is the
+The author asked whether the input boundary was ambiguous. No input contains a newline; the cause is the
 layout of v2, which put the next line last, right before the answer, while sentences flow across
 lines. v3 changes only the layout and the boundary instruction: context lines first, labelled "do not
 repair or copy", then the line to repair last inside `<line>…</line>`, and "stop where the marked line
@@ -49,7 +49,7 @@ words per answer 0.07 → 0.24.
 
 ## Choice: repair_v3
 
-1. It removes the confound Gloria flagged: run-on drops from about 41% to under 2%, so later
+1. It removes the confound the author flagged: run-on drops from about 41% to under 2%, so later
    differences between Base, SFT and GRPO are about repair, not about where the line ends.
 2. Edited answers stop breaking more words than they repair (1.76 → 0.60 broken per answer).
 3. The GRPO learning signal is unchanged (56.5% → 54.3% of items with unequal rewards at T 1.0;
@@ -63,6 +63,6 @@ the stage-2 GRPO smoke test may be at least as strong. Repair on damaged lines i
 Those are the questions P0 is meant to answer; they are not reasons to keep a prompt whose answers run
 into the next line.
 
-**Rule from here** (Gloria, 2026-11-21): `PROMPT_VERSION = "repair_v3"` in `rl/training/common_7b.py`
+**Rule from here** (the author, 2026-11-21): `PROMPT_VERSION = "repair_v3"` in `rl/training/common_7b.py`
 for Base, Base + clean-up, SFT, GRPO and SFT→GRPO alike, rendered by the one renderer with thinking off.
 It is not changed again on the basis of the locked test set.

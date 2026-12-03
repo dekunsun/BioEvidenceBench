@@ -68,7 +68,7 @@ comes with no repair gain (7c: edit behaviour, error types, pass@k).
 
 ## Re-run with SFT 600 steps, and the P1 reward ablation (dev, 2026-11-21 20:07–21:10 UTC)
 
-Gloria: "按你的建议，加到600步，跑4" and "按你的建议" (P1 = reward ablation only). Runs
+The author: "按你的建议，加到600步，跑4" and "按你的建议" (P1 = reward ablation only). Runs
 `20261121-2007_sft600s1` (56 min, $0.82), `20261121-2008_sft600s2` (61 min, $0.91),
 `20261121-2022_p1cer` (44 min, $0.65). C is the stage-3 run above.
 

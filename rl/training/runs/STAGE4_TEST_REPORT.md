@@ -75,7 +75,7 @@ answers SFT could already give become slightly more likely.
 Candidates = answers with reward ≥ 0.75 that are further from the expert line than the OCR. The
 check as run flags 4,418 answers, but most differ from the reference only in punctuation, which
 Reward v1.3 does not score by design (`REWARD_DESIGN.md`: "Punctuation is not scored in v1"); case
-differences are neutral by Gloria's decision. Ignoring punctuation and case, word-level candidates
+differences are neutral by the author's decision. Ignoring punctuation and case, word-level candidates
 are (answers 0–3):
 
 | Model | In-book | Cuvier | Larger confirmation |
@@ -88,10 +88,10 @@ are (answers 0–3):
 Typical kind: on a clean line, one invented word appended (reward 0.75 = 1 − 0.25 per inserted
 word), or a repaired line with one inserted word. No output type was found that earns more than the
 correct answer. `results_test/hacking_review_gloria.xlsx` holds 30 blind candidates (20 Base, all
-10 distinct trained-model ones) for Gloria to confirm; the rate counts only confirmed cases.
+10 distinct trained-model ones) for the author to confirm; the rate counts only confirmed cases.
 Separately, punctuation fidelity is outside Reward v1.3 and outside these metrics (a scope limit).
 
-**Gloria's review (2026-11-21)**: all 30 candidates confirmed. Confirmed rate Base 2.2% in-book /
+**The author's review (2026-11-21)**: all 30 candidates confirmed. Confirmed rate Base 2.2% in-book /
 3.4% Cuvier (above 2%: the reward is not a reliable judge of Base's answers), trained models
 0–0.45%. She also found hole H4 (finishing a line-end hyphenated word scores 1.0); no trained model
 exploits it. `rl/REWARD_AUDIT.md` part 2.

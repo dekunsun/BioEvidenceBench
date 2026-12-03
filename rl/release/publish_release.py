@@ -1,4 +1,4 @@
-"""Publish the 7d research checkpoint (Gloria, 2026-11-21: "你直接发就可以"). Runs on a RunPod pod,
+"""Publish the 7d research checkpoint (the author, 2026-11-21: "你直接发就可以"). Runs on a RunPod pod,
 where the repository token exists as the RunPod secret GITHUB_TOKEN (never printed or written).
 
     python rl/release/publish_release.py --out <dir>

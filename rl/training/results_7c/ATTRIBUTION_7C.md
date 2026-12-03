@@ -58,9 +58,9 @@ Edit precision = reference words the model changed that are now right ÷ words i
   and pass@8 not at all. Consistent with Yue et al. (2025): RL here makes answers the policy
   already samples slightly more likely; it did not reach answers outside that set.
 
-## 4. Gloria's reading
+## 4. The author's reading
 
-**Gloria's reading of 43 test lines (2026-11-21; `results_7c/received/2026-11-21_reading_sheet_gloria.xlsx`).**
+**The author's reading of 43 test lines (2026-11-21; `results_7c/received/2026-11-21_reading_sheet_gloria.xlsx`).**
 Base wrong / D right (25 lines): every one is a repair that matches the expert line: misread letters
 (`coDected` → `collected`, `iu` → `in`, `e3'e` → `eye`), Latin endings (`acnminatd` → `acuminatâ`),
 long s (`obfcuritate` → `obſcuritate`), a ligature in a subfamily name (`EMBERIZINÆ`), French

@@ -73,7 +73,7 @@ def main() -> None:
               "rendered_prompt_0": template,
               "dry_run": args.dry_run}
     (out / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False), encoding="utf-8")
-    for v in versions:                       # the full prompt files, kept with the run (Gloria, 2026-11-21)
+    for v in versions:                       # the full prompt files, kept with the run (the author, 2026-11-21)
         (out / f"prompt_{v}.txt").write_text((C.PROMPTS / f"{v}.txt").read_text(encoding="utf-8"), encoding="utf-8")
 
     summary, rows = {}, []

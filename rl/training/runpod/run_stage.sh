@@ -10,14 +10,14 @@
 #         smoke (stage 2, rl/training/stage2_smoke.py: short SFT and GRPO, throughput and cost),
 #         p0s1 / p0s2 (stage 3, rl/training/stage3_p0.py, one seed per pod).
 #
-# What it guarantees (Gloria, 2026-11-21):
+# What it guarantees (the author, 2026-11-21):
 # - A watchdog ends the stage after <max_minutes>, whatever the job is doing.
 # - On success, error, timeout or a manual interrupt, the same finalise step runs: write
 #   status.json (outcome, minutes, cost), save logs and results under /workspace, upload them to the
 #   GitHub branch rl-runs/<run_id>, and CHECK the upload (the remote branch must hold the same commit).
 # - Only after a checked upload is the pod deleted (no storage left to bill). If the upload fails,
 #   the pod is STOPPED instead, so the volume /workspace keeps the results (billed about
-#   $0.20/GB/month while stopped) for Gloria to fetch.
+#   $0.20/GB/month while stopped) for the author to fetch.
 # - Secrets come only from RunPod Secrets as environment variables (GITHUB_TOKEN); nothing secret is
 #   written to disk, printed or committed. The pod-scoped RUNPOD_API_KEY and RUNPOD_POD_ID are set by
 #   RunPod in every pod.
@@ -162,7 +162,7 @@ case "$STAGE" in
     export RUN_ID
     run_job "$SETUP && $VENV/bin/python rl/training/stage3_p0.py all --seed ${STAGE#p0s} --out '$WS' --ckpt-root /workspace/ckpt --price '$PRICE'"
     ;;
-  p1cer)   # P1 reward ablation: GRPO from base with 1 - CER as the reward, seed 1 (Gloria, 2026-11-21)
+  p1cer)   # P1 reward ablation: GRPO from base with 1 - CER as the reward, seed 1 (the author, 2026-11-21)
     export RUN_ID
     run_job "$SETUP && $VENV/bin/python rl/training/stage3_p0.py all --seed 1 --conditions grpo_cer --out '$WS' --ckpt-root /workspace/ckpt --price '$PRICE'"
     ;;
@@ -185,7 +185,7 @@ case "$STAGE" in
   test4)   # stage 4: frozen models on the locked test sets (TEST_PROTOCOL.md)
     run_job "$SETUP && cd rl/training && $VENV/bin/python stage4_test.py --out '$WS'"
     ;;
-  sft600s1|sft600s2)   # stage 3 re-run of B and D with SFT 600 steps (Gloria, 2026-11-21); C is kept
+  sft600s1|sft600s2)   # stage 3 re-run of B and D with SFT 600 steps (the author, 2026-11-21); C is kept
     export RUN_ID
     run_job "$SETUP && $VENV/bin/python rl/training/stage3_p0.py all --seed ${STAGE#sft600s} --sft-steps 600 --conditions sft,sft_grpo --out '$WS' --ckpt-root /workspace/ckpt --price '$PRICE'"
     ;;

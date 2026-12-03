@@ -35,7 +35,7 @@ vanishes as groups become uniform), here caused by a degenerate policy rather th
 
 SFT loss fell from 1.69 to about 0.64 in 60 steps.
 
-## For stage 3 (Gloria's decision)
+## For stage 3 (the author's decision)
 
 1. SFT → GRPO (condition D) is the condition likely to say something; GRPO from the base (C) is still
    worth running as the pre-registered comparison, and "C converges to copying" is a result.

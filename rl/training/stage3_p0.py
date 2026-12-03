@@ -335,7 +335,7 @@ def cmd_all(args) -> None:
     if "sft" in conds or "sft_grpo" in conds:
         sft = train_and_choose("sft", "sft", C.MODEL_ID, base, args.sft_steps)
         chosen["sft"] = sft
-    if "grpo_cer" in conds:       # P1 reward ablation: C with R-A = 1 - CER (Gloria, 2026-11-21)
+    if "grpo_cer" in conds:       # P1 reward ablation: C with R-A = 1 - CER (the author, 2026-11-21)
         chosen["grpo_cer"] = train_and_choose("grpo_cer", "grpo", C.MODEL_ID, base, reward="cer")
     if "grpo" in conds:
         chosen["grpo"] = train_and_choose("grpo", "grpo", C.MODEL_ID, base)

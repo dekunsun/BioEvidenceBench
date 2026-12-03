@@ -2,7 +2,7 @@
 
 > 报告：Ben Hartley、Qianqian Hiris Gu、Vince Smith（伦敦自然历史博物馆），*BHL & the Planetary Knowledge Base*，
 > BHL Day 2026。录像：<https://www.youtube.com/watch?v=xTMxsl5v7bY>。
-> 来源：15 页幻灯片（PDF），以及 Gloria 整理的逐页中英文讲稿（由录像转写后编辑，不是逐字稿）。
+> 来源：15 页幻灯片（PDF），以及作者整理的逐页中英文讲稿（由录像转写后编辑，不是逐字稿）。
 > **本笔记没有直接看录像**，口头内容全部来自那份整理稿；整理稿里的语音识别错误可能还有残留。
 > 目的仍然是学习他们怎么做、怎么评估，不是比较分数。我们的分数和 NHM 报告的数字**不可比**。
 

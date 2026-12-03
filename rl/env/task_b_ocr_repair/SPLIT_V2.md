@@ -1,6 +1,6 @@
 # Task B split v2: by content pages
 
-Rule and reasons: docstring of `src/rl_split_task_b_v2.py` (Gloria's decision, 2026-11-20). No model had been run on any task B page when the split was changed, and the rule reads only the expert transcription, so the change cannot pick pages by results. Cuvier is not read. `splits.csv` (v1) is kept unchanged. SHA-256 of `splits_v2.csv`: `8358ba28cb83259c505d2092dec906eb236edeefaf9bd32c85f917caca508365`.
+Rule and reasons: docstring of `src/rl_split_task_b_v2.py` (the author's decision, 2026-11-20). No model had been run on any task B page when the split was changed, and the rule reads only the expert transcription, so the change cannot pick pages by results. Cuvier is not read. `splits.csv` (v1) is kept unchanged. SHA-256 of `splits_v2.csv`: `8358ba28cb83259c505d2092dec906eb236edeefaf9bd32c85f917caca508365`.
 
 ## Pages per split, v1
 

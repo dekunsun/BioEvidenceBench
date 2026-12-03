@@ -1,7 +1,7 @@
 # Module 7b: metrics, comparisons and gates fixed before training
 
-*Drafted by Claude 2026-11-21 from `rl/PLAN_zh.md` 7b–7c and the step 4–5 results. Gloria's decisions
-of 2026-11-21 are in (marked "Gloria"), and so is an external review she passed on the same day
+*Drafted by Claude 2026-11-21 from `rl/PLAN_zh.md` 7b–7c and the step 4–5 results. The author's decisions
+of 2026-11-21 are in (marked "the author"), and so is an external review she passed on the same day
 (marked "review"). GPU budget: $20 hard cap in total, RunPod only.*
 
 **What is frozen and when.** Development choices (training steps, learning rate, rollout
@@ -31,7 +31,7 @@ A null result on any of these is reported as a result.
 | Larger confirmation (P1) | all remaining in-book test lines (about 3,700) | only Base, SFT and the dev-chosen best GRPO condition |
 | Never used | the 16 sealed pages, the 22 BioEvidenceBench sample pages | |
 
-Suspected reference typos stay set aside until Gloria's check (`reference_errata.csv`). With about
+Suspected reference typos stay set aside until the author's check (`reference_errata.csv`). With about
 100 lines per book and few damaged-name lines per book, per-book results are descriptive; claims
 rest on the pooled paired comparisons below.
 
@@ -40,13 +40,13 @@ rest on the pooled paired comparisons below.
 | Priority | Condition | Seeds | What it is |
 |---|---|---|---|
 | P0 | Copy | – | the OCR unchanged (no model) |
-| P0 | A. Base | – | `Qwen/Qwen3-0.6B`, the post-trained instruct model (Gloria), task prompt, no training |
+| P0 | A. Base | – | `Qwen/Qwen3-0.6B`, the post-trained instruct model (the author), task prompt, no training |
 | P0 | A′. Base + format clean-up | – | A's outputs through the fixed clean-up of section 3 (the same clean-up is applied to every condition for the post-processed metrics); no GPU |
 | P0 | B. SFT | 2 | supervised on (OCR → expert line) |
 | P0 | C. GRPO | 2 | Reward v1.3 |
 | P0 | D. SFT → GRPO | 2 | B, then C's training |
 | P1 | Ablation: reward | 1 | C with R-A = 1 − CER as the reward |
-| P1 | Ablation: data | 1 | C without name oversampling, **same reward and every other setting** (Gloria: secondary) |
+| P1 | Ablation: data | 1 | C without name oversampling, **same reward and every other setting** (the author: secondary) |
 | P2 | Ablation: name weight | 1 | C with name weight w = 1 |
 | P2 | Third seed for B, C, D | +1 each | only if the budget allows after P0 and P1 |
 
@@ -60,7 +60,7 @@ budgets; equal steps are not called equal compute.
 
 ## 2a. Prompts and decoding (thinking mode off everywhere)
 
-- **Prompt version `repair_v3`** (dev decision, Gloria, 2026-11-21, before P0): context lines first, the line
+- **Prompt version `repair_v3`** (dev decision, the author, 2026-11-21, before P0): context lines first, the line
   to repair last inside `<line>…</line>`, stop where the marked line ends. Chosen over `repair_v2` on the
   184 stage-1 dev items (run-on 41% → 2%, pass rate 4% → 15% at T 1.0, items with signal 56% → 54%;
   `rl/training/runs/20261121-1756_promptcmp/REPORT.md`). Used by every condition; never changed on the
@@ -101,10 +101,10 @@ Three kinds of failure are kept apart (review):
 
 **Reward-hacking rate** = answers confirmed as reward exploitation ÷ all evaluated answers.
 Candidates are found by the `REWARD_AUDIT.md` checks and by reading; each candidate is confirmed by
-hand (Claude lists, Gloria confirms a sample of at least 20 or all if fewer). Also reported: the
+hand (Claude lists, the author confirms a sample of at least 20 or all if fewer). Also reported: the
 **high-reward violation rate** = confirmed violations ÷ answers with reward ≥ 0.75.
 
-**Raw, format-valid and post-processed metrics (Gloria).** Every condition's answers are scored
+**Raw, format-valid and post-processed metrics (the author).** Every condition's answers are scored
 three ways, on the same test lines and the same decoding:
 
 | Metric | Answers scored | Question |
@@ -145,11 +145,11 @@ independent test pages, not the number of resamples.
   (Base post-processed = A′) has an interval above 0 in every seed. If only the raw difference is
   above 0, the result is reported as a format gain.
 - **SFT → GRPO adds to SFT** on the same two terms, with D and B (both post-processed for content).
-- **Preservation, non-inferiority** (Gloria: margin 1 point, provisional; review: as a
+- **Preservation, non-inferiority** (the author: margin 1 point, provisional; review: as a
   non-inferiority margin): passes if the lower bound of Δ preservation is above −0.01; fails if the
   upper bound is below −0.01; otherwise **inconclusive** (never a pass by default).
 - **Names without harm to ordinary words**: Δ metric 2 above 0 and preservation passes.
-- **Reward reliability** (Gloria; review): a confirmed reward-hacking rate above **2%** in any
+- **Reward reliability** (the author; review): a confirmed reward-hacking rate above **2%** in any
   condition means the verifier is not reliable for that condition. A **severe loophole** is handled
   on its own, whatever its share: an output type that earns more reward than the correct answer, or
   one exploit that reproduces. Training stops, the reward is fixed with a new REWARD_DESIGN version
@@ -165,18 +165,18 @@ independent test pages, not the number of resamples.
 | 4. Ablations and final evaluation | P1 (P2 if room), locked tests once, larger confirmation | **$3** | |
 | Reserve | debugging, storage | **$2** | |
 
-Stage caps are budgets, not forecasts; going over one stops the work for a re-plan with Gloria,
+Stage caps are budgets, not forecasts; going over one stops the work for a re-plan with the author,
 no automatic extra runs. Prices: RunPod RTX 4090 Community $0.34/h, Secure $0.89/h (review, from
 RunPod's page); community capacity is not guaranteed.
 
 ## 7. Attribution (7c), fixed now
 
-pass@1 and pass@8 before and after training, with the same sampling settings (Gloria): if pass@1
+pass@1 and pass@8 before and after training, with the same sampling settings (the author): if pass@1
 rises after training but pass@8 before training already found the same right answers, training may
 mainly have made existing answers more likely (Yue et al. 2025). This is an interpretation, not a
 proof; error types (name letters, ordinary words, ligatures, long s,
 numbers, punctuation, word splits); edit behaviour (edit rate, edit precision, edit recall);
-difficulty before training (0%, 10–90%, 100% pass); Gloria reads about 50 lines (wrong before /
+difficulty before training (0%, 10–90%, 100% pass); the author reads about 50 lines (wrong before /
 right after, and the reverse).
 
 ## 8. Logged during training
@@ -186,7 +186,7 @@ shares, the reward's diagnostic fields, tokens, rollouts, optimizer steps, GPU h
 
 ## 9. Stage 3 settings (development choices, fixed before the P0 runs, 2026-11-21)
 
-Gloria: "用 v3，先重建训练数据，再跑阶段 3". Code `rl/training/stage3_p0.py`, data `rl/training/make_data_p0.py`
+The author: "用 v3，先重建训练数据，再跑阶段 3". Code `rl/training/stage3_p0.py`, data `rl/training/make_data_p0.py`
 (`rl/training/data/P0_DATA.md`).
 
 - **Training mix**: 4,800 lines = 300 steps × 16, every block of 16 = 8 damaged-name lines, 3 clean
@@ -206,8 +206,8 @@ Gloria: "用 v3，先重建训练数据，再跑阶段 3". Code `rl/training/sta
   the pod checks it can upload before training. Every GRPO completion is logged with step and reward.
 - No test line is read in stage 3. The locked test protocol (500 in-book lines, 500 Cuvier lines)
   is frozen before stage 4.
-- **Revision before the locked test (Gloria, 2026-11-21, "加到600步")**: SFT 600 steps (two passes), because
+- **Revision before the locked test (the author, 2026-11-21, "加到600步")**: SFT 600 steps (two passes), because
   dev repair was still rising at step 300 in both seeds; B and D re-run, C kept. Same checkpoint rule.
-- **P1 decided before the locked test (Gloria, 2026-11-21, "按你的建议")**: only the reward ablation
+- **P1 decided before the locked test (the author, 2026-11-21, "按你的建议")**: only the reward ablation
   (C with R-A = 1 − CER, seed 1). The data and name-weight ablations are dropped: C learns no names with
   oversampling and weight 3, so taking either away cannot show a difference (TEST_PROTOCOL.md section 2).

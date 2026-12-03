@@ -14,7 +14,7 @@ the source by code), G0 (value only, located in the source by code), G2 (quote f
 model's `reading` used as the value).
 
 Verdicts compare the scorer's behaviour with what the guide implies. The `expected` column is
-Claude's reading of ANNOTATION_GUIDE v0.10 and of score.py's documented rules, **for Gloria to
+Claude's reading of ANNOTATION_GUIDE v0.10 and of score.py's documented rules, **for the author to
 review**; it is not a gold label. Every case, its answer and its result are in `cases.csv`
 (frozen rules) and `cases_patched.csv` (patched rules).
 
@@ -85,7 +85,7 @@ line is rejected as invalid evidence; outputting only optional rows gains nothin
 
 ## Limits
 
-- `expected` is a reading of the guide, not an independent label; Gloria reviews it and may add
+- `expected` is a reading of the guide, not an independent label; the author reviews it and may add
   attacks.
 - Cases are built from the 16 old test pages and their gold; they test the scorer's rules, not a
   model.
