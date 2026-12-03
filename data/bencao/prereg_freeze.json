@@ -1,0 +1,7 @@
+{
+ "file": "docs/notes/bencao_prereg.md",
+ "sha256": "fc7cb72a633d1b24be0b3d9610c41406dccac507f440f7b63e6b84c2564e8f43",
+ "frozen_at": "2026-12-03",
+ "approved": "the author, 2026-12-03: \"同意，阈值确认\"",
+ "note": "Pre-registration of the 本草綱目 test set. Never edit the file; deviations go in DEVIATIONS.md. Checked by tests/test_bencao_prereg_freeze.py."
+}

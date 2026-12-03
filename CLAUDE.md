@@ -55,7 +55,8 @@ summarised in section 4 below.
   verbatim quote; code finds the quote in that line and slices the value from the source. A quote
   that does not match exactly is logged as a silent correction or invalid evidence.
 - **Frozen files are never edited:** `PREREGISTRATION.md`, `FREEZE.json`,
-  `data/bencao/FREEZE_bencao.json`, `data/level3/FREEZE_level3.json` and every file they hash.
+  `data/bencao/FREEZE_bencao.json`, `data/level3/FREEZE_level3.json` and every file they hash, and
+  `docs/notes/bencao_prereg.md` (hash in `data/bencao/prereg_freeze.json`).
   Changes after a freeze go in `DEVIATIONS.md`; rules adopted after the freeze go in
   `GUIDE_ADDENDUM.md`.
 - **Sealed test outputs** are never opened or printed before the gold set is complete and the freeze

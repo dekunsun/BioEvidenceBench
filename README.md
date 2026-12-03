@@ -226,7 +226,7 @@ Does the same method work on a different script? A first pilot applies it to six
 
 - **The English finding repeats:** whether the names survive OCR tracks extraction; the overall character error rate does not. Haiku makes fewer character errors than PaddleOCR but loses as many names, and does not score higher. They lose names differently: Haiku mostly writes standard forms of characters (30 of its 68 lost names), PaddleOCR mostly misreads them or breaks the reading order of the small two-column notes (58 of 84).
 - **A new kind of loss:** the Claude readers often write the standard form of a character where the manuscript has a variant or a taboo form (陶𢎞景 becomes 陶弘景). Counting that as an error or not moves Opus from 88% to 98% of names intact. In the English books the comparable effect, ligatures such as æ, moves the figure by 0 to 2 points. For classical Chinese, an evaluation has to say whether a record must be faithful to the edition or only findable, and score both.
-- **Not yet an independent result:** the annotation guide and the extraction prompt were written from these same six half-leaves. An eight-half-leaf test set has been chosen by a fixed rule and the configuration frozen; it waits for the author's labels. Details: [pilot report](results/bencao_pilot/REPORT.md), [annotation guide](docs/notes/bencao_guide.md), [test plan](docs/notes/bencao_prereg.md).
+- **Not yet an independent result:** the annotation guide and the extraction prompt were written from these same six half-leaves. An eight-half-leaf test set has been chosen by a fixed rule, and the configuration and test plan are frozen (plan confirmed 2026-12-03); it waits for the author's labels. Details: [pilot report](results/bencao_pilot/REPORT.md), [annotation guide](docs/notes/bencao_guide.md), [test plan](docs/notes/bencao_prereg.md).
 
 ## Why the evaluation can be audited
 
@@ -256,11 +256,13 @@ Some of the most useful lessons came from unexpected issues: annotation boundari
 
 ## Work in progress and future work
 
+Now: the frozen 本草綱目 test set (8 half-leaves): scan check, then the author's labels, then one scored run.
+
 Done since: image-level grounding (Finding 4; `results/level3_anchor/`).
 
 Paused (2026-12-03): **handwriting**, William Roxburgh's 1794 handwritten report on Bengal fibre plants (British Library IOR/H/375, photographed by the author; photos not published). A reliable reference transcription needs someone trained in reading eighteenth-century hands; without one, the result would measure the transcriber more than the models.
 
-Later, not scheduled: the frozen 本草綱目 test set (8 half-leaves); linking for the Reeve names; a second pre-registered round on new sealed pages (`PREREGISTRATION_v2.md`, draft); an evidence-sufficiency dataset (does an agent know when its evidence is not enough?).
+Later, not scheduled: linking for the Reeve names; a second pre-registered round on new sealed pages (`PREREGISTRATION_v2.md`, draft); an evidence-sufficiency dataset (does an agent know when its evidence is not enough?).
 
 ## Reproduce the evaluation
 

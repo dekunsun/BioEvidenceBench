@@ -1,7 +1,10 @@
-# 本草綱目 case: pre-registration for the test set (draft, 2026-11-24)
+# 本草綱目 case: pre-registration for the test set (frozen 2026-12-03)
 
-*Draft for the author's review. Once she confirms it, it is frozen like `PREREGISTRATION.md` for the English
-books: deviations go in `DEVIATIONS.md`, never into this file.*
+*Drafted 2026-11-24; confirmed by the author on 2026-12-03 ("同意，阈值确认": the thresholds of H1, H3 and
+H5 as written, and the labelling procedure in section 3). Frozen like `PREREGISTRATION.md` for the English
+books: its SHA-256 is in `data/bencao/prereg_freeze.json` and checked by the tests; deviations go in
+`DEVIATIONS.md`, never into this file. No test half-leaf had been labelled or read by a model when it was
+frozen.*
 
 ## 1. What is frozen
 
@@ -38,8 +41,15 @@ the entries the guide was written from.
 2. She labels the eight half-leaves alone with guide v0.5, without seeing any model output; the file is
    archived unchanged in `gold/received/` and committed before anything else is run. Rows that need an
    expert are `expert_pending` (optional in scoring).
-3. Only then: OCR of the eight scans (Opus, Haiku, PaddleOCR) and the frozen extraction on the four texts.
-   Estimated cost about $2 (OCR about $0.25, extraction about $1.3).
+   Labelling procedure (the author, 2026-12-03; guide v0.5 itself unchanged): required are the span (line
+   and characters), the field and, where needed, `adjudication = expert_pending`. `qualifier`, `notes`,
+   `restored_form`, `normalization_type` and `restoration_evidence` are optional, because the scorer and
+   H1–H5 do not use them. A doubt that takes more than about a minute is marked `expert_pending` rather
+   than researched. Labels are made in a click tool over the scan-verified text (select characters, press a
+   key for the field); the tool shows the scan and that text only, nothing pre-filled, no OCR and no model
+   output, and records the minutes per half-leaf.
+3. Only then, with the author's go-ahead: OCR of the eight scans (Opus, Haiku, PaddleOCR) and the frozen
+   extraction on the four texts. Estimated cost about $2 (OCR about $0.25, extraction about $1.3); cap $4.
 4. Score once; report everything below, whatever the result.
 
 Rules found on test pages go into the guide and the test gold, never into the prompt; such rows are marked
