@@ -126,7 +126,9 @@ README figures from `src/plot_readme_figs.py` and `src/plot_scan_examples.py`.
 ## 7. Writing conventions for public pages
 
 - Refer to the labeller as "the author" (byline Dekun Sun). Frozen files, working logs and gold file
-  names keep their original wording.
+  names keep their original wording. Exception (the author, 2026-12-03): every file under `rl/`,
+  `rl/LOG.md` included, says "the author" (Chinese 作者), except the frozen
+  `rl/training/configs/TEST_PROTOCOL.md`.
 - Keep pre-registered and exploratory results apart, and say which is which.
 - The review numbers are "50 errors in Butler and 75 in Reeve inside the agreed set on legacy OCR";
   never "50 of 75".
