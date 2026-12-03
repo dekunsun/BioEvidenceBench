@@ -256,10 +256,9 @@ Some of the most useful lessons came from unexpected issues: annotation boundari
 
 ## Work in progress and future work
 
-Now (exploratory, reported separately when done):
-- **Handwriting.** A small sample (up to about 10 pages) of William Roxburgh's 1794 handwritten report on Bengal fibre plants (British Library IOR/H/375, photographed by the author; photos not published).
-
 Done since: image-level grounding (Finding 4; `results/level3_anchor/`).
+
+Paused (2026-12-03): **handwriting**, William Roxburgh's 1794 handwritten report on Bengal fibre plants (British Library IOR/H/375, photographed by the author; photos not published). A reliable reference transcription needs someone trained in reading eighteenth-century hands; without one, the result would measure the transcriber more than the models.
 
 Later, not scheduled: the frozen 本草綱目 test set (8 half-leaves); linking for the Reeve names; a second pre-registered round on new sealed pages (`PREREGISTRATION_v2.md`, draft); an evidence-sufficiency dataset (does an agent know when its evidence is not enough?).
 

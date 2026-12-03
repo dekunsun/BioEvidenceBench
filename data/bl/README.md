@@ -2,7 +2,9 @@
 
 Photographs taken by the author in the British Library reading room on 2026-11-28 (48 photos,
 IMG_9830–9879; 9863 and 9871 do not exist in the set). Separate from the two printed books and the
-本草綱目 case; reported on its own. Status: **transcription started 2026-11-30; no model run.**
+本草綱目 case; reported on its own. Status: **paused 2026-12-03 (the author: "手写体暂停"); no page transcribed, no model run.** The author
+found the hand hard to read; a reliable reference needs someone trained in eighteenth-century English
+hands. Test pages stay sealed: no model reads them until a reference transcription exists.
 
 - **The photographs are not in this repository and are not published.** Reuse permission from the
   British Library has not been confirmed. Originals (HEIC, with GPS and capture-time metadata) are kept

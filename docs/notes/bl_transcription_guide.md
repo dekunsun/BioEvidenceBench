@@ -1,5 +1,7 @@
 # IOR/H/375 transcription guide (v0.1, draft defaults for the author to confirm)
 
+> **Paused 2026-12-03** (the author: "手写体暂停"): no page transcribed; see `data/bl/README.md`.
+
 Goal: a **diplomatic** transcription of each test page, close to what is written, so that later the
 models' readings can be scored against it and the entity labels can point at exact characters.
 The author transcribes alone, from the photograph, without any OCR or model text.
