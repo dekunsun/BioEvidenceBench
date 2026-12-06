@@ -7,6 +7,11 @@ was checked against the live sources on that date, except where marked "not veri
 the same pages. Licence and rights were settled on 2026-11-23 (below); what remains is a scan check of
 the transcription on every sampled page.**
 
+*Later status (2026-12-06): the pilot on six half-leaves was run and is reported in
+[`results/bencao_pilot/REPORT.md`](../../results/bencao_pilot/REPORT.md); the annotation guide
+([`bencao_guide.md`](bencao_guide.md)) and the plan for the eight-half-leaf test set
+([`bencao_prereg.md`](bencao_prereg.md)) are frozen. Folder index: [`data/bencao/README.md`](../../data/bencao/README.md).*
+
 ## The three text versions
 
 | Version | Source | Status |

@@ -256,7 +256,7 @@ Some of the most useful lessons came from unexpected issues: annotation boundari
 
 ## Work in progress and future work
 
-Now: the frozen 本草綱目 test set (8 half-leaves): scan check, then the author's labels, then one scored run.
+Now: the frozen *Bencao gangmu* (本草綱目) test set (8 half-leaves): scan check, then the author's labels, then one scored run.
 
 Done since: image-level grounding (Finding 4; `results/level3_anchor/`).
 
@@ -309,7 +309,7 @@ For **new LLM calls**, see [`src/run_extraction.py`](src/run_extraction.py) and 
 | **[Annotation guide](ANNOTATION_GUIDE.md)** · [Gold labels](gold/) | Label definitions, corrections and human reference data. |
 | **[Pre-registration](PREREGISTRATION.md)** · [Freeze](FREEZE.json) · [Deviations](DEVIATIONS.md) | What was decided in advance and what changed after testing. |
 | **[RL technical report](https://dekunsun.github.io/BioEvidenceBench/docs/rl_report/rl_report.html)** · [PDF](docs/rl_report/rl_report.pdf) · [Markdown](docs/rl_results.md) · [Training report](rl/TRAINING_REPORT.md) · [Released model](https://github.com/dekunsun/BioEvidenceBench/releases/tag/rl-sft-ocr-repair-v1) | Teaching a small model to repair OCR: supervised and reinforcement learning, the reward audit, and the release decision. |
-| **[本草綱目 pilot report](results/bencao_pilot/REPORT.md)** · [Guide](docs/notes/bencao_guide.md) · [Test plan](docs/notes/bencao_prereg.md) | The classical Chinese external case: OCR levels, extraction, glyph fidelity, and the frozen test set. |
+| **[*Bencao gangmu* (本草綱目) pilot report](results/bencao_pilot/REPORT.md)** · [Guide](docs/notes/bencao_guide.md) · [Test plan](docs/notes/bencao_prereg.md) | The classical Chinese external case: OCR levels, extraction, glyph fidelity, and the frozen test set. |
 | **[Lessons learned](docs/lessons_learned.md)** · [Stories](docs/stories/) · [Notes](docs/notes/) | Annotation, data-quality, API, metric and training failures encountered during the study. |
 | **[Decision memo and product design](docs/product.md)** · [Poster](poster/preview.png) ([A1 PDF](poster/poster.pdf)) | The decision this pilot informs, six recommendations, a proposed curator workflow; the pilot on one poster. |
 | **[FineBooks data](https://huggingface.co/datasets/finebooks/bhl-impact-gt)** · [OCR output](https://huggingface.co/buckets/finebooks/bhl-ocr-outputs) | Expert text and modern OCR underlying the comparisons. |

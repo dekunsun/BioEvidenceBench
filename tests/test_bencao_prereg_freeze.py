@@ -1,4 +1,4 @@
-"""The 本草綱目 test pre-registration is frozen: its bytes must match data/bencao/prereg_freeze.json."""
+"""The Bencao gangmu (本草綱目) test pre-registration is frozen: its bytes must match data/bencao/prereg_freeze.json."""
 import hashlib
 import json
 from pathlib import Path

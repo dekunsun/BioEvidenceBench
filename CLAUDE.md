@@ -73,6 +73,9 @@ summarised in section 4 below.
   (the author's decision) commits are authored by the repository owner's GitHub account (`dekunsun`, its
   GitHub no-reply address, set in this clone's git config) and end with
   `Co-Authored-By: Claude <noreply@anthropic.com>`, no model name. Earlier history is not rewritten.
+- **Commit messages and file names are in English** (the author, 2026-12-06: GitHub shows the latest
+  commit message beside every file, and readers are English speakers). Write "Bencao gangmu", not the
+  Chinese title, and "the author"; quote a Chinese approval in the document, not in the commit message.
 
 ## 4. Current design (as built)
 
@@ -105,10 +108,11 @@ Where this differs from older notes, this section and [ANNOTATION_GUIDE.md](ANNO
 | `results/<run_id>/`, `results/analysis_*` | run records and analyses |
 | `src/` | every script starts with a note on what it does and how to run it |
 | `rl/` | the training study (SFT, GRPO, reward audit) |
-| `data/bencao/`, `docs/notes/bencao_*` | the 本草綱目 case, its guide, freeze and draft pre-registration |
+| `data/bencao/`, `docs/notes/bencao_*` | the 本草綱目 (*Bencao gangmu*) case: folder index in `data/bencao/README.md`, guide, freeze and frozen test plan |
 | `data/level3/`, `docs/notes/level3_plan.md`, `results/level3_anchor/` | image-level grounding: freeze, plan, gold-box results |
 | `data/bl/`, `docs/notes/bl_transcription_guide.md` | British Library handwriting case (index and split only; photos are never committed) |
 | `docs/` | product memo, results, lessons, preprint (`docs/preprint.md`), RL report |
+| `adept_repro/` | reproduction notes and scripts for NHM's ADEPT pipeline (study notes, in Chinese; not part of the evaluation) |
 | `poster/` | Deep Matters 2026 poster (see `poster/README.md`) |
 
 ## 6. Checks and builds
