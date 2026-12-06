@@ -69,7 +69,10 @@ summarised in section 4 below.
   any file containing it carries that licence). Large raw data is fetched by scripts, not committed.
 - **Flag anything unverified** instead of stating it as fact in the README, memo or preprint.
 - **Secrets:** never print or store API keys or tokens; never ask anyone to paste one into chat.
-- **Commits** contain no model identifiers in messages, code comments or documents.
+- **Commits** contain no model identifiers in messages, code comments or documents. From 2026-12-06
+  (the author's decision) commits are authored by the repository owner's GitHub account (`dekunsun`, its
+  GitHub no-reply address, set in this clone's git config) and end with
+  `Co-Authored-By: Claude <noreply@anthropic.com>`, no model name. Earlier history is not rewritten.
 
 ## 4. Current design (as built)
 
