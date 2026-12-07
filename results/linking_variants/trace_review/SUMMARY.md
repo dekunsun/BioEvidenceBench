@@ -8,6 +8,12 @@ the author delivered on 2026-12-07 (archived unchanged). Logged in `DEVIATIONS.m
 It is not an estimate of how often each failure happens; no percentage should be quoted.
 The model's note is one stated sentence, not a reasoning trace.
 
+**Who did what** (the author, 2026-12-07): the codes and remarks are the author's own. Before
+coding she asked the AI assistant (the same model family as the linker under review) how to fill
+the sheet; the three questions of the scheme were the assistant's suggestion, which she adopted,
+and for two names (*Paroaria cervicalis*, *Phylloscopus viridanus*) she stated her reading first
+and asked how to record it. The assistant filled in no code and no remark.
+
 **Her coding scheme.** Three questions per row: (1) was the printed name read as printed,
 recovered, or not recovered; (2) how the answer relates to her gold link, which is the sheet's
 outcome column; (3) whether the stated reason rests on the book's own statement, on a statement
