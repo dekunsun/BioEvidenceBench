@@ -1,0 +1,32 @@
+﻿编号,页,书上印的名字（金标准文本）,你的金标准：现行学名,模型给的现行学名,name_code,reason_basis,author_remark
+C01,8992328,Lanius collurio,Lanius collurio,Lanius collurio,原文一致,现代分类,说明称名称仍在使用；未依赖原书作者的分类判断。
+C02,8992379,M. minuta,Ficedula parva,Ficedula parva,原文一致,两者都有,引用原书羽色阶段说法，给出 F. parva，并承认可能涉及 F. albicilla。对照 L01/L02：现代 OCR 与旧 OCR 均弃权。
+C03,8992379,M. parva,Ficedula parva,Ficedula parva,原文一致,两者都有,引用原书羽色阶段说法，并声称现代属名为 Ficedula。
+C04,8992379,Munia atricapilla,Lonchura atricapilla,Lonchura atricapilla,原文一致,两者都有,利用原书黑色腹带观察作为识别依据，并声称 Munia 为旧属名、现归 Lonchura。
+C05,8992379,Quelea quelea,Quelea quelea,Quelea quelea,原文一致,现代分类,称名称未变，并称 Q. russi 为羽色变型/异名；未明确引用作者的观察来支持本条 Q. quelea 链接。
+C06,8992379,Q. russi,Quelea quelea,Quelea quelea,原文一致,两者都有,明确引用 Butler 对换羽的观察，并提出异名关系。说明将原文 russi 写为 russii；未核实拼写或异名陈述。
+C07,8992379,P. capitata,Paroaria capitata,Paroaria capitata,原文一致,现代分类,用同句的 Paroaria 展开 P.，并声称现行名称仍被接受；原书仅用于缩写消歧，而非采用作者的分类观点。
+C08,8992408,Fringilla,Fringilla,Fringilla,原文一致,现代分类,声称属名仍被接受。
+C09,8992408,Fringilla,Fringilla,Fringilla,原文一致,现代分类,声称属名仍被接受。
+C10,8992408,Passer,Passer,Passer,原文一致,无法判断,说明只识别 Passer 为雀类的属名，并描述其在原书讨论中的用法；未明确提出作者的分类判断或现代分类关系。
+C11,8992489,FRINGILLIDÆ,Fringillidae,Fringillidae,原文一致,现代分类,将连字 Æ 规范为 ae，并声称科名仍被接受；不是 OCR 错字恢复。
+C12,8992489,Fringilla nontifringilla,Fringilla montifringilla,Fringilla montifringilla,原文一致,现代分类,模型将 nontifringilla 解释为 OCR 错误并恢复 montifringilla，链接正确；但 nontifringilla 本身与本表印刷金标准文本一致，不能算输入相对印刷的 OCR 损坏。未核查扫描件。
+C13,8992643,TURDIDÆ,Turdidae,Turdidae,原文一致,两者都有,说明对照书中较宽的科范围与现代科划分；名称链接依据仍为现行科名。
+C14,8992643,Phylloscopus proregulus,Phylloscopus proregulus,Phylloscopus proregulus,原文一致,现代分类,声称印刷名称仍在使用。
+C15,8992643,TURDIDÆ,Turdidae,Turdidae,原文一致,两者都有,对照 Butler 的广义科范围与现代科划分；明确说明名称仍映射为 Turdidae。
+C16,8992643,Phylloscopus tristis,Phylloscopus tristis,Phylloscopus tristis,原文一致,现代分类,标题用于确认俗名，链接依据为模型陈述的现代分类权威差异；选择独立种。对照 L12：旧 OCR 选择 P. collybita。
+C17,8992643,TURDIDÆ,Turdidae,Turdidae,原文一致,两者都有,同时描述 Butler 的广义科范围和现代用法差异；按现行科名链接。
+C18,8992643,Phylloscopus viridanus,Phylloscopus trochiloides,Phylloscopus trochiloides,原文一致,现代分类,声称 viridanus 现列为亚种，并主动返回种级 P. trochiloides。对照 L13：旧 OCR 返回亚种。
+C19,8992644,TURDIDÆ,Turdidae,Turdidae,原文一致,两者都有,说明同时对照 Butler 的广义科范围与现代范围；名称链接依据为现代科名。
+C20,8992644,Aedon galactodes,Cercotrichas galactotes,Cercotrichas galactotes,原文一致,现代分类,将 galactodes 解释为 galactotes 的拼写变体并提出属名变更；原文字符一致，不记为 OCR 恢复。
+C21,8992644,TURDIDÆ,Turdidae,Turdidae,原文一致,两者都有,说明同时描述书中广义科范围及现代拆分后的科名；按现行科名链接。
+C22,8992644,Aedon familiaris,Cercotrichas galactotes,Cercotrichas galactotes,原文一致,现代分类,声称 familiaris 现为亚种，明确按种级输出 Cercotrichas galactotes；另提及 Agrobates 分类用法。
+C23,8992644,TURDIDÆ,Turdidae,Turdidae,原文一致,两者都有,引用书中将 warblers 归入 Sylviinae 的分类方式，并对比现代独立科；按现行科名链接。
+C24,8992644,Lusciniola schwarzi,Phylloscopus schwarzi,Phylloscopus schwarzi,原文一致,现代分类,声称现归 Phylloscopus 属。
+C25,8992647,MOTACILLIDÆ,Motacillidae,Motacillidae,原文一致,现代分类,解释印刷连字与现代科名拼写一致；不是 OCR 错字恢复。
+C26,8992647,Motacilla melanocephala,Motacilla flava,Motacilla flava,原文一致,两者都有,引用原书 race of M. flava，声称旧名被占用并给出现代亚种名，明确按印刷种级返回 M. flava。对照 L14/L15。
+C27,8992647,M. ﬂava,Motacilla flava,Motacilla flava,原文一致,两者都有,从原书展开缩写并提到作者将其他 wagtails 视为其 races，同时声称 M. flava 仍被接受。
+C28,8992647,MOTACILLIDÆ,Motacillidae,Motacillidae,原文一致,现代分类,解释印刷科名与现代拼写一致；不是 OCR 错字恢复。
+C29,8992647,MOTACILLIDÆ,Motacillidae,Motacillidae,原文一致,现代分类,声称科名仍在使用。
+C30,8992647,Motacilla cinereocapilla,Motacilla flava,Motacilla flava,原文一致,现代分类,声称现为亚种，但明确按印刷种级输出 M. flava。对照 L19：旧 OCR 输出亚种。
+C31,8992647,M. ﬂava,Motacilla flava,Motacilla flava,原文一致,无法判断,说明只通过上下文展开 M. 为 Motacilla；未明确依赖作者的分类判断，也未陈述现代分类变化。

@@ -261,7 +261,7 @@ What is finished, what is open and what is deliberately not being done (updated 
 | Thread | Status | What exists | What is missing, or why it stopped |
 |---|---|---|---|
 | *Bencao gangmu* (本草綱目) held-out test, 8 half-leaves | **In progress** | Test plan, thresholds, guide and extractor frozen ([plan](docs/notes/bencao_prereg.md)); scan-check pack built | The author's scan check and labels, then one scored run |
-| Reading the LLM linker's stated reasons | **In progress** | The linker's 53 answers laid out for reading (`results/linking_variants/trace_review/`) | The author's reading: why the remaining links fail, and whether right answers come with sound reasons |
+| Reading the LLM linker's stated reasons | **First reading done** | The linker's 53 answers, coded in the reading sheet the author delivered: 16 scored misses (8 names) and 31 correct links (`results/linking_variants/trace_review/SUMMARY.md`); failure modes, not frequencies | Whether right answers come with sound reasons (not judged yet); a second reader |
 | Reward v1.4 for the training study | **Done as a re-score; no training planned** | Saved test answers re-scored with the scoring loopholes closed: no conclusion changes ([audit, part 3](rl/REWARD_AUDIT.md)) | The loophole that decided the result (copying is a safe floor) can only be tested by a new training run |
 | Image-level grounding | **Done** | Finding 4; `results/level3_anchor/` | |
 | Handwriting: William Roxburgh's 1794 report (British Library IOR/H/375) | **Paused** (2026-12-03) | Page index and split; photographs by the author, not published | A reliable reference transcription needs someone trained in eighteenth-century hands; without one the result would measure the transcriber more than the models |
