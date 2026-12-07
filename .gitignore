@@ -34,3 +34,5 @@ results/level3_anchor/ocria_pod/
 
 # Bencao gangmu test set: scan-check page with embedded scans (built by src/bencao_test_pages.py html)
 results/bencao_test/verify_test.html
+# built labelling page for the Bencao gangmu test set (scans embedded as files; rebuild with src/bencao_label_tool.py)
+results/bencao_test/label_tool/
