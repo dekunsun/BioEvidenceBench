@@ -51,8 +51,11 @@ training or development.
   repaired there.
 - **Edition conventions**: part of what it learned is the expert edition's habits (long s, ligatures,
   the line-end hyphen glyph U+2010, letter spacing removed). About 16% of the damaged words in the
-  in-book test differ from the OCR only in a dash glyph.
+  in-book test have the right letters in the OCR and are only glued to a neighbouring word (a missing
+  space). (Corrected 2026-12-07: an earlier version of this card said these words differed only in a
+  dash glyph.)
 - The evaluation reward has known holes (`rl/REWARD_AUDIT.md` part 2); punctuation is not scored.
+  Re-scoring the saved test answers with the holes closed changes no reported result (part 3).
 - The texts are public and may be in the base model's pre-training data.
 
 ## Out of scope
