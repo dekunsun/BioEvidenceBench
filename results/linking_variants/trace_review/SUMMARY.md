@@ -81,4 +81,4 @@ Her name code against the character comparison in the sheet ('read equals printe
 | read as printed (原文一致) | 31 |
 
 Her remarks, one per row, are in `link_trace_coded_not_correct.csv` and
-`link_trace_coded_correct.csv` (column `author_remark`), copied as delivered.
+`link_trace_coded_correct.csv` (column `author_remark`), copied as delivered, except 1 change(s) she decided afterwards, each logged in `link_trace_changes.csv`.

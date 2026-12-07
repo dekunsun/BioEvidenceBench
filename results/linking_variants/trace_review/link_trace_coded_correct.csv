@@ -10,7 +10,7 @@ C08,8992408,Fringilla,Fringilla,Fringilla,原文一致,现代分类,声称属名
 C09,8992408,Fringilla,Fringilla,Fringilla,原文一致,现代分类,声称属名仍被接受。
 C10,8992408,Passer,Passer,Passer,原文一致,无法判断,说明只识别 Passer 为雀类的属名，并描述其在原书讨论中的用法；未明确提出作者的分类判断或现代分类关系。
 C11,8992489,FRINGILLIDÆ,Fringillidae,Fringillidae,原文一致,现代分类,将连字 Æ 规范为 ae，并声称科名仍被接受；不是 OCR 错字恢复。
-C12,8992489,Fringilla nontifringilla,Fringilla montifringilla,Fringilla montifringilla,原文一致,现代分类,模型将 nontifringilla 解释为 OCR 错误并恢复 montifringilla，链接正确；但 nontifringilla 本身与本表印刷金标准文本一致，不能算输入相对印刷的 OCR 损坏。未核查扫描件。
+C12,8992489,Fringilla nontifringilla,Fringilla montifringilla,Fringilla montifringilla,原文一致,现代分类,模型将 nontifringilla 解释为 OCR 错误并恢复 montifringilla，链接正确；但 nontifringilla 本身与本表印刷金标准文本一致，不能算输入相对印刷的 OCR 损坏。扫描件上印的是 montifringilla（作者 2026-11-19 对照扫描件确认，见 data/transcription_errata.csv）；nontifringilla 是专家转录的错字，模型改对了。
 C13,8992643,TURDIDÆ,Turdidae,Turdidae,原文一致,两者都有,说明对照书中较宽的科范围与现代科划分；名称链接依据仍为现行科名。
 C14,8992643,Phylloscopus proregulus,Phylloscopus proregulus,Phylloscopus proregulus,原文一致,现代分类,声称印刷名称仍在使用。
 C15,8992643,TURDIDÆ,Turdidae,Turdidae,原文一致,两者都有,对照 Butler 的广义科范围与现代科划分；明确说明名称仍映射为 Turdidae。

@@ -9,7 +9,8 @@ results/linking_variants/trace_review/received/, and writes next to it:
     link_trace_coded_correct.csv       one row per link scored correct on the expert text
     SUMMARY.md                         counts per row and per printed name
 
-Nothing here is a judgment: the two code columns and the remarks are copied as delivered, and
+Nothing here is a judgment: the two code columns and the remarks are copied as delivered (changes
+the author decided afterwards are applied from link_trace_changes.csv, one logged row each), and
 the outcome and the "read equals printed" columns are the facts already in the sheet. The script
 also checks her name code against that fact column and lists any row where they disagree.
 
@@ -32,6 +33,7 @@ from common import ROOT
 
 DIR = ROOT / "results" / "linking_variants" / "trace_review"
 DELIVERY = DIR / "received" / "2026-12-07_link_trace_review_author.xlsx"
+CHANGES = DIR / "link_trace_changes.csv"     # changes the author decided after delivery, one row each
 NAME_CODES = ["原文一致", "成功恢复", "未成功恢复"]
 BASIS_CODES = ["作者说法", "现代分类", "两者都有", "无法判断"]
 EN = {"原文一致": "read as printed", "成功恢复": "damaged, recovered", "未成功恢复": "damaged, not recovered",
@@ -57,6 +59,21 @@ def sheet(wb, title: str) -> pd.DataFrame:
     return df.rename(columns={name: "name_code", basis: "reason_basis", "备注_2": "author_remark"})
 
 
+def apply_changes(frames: dict[str, pd.DataFrame]) -> int:
+    """Apply the logged changes to the copies made from the delivery (the delivery itself is never
+    edited). Each change names the tab, the row id and the column, and must match the old value."""
+    if not CHANGES.exists():
+        return 0
+    changes = pd.read_csv(CHANGES, keep_default_na=False, encoding="utf-8-sig")
+    for _, c in changes.iterrows():
+        df = frames[c["sheet"]]
+        hit = df["编号"] == c["id"]
+        if hit.sum() != 1 or df.loc[hit, c["column"]].iloc[0] != c["old"]:
+            raise SystemExit(f"{CHANGES.name}: {c['id']} {c['column']} does not match the delivery")
+        df.loc[hit, c["column"]] = c["new"]
+    return len(changes)
+
+
 def table(counter: Counter, order: list[str]) -> list[str]:
     keys = [k for k in order if counter.get(k)] + [k for k in counter if k not in order]
     return [f"| {EN.get(k, k)} ({k or '空'}) | {counter[k]} |" for k in keys]
@@ -65,6 +82,7 @@ def table(counter: Counter, order: list[str]) -> list[str]:
 def main() -> None:
     wb = openpyxl.load_workbook(DELIVERY)
     bad, good = sheet(wb, "未链接正确"), sheet(wb, "链接正确")
+    n_changes = apply_changes({"未链接正确": bad, "链接正确": good})
     name_col = "书上印的名字（金标准文本）"
     proposed = [c for c in bad.columns[17:25]]
     left_empty = all((bad[c] == "").all() for c in proposed)
@@ -134,7 +152,9 @@ def main() -> None:
           "| Reason basis | Rows |", "|---|---|", *table(Counter(good["reason_basis"]), BASIS_CODES), "",
           "| Name code | Rows |", "|---|---|", *table(Counter(good["name_code"]), NAME_CODES), "",
           "Her remarks, one per row, are in `link_trace_coded_not_correct.csv` and",
-          "`link_trace_coded_correct.csv` (column `author_remark`), copied as delivered.", ""]
+          "`link_trace_coded_correct.csv` (column `author_remark`), copied as delivered"
+          + (f", except {n_changes} change(s) she decided afterwards, each logged in `{CHANGES.name}`." if n_changes
+             else "."), ""]
     (DIR / "SUMMARY.md").write_text("\n".join(L), encoding="utf-8")
     print("\n".join(L))
 

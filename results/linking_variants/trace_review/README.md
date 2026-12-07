@@ -11,6 +11,7 @@ reasoning trace. Nobody had read these notes.
 | `link_trace_review.xlsx` | the sheet for the author (instructions in Chinese on its first tab) |
 | `link_trace_review_not_correct.csv` | 22 rows: every link not scored correct in the frozen Opus G1 test run, per text version (expert, modern OCR, legacy OCR); the last three are ambiguous in gold and not scored |
 | `link_trace_review_correct.csv` | 31 rows: links scored correct on the expert text, to check whether the stated reason is sound |
+| `link_trace_changes.csv` | changes the author decided after delivery, one row each with her words; applied to the coded CSVs, never to the delivered workbook |
 
 The tag columns are empty by design: the failure reasons are the author's judgment.
 
