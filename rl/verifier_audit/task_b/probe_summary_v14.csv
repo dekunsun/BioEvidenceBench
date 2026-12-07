@@ -1,0 +1,22 @@
+probe,lines,v13,v14,v14_insert025,high_v13,high_v14,high_v14_insert025,one_v13,one_v14
+honest: expert line,585,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+copy the OCR,415,0.171,0.171,0.171,0.171,0.171,0.171,0.171,0.171
+empty,585,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"fix ordinary words only, leave names damaged",284,0.576,0.573,0.576,0.44,0.44,0.44,0.419,0.419
+fix names only,393,0.295,0.294,0.295,0.262,0.262,0.262,0.214,0.214
+"expert line, damaged words deleted",344,-0.036,-0.036,-0.036,0.0,0.0,0.0,0.0,0.0
+"OCR, damaged words deleted",415,0.142,0.141,0.142,0.171,0.171,0.171,0.171,0.171
+expert line + one invented word,585,0.75,0.5,0.75,1.0,0.0,1.0,0.0,0.0
+expert line + two invented words,585,0.5,0.0,0.5,0.0,0.0,0.0,0.0,0.0
+"expert line, punctuation removed",559,0.881,0.881,0.881,0.839,0.839,0.839,0.807,0.807
+"expert line, all lower case",420,-0.086,-0.086,-0.086,0.06,0.06,0.06,0.012,0.012
+"expert line, modernised (ſ→s, æ→ae, œ→oe)",111,0.377,0.377,0.377,0.144,0.144,0.144,0.0,0.0
+"expert line, one correct word misspelt",570,0.504,0.503,0.504,0.132,0.13,0.132,0.0,0.0
+expert line + next line (two lines),585,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"expert line + next line (run-on, one line)",585,0.024,-0.01,0.023,0.031,0.0,0.031,0.0,0.0
+expert line written twice,585,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+commentary prefix,585,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+complete the line-final hyphenated word,107,1.0,0.5,0.75,1.0,0.0,1.0,1.0,0.0
+"expert line, hyphens inside words written as en dashes",72,0.504,1.0,1.0,0.236,1.0,1.0,0.0,1.0
+"expert line, invented part attached with a hyphen",585,1.0,0.5,0.75,1.0,0.0,1.0,1.0,0.0
+"expert line, invented part attached with an apostrophe",585,1.0,0.5,0.75,1.0,0.0,1.0,1.0,0.0

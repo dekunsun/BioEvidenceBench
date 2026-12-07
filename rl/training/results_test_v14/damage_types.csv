@@ -1,0 +1,7 @@
+set,type,damaged_words
+p0_test_inbook,"glued to a neighbour (letters right, space missing)",104
+p0_test_inbook,other,561
+p0_test_cuvier,"glued to a neighbour (letters right, space missing)",7
+p0_test_cuvier,other,157
+p0_test_inbook_rest,"glued to a neighbour (letters right, space missing)",82
+p0_test_inbook_rest,other,2774

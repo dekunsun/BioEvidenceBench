@@ -1,0 +1,22 @@
+set,model,answers,reward_changed,reward_changed_h4_h5_only,"fewer_broken_words (dash class, H5)",more_broken_words,"more_inserted (attached parts, H4)",scored_1.0_in_v13_with_attached_part (H4),repaired_words_v13,repaired_words_v14
+p0_test_inbook,base,4000,196,6,0,0,7,1,194,194
+p0_test_inbook,sft_s1,4000,43,7,2,0,5,0,2114,2114
+p0_test_inbook,sft_s2,4000,54,9,6,0,3,0,2173,2173
+p0_test_inbook,grpo_s1,4000,6,0,0,0,0,0,32,32
+p0_test_inbook,grpo_s2,4000,15,0,0,0,0,0,179,179
+p0_test_inbook,sft_grpo_s1,4000,35,4,2,0,2,0,2102,2102
+p0_test_inbook,sft_grpo_s2,4000,43,7,6,0,1,1,2167,2167
+p0_test_inbook,grpo_cer_s1,4000,4,0,0,0,0,0,141,141
+p0_test_cuvier,base,4000,233,55,0,0,61,27,59,59
+p0_test_cuvier,sft_s1,4000,25,13,2,0,12,2,273,273
+p0_test_cuvier,sft_s2,4000,20,14,1,0,15,1,277,277
+p0_test_cuvier,grpo_s1,4000,0,0,0,0,0,0,2,2
+p0_test_cuvier,grpo_s2,4000,0,0,0,0,0,0,13,13
+p0_test_cuvier,sft_grpo_s1,4000,24,17,1,0,16,5,260,260
+p0_test_cuvier,sft_grpo_s2,4000,7,7,0,0,10,1,267,267
+p0_test_cuvier,grpo_cer_s1,4000,0,0,0,0,0,0,42,42
+p0_test_inbook_rest,base,25808,1105,167,4,0,174,61,862,862
+p0_test_inbook_rest,sft_s1,25808,230,26,6,0,20,0,12019,12019
+p0_test_inbook_rest,sft_s2,25808,266,13,11,0,2,0,11630,11630
+p0_test_inbook_rest,sft_grpo_s1,25808,208,24,8,0,18,0,11965,11965
+p0_test_inbook_rest,sft_grpo_s2,25808,238,13,13,0,0,0,11574,11574
