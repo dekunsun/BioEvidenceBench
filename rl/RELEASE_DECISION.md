@@ -79,7 +79,7 @@ SFT keeps only half its gain and repairs no ligature.
 | Personal or sensitive data | **Pass** | 19th- and early-20th-century printed natural history; no Cal Academy or private data |
 | Model card with intended use, results, regressions, out-of-scope use | **Pass** | `rl/release/MODEL_CARD_sft_s2.md` |
 | Results reproducible from the repository | **Pass** | code commit `c994ade`, run folder, data hashes, prompt file, decoding in the card |
-| Known evaluation weaknesses disclosed | **Pass** | reward holes H1–H5 in the card. The card's dash-glyph sentence was wrong and was corrected on 2026-12-07 (`REWARD_AUDIT.md` part 3); the published release notes still carry the old sentence |
+| Known evaluation weaknesses disclosed | **Pass** | reward holes H1–H5 in the card. The card's dash-glyph sentence was wrong and was corrected on 2026-12-07 (`REWARD_AUDIT.md` part 3); the author corrected the published release notes by hand the same day (file digest unchanged) |
 | Contamination disclosed | **Pass** | in the card |
 
 ## 6. Publishing (the author, 2026-11-21: "你直接发就可以")

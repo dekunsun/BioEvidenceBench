@@ -180,7 +180,9 @@ Answers that lost 0.5 only for a dash glyph: 0–6 of 4,000 per model in-book, 0
 words at 0.39" is true of glued words: SFT restores a missing space more often than it corrects a
 misread letter. The R40 case that led to H5 is real, and the author's decision to treat dash glyphs
 as one class stands. The same wrong sentence was in `TRAINING_REPORT.md`, `docs/rl_results.md`, the
-model card and the published release notes; the repository files are corrected.
+model card and the published release notes; the repository files are corrected, and the author
+corrected the release notes by hand on 2026-12-07 (checked through the GitHub API: the old sentence is
+gone, the model file and its SHA-256 are unchanged).
 
 **Known side effect of v1.4.** A wrong word with a hyphenated part that shares no letter with the
 expert line is charged twice, once as a missed or broken word and once as an insertion.
@@ -190,4 +192,4 @@ expert line is charged twice, once as a missed or broken word and once as an ins
 re-score above had been run with these settings, so no number changes.
 
 **Still open.** H1 and H6 need a dev-only plan and a training run before any claim; none is planned
-(`RELEASE_DECISION.md`). The published release notes still carry the old dash-glyph sentence.
+(`RELEASE_DECISION.md`).
