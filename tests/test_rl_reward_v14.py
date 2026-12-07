@@ -111,7 +111,7 @@ def test_h4_a_correct_hyphenated_word_has_no_inserted_part():
     assert d["extra_words"] == 0 and d["reward"] == 1.0
 
 
-# ---------------------------------------------------------------- H2: insertion penalty (proposed 0.5)
+# ---------------------------------------------------------------- H2: insertion penalty 0.5
 def test_h2_one_invented_word_on_a_clean_line():
     line = "the dry and barren regions"
     assert T.reward(clean(line), line + " the")["reward"] == 0.75

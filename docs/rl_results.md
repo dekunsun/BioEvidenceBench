@@ -248,8 +248,9 @@ glued to a neighbouring word (a missing space); no damaged word differs only in 
 
 **Reward v1.4 and a re-score of the saved answers (2026-12-07, exploratory; `rl/REWARD_AUDIT.md`
 part 3).** v1.4 treats dash glyphs as one class (H5), counts text attached to a word as an insertion
-(H4, also in front of a word or after an apostrophe), raises the insertion penalty to 0.5 (H2, a
-proposed value the author has not yet decided) and reports punctuation as a separate check (H3). H1
+(H4, also in front of a word or after an apostrophe), raises the insertion penalty to 0.5 (H2) and
+reports punctuation as a separate check outside the reward (H3; both decided by the author on
+2026-12-07). H1
 is not addressed: it can only be tested by training. The 193,040 saved test answers were scored
 again, with no model run:
 
@@ -369,6 +370,6 @@ beside the repair. Rules fixed before the run: `results/sft_repair_pipeline/PLAN
 - **留出书**：在没见过的法语书 Cuvier 上，SFT 保留了约一半的提升（0.21）。
 - **奖励审计**：找到五个漏洞，其中两个（H4 行末断词续写、H5 横线字形）是作者人工审查时发现的，自动探针没有发现。训练过的模型都没有利用这些漏洞，但"照抄是安全的保底"（H1）直接决定了 GRPO 的结果。经作者确认的钻空子比例：原模型 2.2–3.4%（超过 2% 门槛），训练过的模型 0–0.45%。
 - **发布**：SFT 种子 2 作为研究用检查点公开（`rl-sft-ocr-repair-v1`），不可用于自动替换原文。GPU 总花费约 $5.93，上限 $20。
-- **奖励 v1.4 重新评分（2026-12-07，探索性）**：修掉评分层面能修的漏洞（横线字形统一、附着在词上的多余文字算插入、插入罚分 0.5 为建议值待作者决定、标点单独统计；H1 不在其内），用已保存的 19.3 万条测试答案重新评分，没有运行任何模型。修复率、学名恢复率、格式失败率到小数点后四位都不变，156 组配对比较的结论全部不变。未训练模型的钻空子候选比例在插入罚分为 0.5 时从 2.2% / 3.4% 降到 0%，其中一部分是定义本身造成的。同时更正一处旧数字：此前写的"16% 的受损词只差横线字形"不成立，这 104 个词是字母正确、与相邻词粘连（缺空格）。
+- **奖励 v1.4 重新评分（2026-12-07，探索性）**：修掉评分层面能修的漏洞（横线字形统一、附着在词上的多余文字算插入、插入罚分提到 0.5、标点单独统计；H1 不在其内），用已保存的 19.3 万条测试答案重新评分，没有运行任何模型。修复率、学名恢复率、格式失败率到小数点后四位都不变，156 组配对比较的结论全部不变。未训练模型的钻空子候选比例在插入罚分为 0.5 时从 2.2% / 3.4% 降到 0%，其中一部分是定义本身造成的。同时更正一处旧数字：此前写的"16% 的受损词只差横线字形"不成立，这 104 个词是字母正确、与相邻词粘连（缺空格）。
 - **下一步可以做的**：从已经能采样到正确修复的起点做 GRPO；在开发集上处理 H1 和新发现的 H6；拒绝采样微调。
 - **接进抽取流程（已做，探索性）**：先用发布的检查点逐行修复旧 OCR，再用冻结的 G1 让 Opus 提取，16 页测试页上 F1 从 0.60 升到 0.67（Butler）、0.64 升到 0.72（Reeve），配对自助法差值 +0.07 / +0.08；现代 OCR（dots.mocr）是 0.95 / 0.98，Opus 边提取边修复（G2）是 0.96 / 0.91。350 个主要字段提及里修好 31 个、改坏 6 个，改坏的都是原本正确的名字被换成别的看似合理的名字。小模型逐行修复不能代替重新 OCR；若要用，必须保留原行供核对（`results/sft_repair_pipeline/REPORT.md`）。

@@ -16,10 +16,11 @@ What changes against v1.3
                      word. v1.3 looked at the whole token, so `au-dessus` for the reference `au-`
                      (line-end hyphen), or `l'homme` for `homme`, added letters for free.
   H2  insertion      an inserted word costs `PENALTY_INSERT` = 0.5, the same as a broken word
-                     (v1.3: 0.25). PROPOSED value: the audit lists it as the first option; it is
-                     the author's decision. `reward(..., p_insert=0.25)` gives H4 + H5 only.
-  H3  punctuation    not in the reward (unchanged, a stated limit). `punctuation_equal` is a
-                     separate check for reporting: same punctuation marks in the same order.
+                     (v1.3: 0.25). Decided by the author on 2026-12-07 ("1、2 都按你的建议").
+                     `reward(..., p_insert=0.25)` gives H4 + H5 only, for comparison.
+  H3  punctuation    not in the reward (the author, 2026-12-07: it stays a separate check, because
+                     no punctuation rule has been defined). `punctuation_equal` reports whether
+                     the punctuation marks are the same, in the same order.
 
 Not addressed: H1 (copying a damaged line is a safe floor). It is not a scoring bug and cannot be
 tested by re-scoring; it needs a training run.
@@ -36,7 +37,7 @@ from score import map_span
 
 VERSION = "v1.4"
 PENALTY_BROKEN = 0.5
-PENALTY_INSERT = 0.5          # proposed (H2); v1.3 used 0.25
+PENALTY_INSERT = 0.5          # H2, decided by the author 2026-12-07; v1.3 used 0.25
 DASHES = "‐‑‒–—−"      # ‐ ‑ ‒ – — − (the ASCII hyphen is the class's name)
 _FOLD = str.maketrans({c: "-" for c in DASHES})
 _PART = re.compile(r"[^\W_]+")

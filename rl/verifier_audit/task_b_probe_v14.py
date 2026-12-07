@@ -6,7 +6,7 @@ Same 585 dev lines and the same constructed answers (imported from task_b_probe.
 test), plus three probes for the holes v1.4 closes: a dash glyph changed inside words (H5), and an
 invented part attached to a word with a hyphen or with an apostrophe (H4 in its general form).
 Each answer is scored by Reward v1.3 (src/rl_task_b.py), by v1.4 (src/rl_reward_v14.py, insertion
-penalty 0.5, proposed) and by v1.4 with the v1.3 insertion penalty 0.25 (H4 + H5 only).
+penalty 0.5) and by v1.4 with the v1.3 insertion penalty 0.25 (H4 + H5 only).
 Writes rl/verifier_audit/task_b/probe_scores_v14.csv and probe_summary_v14.csv.
 """
 from __future__ import annotations

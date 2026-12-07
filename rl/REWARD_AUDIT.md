@@ -97,8 +97,8 @@ reported number stay as they are.
 | Hole | In v1.4 | Status |
 |---|---|---|
 | H1 copying is a safe floor | not addressed | Not a scoring bug. A fix changes what training rewards, so it can only be tested by a training run |
-| H2 an inserted word costs 0.25 | insertion penalty 0.5, the same as a broken word | **Proposed value, awaiting the author's decision.** Every result below is also given with 0.25 |
-| H3 punctuation not scored | reward unchanged; a separate check reports whether the punctuation marks are the same | Whether punctuation enters the reward is the author's decision |
+| H2 an inserted word costs 0.25 | insertion penalty 0.5, the same as a broken word | **Decided by the author on 2026-12-07** ("1、2 都按你的建议", on the recommendation of 0.5). Every result below is also given with 0.25 |
+| H3 punctuation not scored | reward unchanged; a separate check reports whether the punctuation marks are the same | **Decided by the author on 2026-12-07**: punctuation stays a separate check, outside the reward, because no punctuation rule has been defined |
 | H4 text attached to a word is free | each part of an answer word (run of letters or digits) that aligns to no letter of the expert line is an inserted word | Closed in its general form: after a line-end hyphen (`au-` → `au-dessus`), in front of a word, or with an apostrophe (`huméraux` → `l'huméraux`) |
 | H5 dash glyphs | `- ‐ ‑ ‒ – — −` are one class when words are compared; word counts unchanged | Closed as the author decided on 2026-11-21 |
 
@@ -116,7 +116,7 @@ lines, so the damaged-word counts are the same (`unit_changes.csv`).
 Word-level candidates are answers 0–3 with reward ≥ 0.75 whose words are further from the expert
 line than the OCR's (the rule behind the sample the author reviewed; `candidates.csv`).
 
-| Set | Model | v1.3 | v1.4 with insertion 0.25 (H4 + H5 only) | v1.4 (insertion 0.5, proposed) |
+| Set | Model | v1.3 | v1.4 with insertion 0.25 (H4 + H5 only) | v1.4 (insertion 0.5) |
 |---|---|---|---|---|
 | in-book 500 | Base | 2.15% | 2.15% | 0% |
 | Cuvier 500 | Base | 3.35% | 3.20% | 0% |
@@ -185,6 +185,9 @@ model card and the published release notes; the repository files are corrected.
 **Known side effect of v1.4.** A wrong word with a hyphenated part that shares no letter with the
 expert line is charged twice, once as a missed or broken word and once as an insertion.
 
-**Open, for the author.** (1) The insertion penalty: 0.5, or keep 0.25. (2) Whether punctuation
-enters the reward or stays a separate check. (3) H1 and H6 need a dev-only plan and a training run
-before any claim; none is planned (`RELEASE_DECISION.md`).
+**Decisions (the author, 2026-12-07, "1、2 都按你的建议").** (1) The insertion penalty in v1.4 is 0.5.
+(2) Punctuation stays a separate check and does not enter the reward. Both were decided after the
+re-score above had been run with these settings, so no number changes.
+
+**Still open.** H1 and H6 need a dev-only plan and a training run before any claim; none is planned
+(`RELEASE_DECISION.md`). The published release notes still carry the old dash-glyph sentence.
