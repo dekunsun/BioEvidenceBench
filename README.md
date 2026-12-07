@@ -201,7 +201,7 @@ If old OCR is where names are lost, could a small, cheap model fix the text itse
 - **Trained only on an automatic score** (reinforcement learning with GRPO), it learned to **hand the OCR back unchanged**. Copying never lost points, and its own edits were usually wrong, so doing nothing was the safest way to score.
 - **Reinforcement learning after supervised training** did not repair more words; it only made the model slightly more careful with words that were already right.
 - **On an unseen French book**, the supervised model kept about half its gain (21% of damaged words repaired).
-- **The automatic score had loopholes.** Automated attacks found three; reading answers by hand found two more, for example finishing a word split at the end of a line scored as a perfect answer.
+- **The automatic score had loopholes.** Automated attacks found three; reading answers by hand found two more, for example finishing a word split at the end of a line scored as a perfect answer. Closing the loopholes that scoring alone can close and re-scoring the saved answers changed no result ([audit, part 3](rl/REWARD_AUDIT.md); exploratory).
 
 The trained model is [published for research](https://github.com/dekunsun/BioEvidenceBench/releases/tag/rl-sft-ocr-repair-v1), **not** for automatically replacing library text: it still changes about 2 in every 100 correct words. Put in front of the extraction step, it raised value F1 on legacy OCR only from 0.60 to 0.67 (Butler) and 0.64 to 0.72 (Reeve), against about 0.95 with modern OCR, and it turned a few correct names into other names ([details](results/sft_repair_pipeline/REPORT.md)). Full results: [RL technical report](https://dekunsun.github.io/BioEvidenceBench/docs/rl_report/rl_report.html) ([PDF](docs/rl_report/rl_report.pdf)).
 
@@ -256,13 +256,19 @@ Some of the most useful lessons came from unexpected issues: annotation boundari
 
 ## Work in progress and future work
 
-Now: the frozen *Bencao gangmu* (本草綱目) test set (8 half-leaves): scan check, then the author's labels, then one scored run.
+What is finished, what is open and what is deliberately not being done (updated 2026-12-07).
 
-Done since: image-level grounding (Finding 4; `results/level3_anchor/`).
-
-Paused (2026-12-03): **handwriting**, William Roxburgh's 1794 handwritten report on Bengal fibre plants (British Library IOR/H/375, photographed by the author; photos not published). A reliable reference transcription needs someone trained in reading eighteenth-century hands; without one, the result would measure the transcriber more than the models.
-
-Later, not scheduled: linking for the Reeve names; a second pre-registered round on new sealed pages (`PREREGISTRATION_v2.md`, draft); an evidence-sufficiency dataset (does an agent know when its evidence is not enough?).
+| Thread | Status | What exists | What is missing, or why it stopped |
+|---|---|---|---|
+| *Bencao gangmu* (本草綱目) held-out test, 8 half-leaves | **In progress** | Test plan, thresholds, guide and extractor frozen ([plan](docs/notes/bencao_prereg.md)); scan-check pack built | The author's scan check and labels, then one scored run |
+| Reading the LLM linker's stated reasons | **In progress** | The linker's 53 answers laid out for reading (`results/linking_variants/trace_review/`) | The author's reading: why the remaining links fail, and whether right answers come with sound reasons |
+| Reward v1.4 for the training study | **Done as a re-score; no training planned** | Saved test answers re-scored with the scoring loopholes closed: no conclusion changes ([audit, part 3](rl/REWARD_AUDIT.md)) | The insertion penalty awaits the author's decision. The loophole that decided the result (copying is a safe floor) can only be tested by a new training run |
+| Image-level grounding | **Done** | Finding 4; `results/level3_anchor/` | |
+| Handwriting: William Roxburgh's 1794 report (British Library IOR/H/375) | **Paused** (2026-12-03) | Page index and split; photographs by the author, not published | A reliable reference transcription needs someone trained in eighteenth-century hands; without one the result would measure the transcriber more than the models |
+| Linking for the Reeve (shell) names | **Parked** | Name sheet built, not labelled | Deferred by the author; the linking result is for Butler's birds only |
+| Second pre-registered round on new sealed pages | **Draft, not scheduled** | `PREREGISTRATION_v2.md` | New pages, labels and a second labeller |
+| One agent running all five steps end to end | **Not done** | Each step measured separately | The workflow on the poster is a proposal; no end-to-end run exists |
+| Evidence-sufficiency dataset (does an agent know when its evidence is not enough?) | **Idea, not started** | | |
 
 ## Reproduce the evaluation
 
