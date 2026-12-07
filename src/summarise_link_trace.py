@@ -33,6 +33,7 @@ from common import ROOT
 
 DIR = ROOT / "results" / "linking_variants" / "trace_review"
 DELIVERY = DIR / "received" / "2026-12-07_link_trace_review_author.xlsx"
+MARKER = "followed_book_against_present_lists"   # the answer follows the book's view, against present-day lists
 CHANGES = DIR / "link_trace_changes.csv"     # changes the author decided after delivery, one row each
 NAME_CODES = ["原文一致", "成功恢复", "未成功恢复"]
 BASIS_CODES = ["作者说法", "现代分类", "两者都有", "无法判断"]
@@ -82,6 +83,7 @@ def table(counter: Counter, order: list[str]) -> list[str]:
 def main() -> None:
     wb = openpyxl.load_workbook(DELIVERY)
     bad, good = sheet(wb, "未链接正确"), sheet(wb, "链接正确")
+    bad[MARKER] = ""        # added after delivery; filled only from the change log
     n_changes = apply_changes({"未链接正确": bad, "链接正确": good})
     name_col = "书上印的名字（金标准文本）"
     proposed = [c for c in bad.columns[17:25]]
@@ -91,7 +93,7 @@ def main() -> None:
 
     keep = ["编号", "页", "文本版本", name_col, "这一版本里读到的名字", "读到的与印刷的一致",
             "你的金标准：现行学名", "模型给的现行学名", "模型弃权", "评分结果",
-            "name_code", "reason_basis", "author_remark"]
+            "name_code", "reason_basis", MARKER, "author_remark"]
     bad[keep].to_csv(DIR / "link_trace_coded_not_correct.csv", index=False, encoding="utf-8-sig")
     good[["编号", "页", name_col, "你的金标准：现行学名", "模型给的现行学名",
           "name_code", "reason_basis", "author_remark"]].to_csv(
@@ -137,6 +139,13 @@ def main() -> None:
     for (o, n, b), ids in sorted(groups.items(), key=lambda kv: -len(kv[1])):
         L.append(f"| {EN.get(o, o)} | {EN[n]} | {EN[b]} | {len(ids)} | {' '.join(ids)} |")
 
+    marked = coded[coded[MARKER] != ""]
+    L += ["", "### Marker added after delivery", "",
+          "`" + MARKER + "`: the answer follows the book's own taxonomic view where present-day lists differ.",
+          f"Marked on {marked[name_col].nunique()} name(s), {len(marked)} rows: "
+          + ", ".join(f"*{n}* ({' '.join(g['编号'])})" for n, g in marked.groupby(name_col, sort=False)) + ".",
+          "The other rows were not judged for this marker: blank means not judged, not 'no'. Each mark is a",
+          f"logged row in `{CHANGES.name}`."]
     L += ["", "### Per printed name", "",
           "| Printed name | Her gold link | Version: model's answer → outcome · name code · reason basis |",
           "|---|---|---|"]

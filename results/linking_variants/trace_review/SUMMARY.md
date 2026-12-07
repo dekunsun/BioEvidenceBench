@@ -51,6 +51,13 @@ Coded: 16 rows. Not coded: 6 rows (name not extracted 3, gold ambiguous (not sco
 | linked to another taxon | damaged, recovered | present-day taxonomy | 1 | L12 |
 | right taxon, other rank | damaged, recovered | present-day taxonomy | 1 | L13 |
 
+### Marker added after delivery
+
+`followed_book_against_present_lists`: the answer follows the book's own taxonomic view where present-day lists differ.
+Marked on 1 name(s), 3 rows: *Paroaria cervicalis* (L06 L07 L08).
+The other rows were not judged for this marker: blank means not judged, not 'no'. Each mark is a
+logged row in `link_trace_changes.csv`.
+
 ### Per printed name
 
 | Printed name | Her gold link | Version: model's answer → outcome · name code · reason basis |
@@ -81,4 +88,4 @@ Her name code against the character comparison in the sheet ('read equals printe
 | read as printed (原文一致) | 31 |
 
 Her remarks, one per row, are in `link_trace_coded_not_correct.csv` and
-`link_trace_coded_correct.csv` (column `author_remark`), copied as delivered, except 1 change(s) she decided afterwards, each logged in `link_trace_changes.csv`.
+`link_trace_coded_correct.csv` (column `author_remark`), copied as delivered, except 4 change(s) she decided afterwards, each logged in `link_trace_changes.csv`.
