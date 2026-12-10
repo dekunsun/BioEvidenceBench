@@ -128,7 +128,7 @@ table.list td.num { font-variant-numeric: tabular-nums; color: var(--muted); }
 <details class="help" id="help">
   <summary>怎么做 · 规则速查（规范 v0.5，和试点 6 页相同）</summary>
   <ul>
-    <li><b>第一步 对扫描：</b>第 1 行是扫描最右边一列，从右往左读；双行小注已合并（先右小行，再左小行）。和扫描不一样的字直接在框里改；橙色提示的空格是转录缺字，按扫描补上。都一致就直接点“文字无误，开始标注”。</li>
+    <li><b>第一步 对扫描：</b>第 1 行是扫描最右边一列，从右往左读；双行小注已合并（先右小行，再左小行）。和扫描不一样的字直接在框里改；提示“有空格”的地方，多数是方子和出处书名之间的留白：扫描上也空着就不用动；扫描上这里有字（转录把字挪走了），就按扫描改。都一致就直接点“文字无误，开始标注”。</li>
     <li><b>第二步 标注：</b>拖选（或点一下起点、按住 Shift 点终点；手机上点起点再点终点）几个字，再按数字键或点按钮选字段。点已标的字可以改字段、标“需专家”或删除。自动保存，可以随时关掉再回来。</li>
     <li><b>药名 taxon：</b>药、植物、动物的名字；条目标题；釋名下的每个别名；附方里的每一味药（生物及其制品）；比较里提到的生物（葉如槐 的 槐）。“地名+药名”的地方品种名算一个药名（枹䍐草），里面的地名不再另标。</li>
     <li><b>人名 person：</b>有名字的人，简称照原样标（𢎞景、權、頌、時珍）。族群名不算人名。</li>
@@ -311,7 +311,7 @@ table.list td.num { font-variant-numeric: tabular-nums; color: var(--muted); }
       if (cp > 0xFFFF || (cp >= 0x3400 && cp <= 0x4DBF)) { seen[ch] = 1; out.push(ch + "〔" + (RARE[ch] ? RARE[ch] + " " : "") + "U+" + cp.toString(16).toUpperCase() + "〕"); }
       else if (ch === "〓") { seen[ch] = 1; out.push("〓〔Kanripo：Unicode 之外的字〕"); }
     });
-    if (/ /.test(line)) out.push("有空格（转录缺字，请按扫描补上）");
+    if (/ /.test(line)) out.push("有空格：扫描上也空着就不用动；有字就按扫描改");
     return out.join("　");
   }
   function renderCheck(w, pg, st) {
