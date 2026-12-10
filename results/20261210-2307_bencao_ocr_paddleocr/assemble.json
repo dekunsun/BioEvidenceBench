@@ -1,0 +1,63 @@
+[
+ {
+  "half_leaf": "036-46b",
+  "boxes": 20,
+  "dropped_outside_columns": [
+   "卷十二上"
+  ]
+ },
+ {
+  "half_leaf": "036-20a",
+  "boxes": 31,
+  "dropped_outside_columns": [
+   "00",
+   "本草綱目",
+   "二十"
+  ]
+ },
+ {
+  "half_leaf": "036-10a",
+  "boxes": 19,
+  "dropped_outside_columns": [
+   "次定四庫全書",
+   "本草綱目",
+   "1+"
+  ]
+ },
+ {
+  "half_leaf": "036-15b",
+  "boxes": 12,
+  "dropped_outside_columns": []
+ },
+ {
+  "half_leaf": "037-42b",
+  "boxes": 19,
+  "dropped_outside_columns": [
+   "四尼",
+   "卷十二下"
+  ]
+ },
+ {
+  "half_leaf": "037-9a",
+  "boxes": 45,
+  "dropped_outside_columns": [
+   "",
+   "本草綱目"
+  ]
+ },
+ {
+  "half_leaf": "037-3b",
+  "boxes": 20,
+  "dropped_outside_columns": [
+   "卷十二下"
+  ]
+ },
+ {
+  "half_leaf": "037-26b",
+  "boxes": 25,
+  "dropped_outside_columns": [
+   "金正人",
+   "卷十二下"
+  ]
+ }
+]

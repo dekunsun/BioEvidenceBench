@@ -6,7 +6,8 @@ Reads results/<run>/config.json and cost.json (whichever exist) for every run fo
 LLM-linker spend in results/linking_variants*/config.json. A field missing from a record is shown
 as "—" rather than filled from a default. The role column says how a run may be used:
 pre-registered (frozen test run), dev (tuning; not blind), superseded (an earlier prompt),
-exploratory (decided after unsealing, DEVIATIONS.md).
+exploratory (decided after unsealing, DEVIATIONS.md); Bencao test (pre-registered) = the
+Bencao gangmu held-out run of docs/notes/bencao_prereg.md (marked by test_run.json).
 """
 from __future__ import annotations
 
@@ -26,6 +27,8 @@ PRE = {"20261119-2052_claude-opus-5-5_test_batch", "20261119-2052_gemini-4-carbo
 def role(run: str, cfg: dict) -> str:
     if run in PRE:
         return "pre-registered"
+    if (RES / run / "test_run.json").exists():
+        return "Bencao test (pre-registered)"      # docs/notes/bencao_prereg.md, run once on 2026-12-10
     if run.startswith("20261118-08"):
         return "superseded (p1/p2)"
     if "_dev" in run:

@@ -1,0 +1,70 @@
+{
+ "run_id": "20261210-2310_bencao_extract_claude-opus-5-5_claude_opus",
+ "model": "claude-opus-5-5",
+ "prompt_version": "bencao-p2-guide-v0.4",
+ "effort": "medium",
+ "max_tokens": 8000,
+ "temperature": "provider default",
+ "system": "You extract named entities from the 本草綱目 (Siku quanshu manuscript copy). You never rewrite the text: for every mention you give the line number and copy the characters exactly as they appear on that line.",
+ "rules": "Find every mention of these fields in the numbered text below (one manuscript column per line; small\ntwo-column notes are already joined, right sub-column first).\n\nFields\n- taxon: the name of a drug, plant or animal, and any name used for a drug: entry headings, alternative names\n  listed under 釋名 (set alias = true for these), every drug in a prescription, organisms named in comparisons\n  (槐 in 甘草枝葉悉如槐), and regional drug names made of a place plus a drug name (one span; the place inside it\n  is not labelled again).\n- person: a named person, including short forms such as 𢎞景, 權, 頌, 時珍.\n- locality: a place. A chain of places written together from wide to narrow (region, then county, mountain or\n  district) is split: each named place is its own locality (江南宣州 → 江南, 宣州). A generic word written\n  directly after a name stays in its span (name + 川谷, 山谷 or 山 is one span); a generic word joined by 之 does\n  not (X之山 → X). Generic words alone are not labelled. The name of a people used for its land is a locality.\n- cited_work: a book cited as a source, including the source tags in small notes (別録 after an alternative name)\n  and a book plus one of its sections written together as one span. Generic references are not labelled.\n- substance: minerals, water, earth and other non-organic drugs.\n\nRules\n- Copy characters exactly, including variant and taboo forms (宻, 𢎞, 䖅); never normalise or correct.\n- Every occurrence is its own mention, in reading order.\n- A name split by a line break: give the line where it starts and quote the whole name without the break.\n- Running heads (欽定四庫全書, the volume title) are not mentions.\n\nExample (from half-leaf 036-1a, not part of this task):\n  line 6: 釋名宻甘别録宻草别録美草别録 → taxon 宻甘 (alias), cited_work 别録, taxon 宻草 (alias), cited_work 别録, taxon 美草 (alias), cited_work 别録\n  line 7: 别録𢎞景曰此草最為衆藥之主 → cited_work 别録, person 𢎞景\n",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "mentions": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "field": {
+       "type": "string",
+       "enum": [
+        "taxon",
+        "person",
+        "locality",
+        "cited_work",
+        "substance"
+       ]
+      },
+      "line": {
+       "type": "integer"
+      },
+      "quote": {
+       "type": "string"
+      },
+      "alias": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "field",
+      "line",
+      "quote",
+      "alias"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "required": [
+   "mentions"
+  ],
+  "additionalProperties": false
+ },
+ "text": "claude_opus",
+ "input": "data/bencao/claude_opus/<half-leaf>.txt, numbered lines",
+ "input_sha256": {
+  "036-46b": "85e04896f7fd8b062f19c9fc95f9a3b5b04341e74156c934f535836a4d1e4d45",
+  "036-20a": "6c9e617c678c53db31dadf1a147ed7358a3ed9b56cd1de6f160d20f0432d7c34",
+  "036-10a": "e8c80e73bddefccd9416495b86cc7e8e216aa9c131cc9aec77cedce5e4650ae5",
+  "036-15b": "ae3d1c4ca8121d5e94d31fc1288a22b020cacd7367c8f915d71252bfe6110420",
+  "037-42b": "99d7a2f81806c6d506d93da64e4348557809872cb9dcd8c422cdd76c8a3c6cd6",
+  "037-9a": "d9129f96ad623fa2a7f35add894eb2f312ee680fdaa981fe2e681b30cff10189",
+  "037-3b": "938efc8f4d1644a66514b13465fd64ab3390ded6cd8abdd3860a764b4b3d3616",
+  "037-26b": "05f1152b7c7cedef546848843a24e50cf18cbeb61f0f3e9bf5cd8524c69e5256"
+ },
+ "max_usd": 0.6,
+ "usd_total": 0.2282,
+ "exploratory": true,
+ "dev": true,
+ "approved": "author, 2026-11-24 (\"跑吧\")"
+}

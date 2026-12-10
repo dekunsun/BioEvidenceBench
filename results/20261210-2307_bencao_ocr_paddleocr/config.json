@@ -1,0 +1,29 @@
+{
+ "run_id": "20261210-2307_bencao_ocr_paddleocr",
+ "engine": "PaddleOCR",
+ "paddleocr": "3.7.0",
+ "paddlepaddle": "3.3.1",
+ "settings": {
+  "lang": "chinese_cht",
+  "use_doc_orientation_classify": false,
+  "use_doc_unwarping": false,
+  "use_textline_orientation": true,
+  "enable_mkldnn": false,
+  "text_det_limit_type": "max",
+  "text_det_limit_side_len": 1600
+ },
+ "image_source": "Internet Archive 06048793.cn, full-size page (data/cache/bencao/full)",
+ "image_sha256": {
+  "036-46b": "3d4e89e7bb94330ec977ca93207c53e66b8634e09eaadb8b4f347929e02d9c07",
+  "036-20a": "07e24722aa163f127fc3e56c99a5e730449976765cf5c524216938925aa1c7f0",
+  "036-10a": "cb0790e5e29c86b4ade8d98ef867f2f305e5b2c8e7c9308efb1f4d21ce9735fe",
+  "036-15b": "eecb75771648ed3b7e71a520c8cf5773c8caa96e6db3170381ca91fa1665f6e3",
+  "037-42b": "92b92d8dbc4bdfc4535dd8f7c0add01094c69feb20cbb865bb9be220d20053c9",
+  "037-9a": "b0a5c191f96115a05a406881d8a672b9d8f4e286aca25ce1d1e7b1f8f6e28cd1",
+  "037-3b": "c5c6fc05dad56469172be871554518df9815053ff89b54c6f948a189e1614e24",
+  "037-26b": "9d8baeb1d1c3676abd8c6fe6f3a62599a33b3ca4568d6169c3eb3e7234a3eb99"
+ },
+ "cost_usd": 0,
+ "exploratory": true,
+ "approved": "author, 2026-11-23 (\"1-4 都做\")"
+}

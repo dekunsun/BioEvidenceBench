@@ -1,0 +1,13 @@
+text,pages,n_pages,tp,fp,fn,value_f1
+verified_plain,all,8,174,15,6,0.943
+verified_plain,卷十二上,4,73,7,3,0.936
+verified_plain,卷十二下,4,101,8,3,0.948
+claude_opus,all,8,163,26,17,0.883
+claude_opus,卷十二上,4,66,12,10,0.857
+claude_opus,卷十二下,4,97,14,7,0.902
+claude_haiku,all,8,117,51,63,0.672
+claude_haiku,卷十二上,4,46,26,30,0.622
+claude_haiku,卷十二下,4,71,25,33,0.71
+paddleocr,all,8,124,39,56,0.723
+paddleocr,卷十二上,4,45,20,31,0.638
+paddleocr,卷十二下,4,79,19,25,0.782

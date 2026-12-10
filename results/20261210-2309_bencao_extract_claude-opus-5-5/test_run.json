@@ -1,0 +1,18 @@
+{
+ "test_set": true,
+ "half_leaves": [
+  "036-46b",
+  "036-20a",
+  "036-10a",
+  "036-15b",
+  "037-42b",
+  "037-9a",
+  "037-3b",
+  "037-26b"
+ ],
+ "what": "frozen extraction on verified_plain",
+ "approved": "the author, 2026-12-10: \"可以\" (run after labelling, about $2, cap $4)",
+ "plan": "docs/notes/bencao_prereg.md (frozen 2026-12-03)",
+ "freeze": "data/bencao/FREEZE_bencao.json",
+ "note": "config.json is written by the frozen script: its `dev` flag and `approved` text describe the dev runs"
+}

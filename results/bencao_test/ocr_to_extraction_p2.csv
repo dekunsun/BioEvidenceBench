@@ -1,0 +1,5 @@
+text,run,gold_values,preserved,share,share_folded,taxon_exact_f1,person_exact_f1,locality_exact_f1,cited_work_exact_f1,substance_exact_f1,ALL_PRIMARY_exact_f1,taxon_value_f1,person_value_f1,locality_value_f1,cited_work_value_f1,substance_value_f1,ALL_PRIMARY_value_f1,taxon_value_folded_f1,person_value_folded_f1,locality_value_folded_f1,cited_work_value_folded_f1,substance_value_folded_f1,ALL_PRIMARY_value_folded_f1
+verified_plain,20261210-2309_bencao_extract_claude-opus-5-5,180,180,1.0,1.0,0.935,0.979,0.8,0.979,0.0,0.943,0.935,0.979,0.8,0.979,0.0,0.943,0.935,0.979,0.8,0.979,0.0,0.943
+claude_opus,20261210-2310_bencao_extract_claude-opus-5-5_claude_opus,180,167,0.928,0.95,0.945,0.979,0.889,0.979,0.0,0.954,0.915,0.854,0.889,0.809,0.0,0.883,0.915,0.875,0.889,0.936,0.0,0.905
+claude_haiku,20261210-2311_bencao_extract_claude-opus-5-5_claude_haiku,180,128,0.711,0.794,0.681,0.747,0.583,0.818,0.0,0.709,0.699,0.674,0.583,0.609,0.0,0.672,0.774,0.696,0.583,0.87,0.0,0.753
+paddleocr,20261210-2313_bencao_extract_claude-opus-5-5_paddleocr,180,131,0.728,0.794,0.851,0.864,0.923,0.683,0.0,0.839,0.757,0.674,0.846,0.605,0.0,0.723,0.811,0.697,0.923,0.837,0.0,0.793

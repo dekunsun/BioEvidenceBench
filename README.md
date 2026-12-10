@@ -226,7 +226,7 @@ Does the same method work on a different script? A first pilot applies it to six
 
 - **The English finding repeats:** whether the names survive OCR tracks extraction; the overall character error rate does not. Haiku makes fewer character errors than PaddleOCR but loses as many names, and does not score higher. They lose names differently: Haiku mostly writes standard forms of characters (30 of its 68 lost names), PaddleOCR mostly misreads them or breaks the reading order of the small two-column notes (58 of 84).
 - **A new kind of loss:** the Claude readers often write the standard form of a character where the manuscript has a variant or a taboo form (陶𢎞景 becomes 陶弘景). Counting that as an error or not moves Opus from 88% to 98% of names intact. In the English books the comparable effect, ligatures such as æ, moves the figure by 0 to 2 points. For classical Chinese, an evaluation has to say whether a record must be faithful to the edition or only findable, and score both.
-- **Not yet an independent result:** the annotation guide and the extraction prompt were written from these same six half-leaves. An eight-half-leaf test set has been chosen by a fixed rule, and the configuration and test plan are frozen (plan confirmed 2026-12-03); it waits for the author's labels. Details: [pilot report](results/bencao_pilot/REPORT.md), [annotation guide](docs/notes/bencao_guide.md), [test plan](docs/notes/bencao_prereg.md).
+- **Held-out test, scored once (2026-12-10):** on eight further half-leaves chosen by a fixed rule, the author checked the text against the scans and labelled 183 mentions before any model saw them; the frozen configuration then ran once ($1.14). Value F1: reference 0.94 [0.91, 0.98], Opus OCR 0.88, PaddleOCR 0.72, Haiku OCR 0.67; names intact 100%, 93%, 73%, 71%. Two of the five pre-registered hypotheses held: the reference scored above 0.90 (H1), and ranking the OCR texts by names intact gave the same order as ranking them by value F1 (H2). Three were falsified. Folding variant forms raised Opus's names intact by 2.2 points, not the 5 predicted (H3). Haiku lost more names to reading order than PaddleOCR (31 against 13), 18 of them on one half-leaf whose columns it read in reverse (H4). Haiku OCR gave 4 invalid quotes out of 187, 2.1% against a 1% limit (H5). The guide and prompt were written from the six pilot half-leaves above, so only these eight are independent. Details: [test report](results/bencao_test/REPORT.md), [test plan](docs/notes/bencao_prereg.md), [pilot report](results/bencao_pilot/REPORT.md), [annotation guide](docs/notes/bencao_guide.md).
 
 ## Why the evaluation can be audited
 
@@ -256,11 +256,11 @@ Some of the most useful lessons came from unexpected issues: annotation boundari
 
 ## Work in progress and future work
 
-What is finished, what is open and what is deliberately not being done (updated 2026-12-07).
+What is finished, what is open and what is deliberately not being done (updated 2026-12-10).
 
 | Thread | Status | What exists | What is missing, or why it stopped |
 |---|---|---|---|
-| *Bencao gangmu* (本草綱目) held-out test, 8 half-leaves | **In progress** | Test plan, thresholds, guide and extractor frozen ([plan](docs/notes/bencao_prereg.md)); scan-check pack built | The author's scan check and labels, then one scored run |
+| *Bencao gangmu* (本草綱目) held-out test, 8 half-leaves | **Done** (scored once, 2026-12-10) | 183 mentions labelled by the author; frozen extraction on four texts; H1 and H2 held, H3–H5 falsified ([test report](results/bencao_test/REPORT.md)) | Three mentions wait for an expert (optional in scoring) |
 | Reading the LLM linker's stated reasons | **First reading done** | The linker's 53 answers coded by the author: 16 scored misses (8 names) and 31 correct links (`results/linking_variants/trace_review/SUMMARY.md`); failure modes, not frequencies | Whether right answers come with sound reasons (not judged yet); a second reader |
 | Reward v1.4 for the training study | **Done as a re-score; no training planned** | Saved test answers re-scored with the scoring loopholes closed: no conclusion changes ([audit, part 3](rl/REWARD_AUDIT.md)) | The loophole that decided the result (copying is a safe floor) can only be tested by a new training run |
 | Image-level grounding | **Done** | Finding 4; `results/level3_anchor/` | |

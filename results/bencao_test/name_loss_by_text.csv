@@ -1,0 +1,4 @@
+text,intact,normalised_form,found_elsewhere,split_or_reordered,missing,misread,total
+claude_opus,167,4,0,0,0,9,180
+claude_haiku,99,15,29,2,4,31,180
+paddleocr,124,10,9,4,9,24,180

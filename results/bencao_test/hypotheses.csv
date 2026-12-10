@@ -1,0 +1,6 @@
+hypothesis,statement,observed,verdict
+H1,value F1 on the scan-verified reference ≥ 0.90,"0.943 [0.907, 0.978]",not falsified
+H2,"order of the three OCR texts by names intact = order by value F1, and Opus OCR highest",names intact: claude_opus 0.928 > paddleocr 0.728 > claude_haiku 0.711; value F1: claude_opus 0.883 > paddleocr 0.723 > claude_haiku 0.672,not falsified
+H3,Opus OCR: names intact after folding − letter for letter ≥ 5 points,0.950 − 0.928 = 2.2 points,falsified
+H4,"normalised forms are a larger share of Haiku's lost names than of PaddleOCR's, and PaddleOCR loses more names to reading order","normalised share of lost names: Haiku 15/81 = 0.19, PaddleOCR 10/56 = 0.18; lost to reading order: PaddleOCR 13, Haiku 31",falsified
+H5,invalid quotes ≤ 1% of quotes on every text,verified_plain 0/202; claude_opus 1/198; claude_haiku 4/187; paddleocr 0/165,falsified
