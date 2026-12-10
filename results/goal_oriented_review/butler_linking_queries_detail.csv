@@ -1,0 +1,25 @@
+q_norm,printed_example,page_id,fanout,match_type,gbif_status,gbif_conf,conf_err_score,link_risk,is_link_error,abbrev_cluster
+lanius collurio,Lanius collurio,8992328,5,EXACT,accepted,99.0,0.01,0.04,False,
+m. minuta,M. minuta,8992379,1,NONE,nan,0.0,1.5,0.95,True,"(8992379, 'm')"
+m. leucura,M. leucura,8992379,1,NONE,nan,0.0,1.5,0.95,True,"(8992379, 'm')"
+m. parva,M. parva,8992379,1,NONE,nan,0.0,1.5,0.95,True,"(8992379, 'm')"
+munia atricapilla,Munia atricapilla,8992379,1,EXACT,accepted,99.0,0.01,0.04,True,
+quelea quelea,Quelea quelea,8992379,1,EXACT,accepted,99.0,0.01,0.04,False,
+quelea russi,Q. russi,8992379,1,HIGHERRANK,accepted,94.0,0.56,0.92,True,
+paroaria cervicalis,Paroaria cervicalis,8992379,1,HIGHERRANK,accepted,94.0,0.56,0.92,True,
+paroaria capitata,P. capitata,8992379,1,EXACT,accepted,99.0,0.01,0.04,False,
+fringilla,Fringilla,8992408,3,HIGHERRANK,accepted,92.0,0.58,0.35,False,
+passer,Passer,8992408,1,HIGHERRANK,accepted,92.0,0.58,0.35,True,
+fringilla montifringilla,Fringilla nontifringilla,8992489,3,EXACT,accepted,99.0,0.01,0.04,False,
+turdidae,TURDIDÆ,8992643,15,EXACT,accepted,94.0,0.06,0.04,False,
+phylloscopus proregulus,Phylloscopus proregulus,8992643,3,EXACT,accepted,99.0,0.01,0.04,False,
+phylloscopus tristis,Phylloscopus tristis,8992643,3,EXACT,accepted,99.0,0.01,0.04,False,
+phylloscopus viridanus,Phylloscopus viridanus,8992643,3,HIGHERRANK,accepted,94.0,0.56,0.92,True,
+aedon galactodes,Aedon galactodes,8992644,4,EXACT,synonym,98.0,0.02,0.75,False,
+aedon familiaris,Aedon familiaris,8992644,3,HIGHERRANK,synonym,93.0,0.5700000000000001,0.92,True,
+lusciniola schwarzi,Lusciniola schwarzi,8992644,3,HIGHERRANK,doubtful,92.0,0.58,0.92,True,
+motacillidae,MOTACILLIDÆ,8992647,5,EXACT,accepted,94.0,0.06,0.04,False,
+motacilla melanocephala,Motacilla melanocephala,8992647,3,EXACT,synonym,98.0,0.02,0.75,True,
+motacilla flava,M. ﬂava,8992647,2,EXACT,accepted,99.0,0.01,0.04,False,
+motacilla beema,Motacilla beema,8992647,2,HIGHERRANK,accepted,92.0,0.58,0.92,True,
+motacilla cinereocapilla,Motacilla cinereocapilla,8992647,3,EXACT,accepted,99.0,0.01,0.04,True,
