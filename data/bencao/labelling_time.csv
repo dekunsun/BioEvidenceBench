@@ -1,3 +1,11 @@
 half_leaf,minutes_approx,reported,note
-036-1b,120,2026-11-24,"labelled alone by the author (her answer: 自己标的); 38 mentions"
+036-1b,120,2026-11-24,labelled alone by the author (her answer: 自己标的); 38 mentions
 remaining5 (036-5a 7b 12b 13a 30a),180,2026-11-24,"labelled alone by the author (her answer: 自己标的); 185 rows; total for five pages, about 36 min per page"
+036-46b,25,2026-12-10,"test set; scan check 19 min (active time recorded by the labelling page), labelling 6 min; 20 mentions; label page (gold/received/2026-12-10_bencao_test_tool_snapshot/036-46b.json); active time recorded by the page"
+036-20a,14,2026-12-10,"test set; scan check 4 min (active time recorded by the labelling page), labelling 10 min; 32 mentions; chat list (gold/received/2026-12-10_bencao_test_036-20a_list); about 10 min, self-reported"
+036-10a,14,2026-12-10,"test set; scan check 4 min (active time recorded by the labelling page), labelling 10 min; 20 mentions; chat list (gold/received/2026-12-10_bencao_test_036-10a_list); about 10 min, self-reported"
+036-15b,12,2026-12-10,"test set; scan check 2 min (active time recorded by the labelling page), labelling 10 min; 5 mentions; chat list (gold/received/2026-12-10_bencao_test_036-15b_list); about 10 min, self-reported"
+037-42b,11,2026-12-10,"test set; scan check 1 min (active time recorded by the labelling page), labelling 10 min; 32 mentions; chat list (gold/received/2026-12-10_bencao_test_037-42b_list); about 10 min, self-reported"
+037-9a,11,2026-12-10,"test set; scan check 1 min (active time recorded by the labelling page), labelling 10 min; 32 mentions; chat list (gold/received/2026-12-10_bencao_test_037-9a_list); about 10 min, self-reported"
+037-3b,12,2026-12-10,"test set; scan check 2 min (active time recorded by the labelling page), labelling 10 min; 26 mentions; chat list (gold/received/2026-12-10_bencao_test_037-3b_list); about 10 min, self-reported"
+037-26b,12,2026-12-10,"test set; scan check 2 min (active time recorded by the labelling page), labelling 10 min; 16 mentions; chat list (gold/received/2026-12-10_bencao_test_037-26b_list); about 10 min, self-reported"

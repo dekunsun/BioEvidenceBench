@@ -2,6 +2,7 @@
 half-leaves, score once and report H1-H5 (docs/notes/bencao_prereg.md).
 
     python src/bencao_test_run.py import <delivery folder>      # pages/<half-leaf>.json as saved by the labelling page
+    python src/bencao_test_run.py import                        # the 2026-12-10 delivery: chat lists + page snapshot
     python src/bencao_test_run.py fetch                         # full-size scans for the OCR steps
     python src/bencao_test_run.py ocr-claude --model claude-opus-5-5 --max-usd 1     # paid; needs the author's go-ahead
     python src/bencao_test_run.py ocr-paddle                    # local, in the PaddleOCR environment
@@ -70,18 +71,86 @@ def gold_rows(page_id: str, lines: list[str], labels: list[dict]) -> list[dict]:
     return rows
 
 
-def import_delivery(folder: str) -> None:
+# Typed forms that differ from the confirmed line only in glyph are placed on the line's own characters
+# (the author, 2026-12-10, "按你的建议来"; gold/received/2026-12-10_bencao_test_list_decisions.md).
+# 胤 stands for both 𦙍 and Kanripo's out-of-Unicode mark 〓 (her note on 036-10a, "用的都是 胤").
+LIST_FOLD = {"黃": "黄", "柳": "栁", "錄": "録", "別": "别", "陝": "陜", "鳧": "鳬", "殼": "殻", "淫": "滛", "胤": "𦙍〓"}
+LIST_FIELDS = {"药名": "taxon", "人名": "person", "地名": "locality", "书名": "cited_work", "矿物等": "substance"}
+LIST_MINUTES = 10      # her estimate for writing one list ("10分钟一页吧大概")
+
+
+def place_list(page_id: str, lines: list[str], rows: list[list[str]]) -> list[dict]:
+    """Rows of a chat list (line or "a–b", text as typed, field[+需专家]) -> labels as the page saves them.
+    The text is searched in the confirmed line (both lines for "a–b", the name then crossing the column
+    break); repeated texts take the first occurrence not yet taken, in list order; glyph-only differences
+    follow LIST_FOLD. A row that cannot be placed stops the import (it is asked back, never guessed)."""
+    import itertools
+    taken, labels = set(), []
+    for r in rows:
+        if not r or not r[0].strip():
+            continue                                   # empty rows she left for lines with nothing to list
+        ln, typed, field = (x.strip() for x in r[:3])
+        a, b = (int(x) for x in (ln.replace("–", "-").split("-") * 2)[:2]) if "-" in ln.replace("–", "-") else (int(ln), int(ln))
+        expert = "需专家" in field
+        f = LIST_FIELDS.get(field.replace("需专家", "").replace("+", "").strip())
+        if f is None:
+            raise SystemExit(f"{page_id}: unknown field {field!r}")
+        seg = "\n".join(lines[a - 1:b])
+        variants = ["".join(v) for v in itertools.product(*[LIST_FOLD.get(c, c) for c in typed])]
+        cands = [v if a == b else v[:i] + "\n" + v[i:] for v in variants for i in ([0] if a == b else range(1, len(v)))]
+        hits = sorted((i, c) for c in cands for i in range(len(seg)) if seg.startswith(c, i))
+        free = [(i, c) for i, c in hits if not any((a, j) in taken for j in range(i, i + len(c)))]
+        if not free:
+            raise SystemExit(f"{page_id} line {ln}: {typed!r} not found in the confirmed line")
+        i, c = free[0]
+        taken.update((a, j) for j in range(i, i + len(c)))
+        labels.append({"l": a, "s": i, "t": c, "f": f, "p": expert})
+    return labels
+
+
+def list_delivery() -> dict:
+    """The eight half-leaves as archived on 2026-12-10: 036-46b from the label page's snapshot, the other
+    seven from the chat lists and the page's stored state (confirmed lines) saved with each list."""
+    import csv
+    rec = ROOT / "gold" / "received"
+    docs = {}
+    for pb in test_pages().half_leaf:
+        folder = rec / f"2026-12-10_bencao_test_{pb}_list"
+        if folder.exists():
+            d = json.loads((folder / f"{pb}_page_state.json").read_text(encoding="utf-8"))
+            d = d.get("data", d)
+            with open(folder / f"{pb}_list.tsv", encoding="utf-8") as fh:
+                rows = list(csv.reader(fh, delimiter="\t"))[1:]
+            d["labels"] = place_list(pb, [str(x) for x in d["lines"]], rows)
+            d["done"] = True
+            d["sec_label"] = LIST_MINUTES * 60
+            d["label_source"] = f"chat list ({folder.relative_to(ROOT)}); about {LIST_MINUTES} min, self-reported"
+        else:
+            f = rec / "2026-12-10_bencao_test_tool_snapshot" / f"{pb}.json"
+            d = json.loads(f.read_text(encoding="utf-8"))
+            d = d.get("data", d)
+            d["label_source"] = f"label page ({f.relative_to(ROOT)}); active time recorded by the page"
+        docs[pb] = d
+    return docs
+
+
+def import_delivery(folder: str | None) -> None:
     """Delivery (archived unchanged, committed first) -> the test reference text, the scan-check record, the
-    test gold and the time log. Stops if a half-leaf is missing, unconfirmed or not finished."""
-    src = Path(folder)
+    test gold and the time log. Stops if a half-leaf is missing, unconfirmed or not finished.
+    folder None = the 2026-12-10 list delivery (list_delivery)."""
     pages = test_pages()
+    listed = list_delivery() if folder is None else {}
     docs, problems = {}, []
     for pb in pages.half_leaf:
-        f = src / "pages" / f"{pb}.json"
-        if not f.exists():
-            problems.append(f"{pb}: no saved document")
-            continue
-        d = json.loads(f.read_text(encoding="utf-8"))
+        if folder is None:
+            d = listed[pb]
+        else:
+            f = Path(folder) / "pages" / f"{pb}.json"
+            if not f.exists():
+                problems.append(f"{pb}: no saved document")
+                continue
+            d = json.loads(f.read_text(encoding="utf-8"))
+            d = d.get("data", d)
         kan = (DATA / "kanripo_plain" / f"{pb}.txt").read_text(encoding="utf-8").split("\n")
         if len(d.get("lines", [])) != len(kan):
             problems.append(f"{pb}: {len(d.get('lines', []))} lines, expected {len(kan)}")
@@ -106,8 +175,9 @@ def import_delivery(folder: str) -> None:
         gold += rows_of[pb]                    # every label checked before anything is written
         times.append({"half_leaf": pb, "minutes_approx": round((d.get("sec_check", 0) + d.get("sec_label", 0)) / 60),
                       "reported": str(d.get("saved_at", ""))[:10],
-                      "note": f"test set; recorded by the labelling page (active time): scan check {round(d.get('sec_check', 0) / 60)} min, "
-                              f"labelling {round(d.get('sec_label', 0) / 60)} min; {len(d.get('labels', []))} mentions"})
+                      "note": f"test set; scan check {round(d.get('sec_check', 0) / 60)} min (active time recorded by the labelling page), "
+                              f"labelling {round(d.get('sec_label', 0) / 60)} min; {len(d.get('labels', []))} mentions; "
+                              + d.get("label_source", "label page")})
         status.append({"half_leaf": pb, "status": "scan_verified",
                        "note": f"test set; {changed} of {len(lines)} lines corrected by the author in the labelling page"})
     pd.DataFrame(check).to_csv(DATA / "scan_verify_test.csv", index=False)
@@ -332,7 +402,7 @@ if __name__ == "__main__":
     if a.cmd in ("ocr-claude", "ocr-paddle", "extract") and not a.approved:
         raise SystemExit("--approved is required: the author's go-ahead for the test run (date and her words)")
     if a.cmd == "import":
-        import_delivery(a.paths[0])
+        import_delivery(a.paths[0] if a.paths else None)
     elif a.cmd == "fetch":
         fetch()
     elif a.cmd == "ocr-claude":

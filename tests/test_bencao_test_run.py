@@ -6,6 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from bencao_test_run import gold_rows  # noqa: E402
+import bencao_test_run as btr  # noqa: E402
 
 LINES = ["陶𢎞景曰河西上", "郡今不復通市"]          # 𢎞 is outside the basic plane: offsets count characters, not UTF-16 units
 
@@ -32,3 +33,19 @@ def test_a_label_that_is_not_at_its_place_stops_the_import():
 def test_overlapping_labels_stop_the_import():
     with pytest.raises(SystemExit):
         gold_rows("x", LINES, [{"l": 1, "s": 0, "t": "陶𢎞景", "f": "person"}, {"l": 1, "s": 1, "t": "𢎞景", "f": "person"}])
+
+
+def test_place_list_folds_glyphs_crosses_lines_and_takes_next_free():
+    lines = ["許𦙍宗曰黄耆防風黄耆", "口噤〓宗生附", "子末"]
+    rows = [["1", "許胤宗", "人名"], ["1", "黃耆", "药名"], ["1", "黃耆", "药名+需专家"],
+            ["2", "胤宗", "人名"], ["2–3", "生附子", "药名"], ["", "", ""]]
+    got = btr.place_list("x", lines, rows)
+    assert [(b["l"], b["s"], b["t"], b["f"], b["p"]) for b in got] == [
+        (1, 0, "許𦙍宗", "person", False), (1, 4, "黄耆", "taxon", False), (1, 8, "黄耆", "taxon", True),
+        (2, 2, "〓宗", "person", False), (2, 4, "生附\n子", "taxon", False)]
+
+
+def test_place_list_refuses_text_not_in_line():
+    import pytest
+    with pytest.raises(SystemExit):
+        btr.place_list("x", ["天麻"], [["1", "赤箭", "药名"]])
