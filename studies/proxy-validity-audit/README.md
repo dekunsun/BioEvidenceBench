@@ -16,8 +16,8 @@ python studies/proxy-validity-audit/scripts/fig_ocr_ladder.py          # figure 
 
 | Module | Script | Tables | What it does |
 | --- | --- | --- | --- |
-| A | `ocr_ladder_intervals.py` | `ocr_ladder_per_page.csv`, `ocr_ladder_intervals.csv`, `cer_threshold_audit.csv` | Per-page value counts for 24 OCR versions (checked against `results/ocr_ladder/downstream.csv`), page-bootstrap intervals for the rank correlations, and a CER threshold acceptance audit whose rule was written in `DEVIATIONS.md` before it was run |
-| B | `cross_representation.py` | `cross_representation.csv`, `cross_representation_differences.csv` | Errors inside the accepted set when the second reading comes from the same OCR, a modern OCR, the page image, or a plain look-up in the modern OCR text |
+| A | `ocr_ladder_intervals.py` | `ocr_ladder_per_page.csv`, `ocr_ladder_intervals.csv`, `ocr_ladder_leave_one_page_out.csv`, `cer_threshold_audit.csv` | Per-page value counts for 24 OCR versions (checked against `results/ocr_ladder/downstream.csv`), page-bootstrap intervals for the rank correlations, and a CER threshold acceptance audit whose rule was written in `DEVIATIONS.md` before it was run |
+| B | `cross_representation.py` | `cross_representation.csv`, `cross_representation_differences.csv`, `matched_review_budget.csv` | Errors inside the accepted set when the second reading comes from the same OCR, a modern OCR, the page image, or a plain look-up in the modern OCR text |
 | C | `review_baselines.py` | `review_baselines.csv`, `review_pagebag_sensitivity.csv`, `reeve_alignment_candidates.csv` | The review replay of 2026-12-08 against field-first baselines, with two ablations of its dynamic score |
 
 ## Reconciliation with the paper plan
