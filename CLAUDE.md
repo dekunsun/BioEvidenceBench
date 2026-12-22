@@ -71,8 +71,9 @@ summarised in section 4 below.
 - **Secrets:** never print or store API keys or tokens; never ask anyone to paste one into chat.
 - **Commits** contain no model identifiers in messages, code comments or documents. From 2026-12-06
   (the author's decision) commits are authored by the repository owner's GitHub account (`dekunsun`, its
-  GitHub no-reply address, set in this clone's git config) and end with
-  `Co-Authored-By: Claude <noreply@anthropic.com>`, no model name. Earlier history is not rewritten.
+  GitHub no-reply address, set in this clone's git config). From 2026-12-22 (the author's decision,
+  "以后都不加") commit messages carry no `Co-Authored-By` line; commits made between 2026-12-06 and that
+  date end with `Co-Authored-By: Claude <noreply@anthropic.com>`. Earlier history is not rewritten.
 - **Commit messages and file names are in English** (the author, 2026-12-06: GitHub shows the latest
   commit message beside every file, and readers are English speakers). Write "Bencao gangmu", not the
   Chinese title, and "the author"; quote a Chinese approval in the document, not in the commit message.
