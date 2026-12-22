@@ -113,7 +113,7 @@ def main() -> None:
         raise SystemExit("per-page counts do not reproduce results/ocr_ladder/downstream.csv")
 
     rng = np.random.default_rng(SEED)
-    out, audit = [], []
+    out, audit, lopo = [], [], []
     for book in BOOKS:
         b = d[d.book == book]
         ocrs = sorted(b.ocr.unique())
@@ -139,6 +139,12 @@ def main() -> None:
             out.append({"book": book, "test_pages": len(pages), "ocr_versions": len(ocrs), "statistic": name,
                         "point": round(float(pt), 3), "ci_lo": round(float(lo), 3), "ci_hi": round(float(hi), 3),
                         "resamples_used": int(ok.sum()), "resamples": N_BOOT})
+        # 2b. leave one page out (DEVIATIONS.md, second entry of 2026-12-22)
+        full = np.arange(len(pages))
+        for k, page in enumerate(pages):
+            _, _, _, rc, rp = stats(np.delete(full, k))
+            lopo.append({"book": book, "page_dropped": int(page), "rho_minus_cer": round(float(rc), 3),
+                         "rho_preservation": round(float(rp), 3), "difference": round(float(rp - rc), 3)})
         # 3. threshold audit on the full test pages
         for thr in CER_THRESHOLDS:
             passed = C < thr
@@ -158,6 +164,10 @@ def main() -> None:
             audit.append(row)
     res = pd.DataFrame(out)
     res.to_csv(TABLES / "ocr_ladder_intervals.csv", index=False)
+    lo = pd.DataFrame(lopo)
+    lo.to_csv(TABLES / "ocr_ladder_leave_one_page_out.csv", index=False)
+    print(lo.groupby("book")[["rho_minus_cer", "rho_preservation", "difference"]].agg(["min", "max"]).to_string())
+    print(lo.assign(positive=lo.difference > 0).groupby("book").positive.agg(["sum", "size"]).to_string())
     aud = pd.DataFrame(audit)
     aud.to_csv(TABLES / "cer_threshold_audit.csv", index=False)
     print(res.to_string(index=False))

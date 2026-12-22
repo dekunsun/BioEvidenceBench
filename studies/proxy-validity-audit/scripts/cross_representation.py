@@ -64,6 +64,45 @@ def lookup(prim: pd.DataFrame, version: str) -> np.ndarray:
     return np.array(out)
 
 
+def matched_budget(t: pd.DataFrame) -> None:
+    """Expected errors found with k reviews (DEVIATIONS.md, second entry of 2026-12-22).
+
+    A strategy reviews the records it refers first, then the records it accepts, in random order
+    within each group, so the expectation is exact: k/r of the referred errors while k <= r, then
+    all referred errors plus (k - r)/accepted of the accepted-set errors. Random routing finds
+    k times the overall error rate. The error-risk order is the observable risk score of the
+    review replay (src/goal_oriented_review_replay.py), replayed in descending order.
+    """
+    import goal_oriented_review_replay as g
+    out = []
+    leg = t[t.primary_text == "legacy"]
+    for book in BOOKS:
+        b = leg[leg.book == book].set_index("strategy")
+        n, errors = int(b.loc["direct", "candidates"]), int(b.loc["direct", "errors_accepted"])
+        preds = pd.read_csv(g.PRED_CSV)
+        df = preds[(preds.run == g.FROZEN_OPUS_RUN) & (preds.version == "legacy") & (preds.field != "vernacular")
+                   & (preds.book == book)].copy().reset_index(drop=True)
+        if len(df) != n:
+            raise SystemExit("the review replay and module B do not cover the same records")
+        df["v_norm"] = df.value.fillna("").astype(str).map(score.norm_value)
+        counts = df.groupby(["field", "v_norm"]).size().to_dict()
+        df["p_err"] = [g.estimate_observable_error_risk(df.loc[i], counts) for i in range(len(df))]
+        order = df.sort_values(["p_err", "page_id", "i"], ascending=[False, True, True])
+        risk_found = np.concatenate([[0], np.cumsum(order.error.astype(bool).to_numpy())])
+        budgets = sorted({30} | {int(b.loc[s, "referred"]) for s in b.index if s not in ("direct", "rq4_flag")})
+        for k in budgets:
+            row = {"book": book, "records": n, "errors": errors, "budget": k,
+                   "random_routing": round(k * errors / n, 1), "error_risk_order": int(risk_found[k])}
+            for s in ["second_same", "lookup_modern", "second_modern", "second_image"]:
+                r, er = int(b.loc[s, "referred"]), int(b.loc[s, "errors_referred"])
+                acc, ea = int(b.loc[s, "accepted"]), int(b.loc[s, "errors_accepted"])
+                row[s] = round(k * er / r, 1) if k <= r else round(er + (k - r) * ea / acc, 1)
+            out.append(row)
+    m = pd.DataFrame(out)
+    m.to_csv(TABLES / "matched_review_budget.csv", index=False)
+    print(m.to_string(index=False))
+
+
 def main() -> None:
     flags = pd.read_csv(RES / "analysis_test_main" / "rq4_flags.csv")
     flags = flags[(flags.condition == "G1") & flags.field.isin(score.PRIMARY_FIELDS)]
@@ -117,6 +156,7 @@ def main() -> None:
                               "errors_to": int(per[y][:, 0].sum())})
     t = pd.DataFrame(rows)
     t.to_csv(TABLES / "cross_representation.csv", index=False)
+    matched_budget(t)
     d = pd.DataFrame(diffs)
     d.to_csv(TABLES / "cross_representation_differences.csv", index=False)
     print(t.to_string(index=False))
