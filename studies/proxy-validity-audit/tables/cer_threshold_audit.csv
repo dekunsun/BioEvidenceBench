@@ -1,9 +1,9 @@
-book,cer_threshold,passing,passing_versions,preservation_min,preservation_median,value_f1_min,passing_below_90,meeting_90_total,meeting_90_rejected,passing_below_95,meeting_95_total,meeting_95_rejected,passing_below_99,meeting_99_total,meeting_99_rejected
-Butler,0.0025,0,,,,,0,12,12,0,7,7,0,1,1
-Butler,0.005,4,ovis-ocr2; qianfan-ocr; unlimited-ocr; unlimited-ocr2,0.854,0.865,0.825,3,12,11,4,7,7,4,1,1
-Butler,0.01,10,lighton-ocr2; lighton-ocr3-0.8b; mistral-ocr (OpenRouter); nemotron-parse-35; ovis-ocr2; ovis-ocr3; paddleocr-vl-16; qianfan-ocr; unlimited-ocr; unlimited-ocr2,0.854,0.909,0.825,5,12,7,8,7,5,9,1,0
-Butler,0.02,18,dots-mocr; falcon-ocr; kraken-ppocrv6; lighton-ocr2; lighton-ocr3-0.8b; lighton-ocr3-4b; mistral-ocr (OpenRouter); nemotron-parse-35; olmocr2; ovis-ocr2; ovis-ocr3; paddleocr-vl-16; qianfan-ocr; qwen35-9b; smoldocling; tesseract; unlimited-ocr; unlimited-ocr2,0.701,0.923,0.681,7,12,1,11,7,0,17,1,0
-Reeve,0.0025,0,,,,,0,13,13,0,5,5,0,2,2
-Reeve,0.005,0,,,,,0,13,13,0,5,5,0,2,2
-Reeve,0.01,0,,,,,0,13,13,0,5,5,0,2,2
-Reeve,0.02,12,dots-mocr; dots-ocr; falcon-ocr; lighton-ocr2; lighton-ocr3-4b; mistral-ocr (OpenRouter); nemotron-parse-35; ovis-ocr2; ovis-ocr3; qianfan-ocr; unlimited-ocr; unlimited-ocr2,0.85,0.918,0.836,4,13,5,10,5,3,10,2,0
+book,cer_threshold,passing,taxon_intact_range,preservation_max,passing_versions,preservation_min,preservation_median,value_f1_min,passing_below_90,meeting_90_total,meeting_90_rejected,passing_below_95,meeting_95_total,meeting_95_rejected,passing_below_99,meeting_99_total,meeting_99_rejected
+Butler,0.0025,0,,,,,,,0,12,12,0,7,7,0,1,1
+Butler,0.005,4,23-33 of 43,0.92,ovis-ocr2; qianfan-ocr; unlimited-ocr; unlimited-ocr2,0.854,0.865,0.825,3,12,11,4,7,7,4,1,1
+Butler,0.01,10,23-42 of 43,0.993,lighton-ocr2; lighton-ocr3-0.8b; mistral-ocr (OpenRouter); nemotron-parse-35; ovis-ocr2; ovis-ocr3; paddleocr-vl-16; qianfan-ocr; unlimited-ocr; unlimited-ocr2,0.854,0.909,0.825,5,12,7,8,7,5,9,1,0
+Butler,0.02,18,11-42 of 43,0.993,dots-mocr; falcon-ocr; kraken-ppocrv6; lighton-ocr2; lighton-ocr3-0.8b; lighton-ocr3-4b; mistral-ocr (OpenRouter); nemotron-parse-35; olmocr2; ovis-ocr2; ovis-ocr3; paddleocr-vl-16; qianfan-ocr; qwen35-9b; smoldocling; tesseract; unlimited-ocr; unlimited-ocr2,0.701,0.923,0.681,7,12,1,11,7,0,17,1,0
+Reeve,0.0025,0,,,,,,,0,13,13,0,5,5,0,2,2
+Reeve,0.005,0,,,,,,,0,13,13,0,5,5,0,2,2
+Reeve,0.01,0,,,,,,,0,13,13,0,5,5,0,2,2
+Reeve,0.02,12,67-73 of 74,0.995,dots-mocr; dots-ocr; falcon-ocr; lighton-ocr2; lighton-ocr3-4b; mistral-ocr (OpenRouter); nemotron-parse-35; ovis-ocr2; ovis-ocr3; qianfan-ocr; unlimited-ocr; unlimited-ocr2,0.85,0.918,0.836,4,13,5,10,5,3,10,2,0

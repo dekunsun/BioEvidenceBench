@@ -96,6 +96,7 @@ def main() -> None:
     m = pd.read_csv(LADDER / "mentions.csv").query("split == 'test'")
     m = m[m.field.isin(score.PRIMARY_FIELDS)]
     pres = m.groupby(["ocr", "page_id"]).preserved.agg(pres_num="sum", pres_den="size").reset_index()
+    tax = m[m.field == "taxon"].groupby(["ocr", "book"]).preserved.agg(taxon_intact="sum", taxon_total="size")
     d = cnt.merge(cer, on=["ocr", "page_id"], how="left").merge(pres, on=["ocr", "page_id"], how="left")
     if d[["page_cer", "pres_num"]].isna().any().any():
         raise SystemExit("a page lacks CER or preservation")
@@ -141,7 +142,11 @@ def main() -> None:
         # 3. threshold audit on the full test pages
         for thr in CER_THRESHOLDS:
             passed = C < thr
+            tx = [tax.loc[(o, book)] for o, p in zip(ocrs, passed) if p]
             row = {"book": book, "cer_threshold": thr, "passing": int(passed.sum()),
+                   "taxon_intact_range": (f"{int(min(t.taxon_intact for t in tx))}-{int(max(t.taxon_intact for t in tx))}"
+                                          f" of {int(tx[0].taxon_total)}") if tx else None,
+                   "preservation_max": round(float(P[passed].max()), 3) if passed.any() else None,
                    "passing_versions": "; ".join(o for o, p in zip(ocrs, passed) if p),
                    "preservation_min": round(float(P[passed].min()), 3) if passed.any() else None,
                    "preservation_median": round(float(np.median(P[passed])), 3) if passed.any() else None,

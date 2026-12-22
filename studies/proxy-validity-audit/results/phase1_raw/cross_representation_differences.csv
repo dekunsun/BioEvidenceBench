@@ -1,0 +1,13 @@
+primary_text,book,from,to,diff_error_rate_pp,ci_lo_pp,ci_hi_pp,errors_from,errors_to
+legacy,Butler,second_same,second_modern,-34.07,-47.52,-22.37,46,2
+legacy,Butler,second_same,lookup_modern,-30.63,-42.54,-19.03,46,5
+legacy,Butler,second_same,second_image,-34.07,-47.52,-22.37,46,2
+legacy,Butler,lookup_modern,second_modern,-3.44,-6.82,-0.88,5,2
+legacy,Reeve,second_same,second_modern,-26.21,-35.91,-17.11,75,14
+legacy,Reeve,second_same,lookup_modern,-25.61,-35.91,-16.67,75,15
+legacy,Reeve,second_same,second_image,-26.82,-37.5,-17.95,75,13
+legacy,Reeve,lookup_modern,second_modern,-0.6,-1.23,0.0,15,14
+modern_dots-mocr,Butler,direct,second_same,-0.71,-2.22,0.0,6,5
+modern_dots-mocr,Butler,direct,second_image,-1.4,-3.38,0.0,6,4
+modern_dots-mocr,Reeve,direct,second_same,-0.44,-0.98,0.03,6,5
+modern_dots-mocr,Reeve,direct,second_image,-0.88,-2.78,0.01,6,4

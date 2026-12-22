@@ -1,0 +1,7 @@
+book,test_pages,ocr_versions,statistic,point,ci_lo,ci_hi,resamples_used,resamples
+Butler,7,24,"rho(F1, -page CER)",0.112,-0.037,0.579,2000,2000
+Butler,7,24,"rho(F1, preservation)",0.956,0.826,0.978,2000,2000
+Butler,7,24,difference (preservation - (-CER)),0.844,0.345,0.972,2000,2000
+Reeve,9,24,"rho(F1, -page CER)",0.614,-0.035,0.685,2000,2000
+Reeve,9,24,"rho(F1, preservation)",0.998,0.979,1.0,2000,2000
+Reeve,9,24,difference (preservation - (-CER)),0.384,0.306,1.032,2000,2000
