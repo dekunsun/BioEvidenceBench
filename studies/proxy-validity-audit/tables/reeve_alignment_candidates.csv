@@ -1,0 +1,12 @@
+page_id,field,i,value,outcome,aligned_gold_text,p_err
+8966930,person,0,Lamarck,fp_unaligned,,0.9
+8966930,person,2,Born,fp_unaligned,,0.9
+8966930,taxon,1,Helix calcarea,fp_unaligned,,0.9
+8966937,institution,14,Mus. Cuming,fp_no_gold,,0.06
+8966937,locality,7,New Granada,fp_no_gold,,0.36
+8966937,locality,13,Venezuela,fp_no_gold,,0.06
+8966937,person,6,Pfeiffer,fp_no_gold,,0.36
+8966937,person,8,Funck,fp_no_gold,,0.36
+8966937,taxon,11,Bulimus feriatus,fp_value_wrong,BULIMUS PERDIX,0.12
+8966937,taxon,15,Bulimus perdix,fp_no_gold,,0.12
+8967281,taxon,48,Turritella,fp_value_wrong,Turritellœ,0.06

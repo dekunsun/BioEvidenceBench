@@ -1,0 +1,5 @@
+book,target,items,target_field_items,score_unreviewed,score_all_reviewed,k90_random,k90_error_risk,k90_field_only,k90_field_risk,k90_goal_directed,goal_vs_field_risk_saving,k90_no_fanout,k90_no_dedup
+Butler,taxon checklist,131,37,0.242,0.964,119,46,32,29,29,0.0,,
+Butler,page taxon x locality pairs,131,87,0.217,0.884,120,70,77,47,38,0.191,43.0,38.0
+Reeve,taxon checklist,213,74,0.491,0.931,192,44,70,37,36,0.027,,
+Reeve,page taxon x locality pairs,213,105,0.436,0.924,196,105,90,63,47,0.254,52.0,53.0
