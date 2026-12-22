@@ -1,0 +1,119 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cronbach \& Meehl(1955)Cronbach and Meehl]{cronbach1955}
+Lee~J. Cronbach and Paul~E. Meehl.
+\newblock Construct validity in psychological tests.
+\newblock \emph{Psychological Bulletin}, 52\penalty0 (4):\penalty0 281--302,
+  1955.
+
+\bibitem[Desai et~al.(2026)Desai, Truong, Wallach, Chouldechova, Cooper,
+  Garcia-Gathright, Ho, Jacobs, Koyejo, Pangakis, and Wang]{desai2026}
+Meera Desai, Sang~T. Truong, Hanna Wallach, Alex Chouldechova, A.~Feder Cooper,
+  Jean Garcia-Gathright, Daniel~E. Ho, Abigail~Z. Jacobs, Sanmi Koyejo,
+  Nicholas Pangakis, and Angelina Wang.
+\newblock What {AI} benchmarks actually measure: Adapting convergent and
+  discriminant validity to interrogate fifty-six {AI} benchmarks.
+\newblock arXiv:2609.08812, 2026.
+
+\bibitem[{FineBooks}(2026)]{finebooks}
+{FineBooks}.
+\newblock {BHL} {OCR} leaderboard and datasets \texttt{bhl-impact-gt} ({IMPACT}
+  expert transcriptions, {CC BY} 3.0) and \texttt{bhl-metadata} ({CC0}).
+\newblock \url{https://finebooks-readme.static.hf.space/README.md}, 2026.
+
+\bibitem[{GBIF}(2026)]{gbif}
+{GBIF}.
+\newblock Species {API} (v1), \texttt{species/match}.
+\newblock \url{https://techdocs.gbif.org/en/openapi/v1/species}, 2026.
+
+\bibitem[Guerdan et~al.(2025)Guerdan, Barocas, Holstein, Wallach, Wu, and
+  Chouldechova]{guerdan2025}
+Luke Guerdan, Solon Barocas, Kenneth Holstein, Hanna Wallach, Zhiwei~Steven Wu,
+  and Alexandra Chouldechova.
+\newblock Validating {LLM}-as-a-judge systems under rating indeterminacy.
+\newblock arXiv:2503.05965, 2025.
+
+\bibitem[Hossain et~al.(2026)Hossain, Yousefi, and Lim]{hossain2026}
+Elias Hossain, Niloofar Yousefi, and Ser-Nam Lim.
+\newblock Agreement overstates evidence: Error dependence in {LLM} judge
+  consensus.
+\newblock arXiv:2609.22512, 2026.
+
+\bibitem[Kim et~al.(2025)Kim, Garg, Peng, and Garg]{kim2025}
+Elliot Kim, Avi Garg, Kenny Peng, and Nikhil Garg.
+\newblock Correlated errors in large language models.
+\newblock arXiv:2506.07962, 2025.
+
+\bibitem[Koyejo(2026)]{koyejo2026compass}
+Sanmi Koyejo.
+\newblock Compass and certificate.
+\newblock AI Measurement Science blog, Stanford University, 18 August 2026.
+  \url{https://aims.stanford.edu/blog/compass-and-certificate}, 2026.
+
+\bibitem[Salaudeen et~al.(2025)Salaudeen, Reuel, Ahmed, Bedi, Robertson,
+  Sundar, Domingue, Wang, and Koyejo]{salaudeen2025}
+Olawale Salaudeen, Anka Reuel, Ahmed Ahmed, Suhana Bedi, Zachary Robertson,
+  Sudharsan Sundar, Ben Domingue, Angelina Wang, and Sanmi Koyejo.
+\newblock Measurement to meaning: A validity-centered framework for {AI}
+  evaluation.
+\newblock arXiv:2505.10573, 2025.
+
+\bibitem[Scriven(1967)]{scriven1967}
+Michael Scriven.
+\newblock The methodology of evaluation.
+\newblock In Ralph~W. Tyler, Robert~M. Gagn{\'e}, and Michael Scriven (eds.),
+  \emph{Perspectives of Curriculum Evaluation}, pp.\  39--83. Rand McNally,
+  Chicago, 1967.
+
+\bibitem[Shao et~al.(2024)Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu,
+  and Guo]{shao2024}
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei
+  Zhang, Mingchuan Zhang, Y.~K. Li, Y.~Wu, and Daya Guo.
+\newblock {DeepSeekMath}: Pushing the limits of mathematical reasoning in open
+  language models.
+\newblock arXiv:2402.03300, 2024.
+
+\bibitem[Sun(2026)]{bioevidencebench}
+Dekun Sun.
+\newblock {BioEvidenceBench}: repository, pre-registration, run records and
+  preprint.
+\newblock \url{https://github.com/dekunsun/BioEvidenceBench}, 2026.
+
+\bibitem[Truong et~al.(2025)Truong, Tu, Hardy, Reuel, Tang, Burapacheep,
+  Perera, Uwakwe, Domingue, Haber, and Koyejo]{truong2025bugs}
+Sang Truong, Yuheng Tu, Michael Hardy, Anka Reuel, Zeyu Tang, Jirayu
+  Burapacheep, Jonathan Perera, Chibuike Uwakwe, Ben Domingue, Nick Haber, and
+  Sanmi Koyejo.
+\newblock Fantastic bugs and where to find them in {AI} benchmarks.
+\newblock arXiv:2511.16842, 2025.
+
+\bibitem[Truong et~al.(2026{\natexlab{a}})Truong, Goodman, Brunskill, Domingue,
+  Haber, and Koyejo]{truong2026roadmap}
+Sang Truong, Noah Goodman, Emma Brunskill, Ben Domingue, Nick Haber, and Sanmi
+  Koyejo.
+\newblock A measurement science roadmap: From human assessment to {AI}
+  evaluation.
+\newblock Preprint, Stanford University, 2026{\natexlab{a}}.
+
+\bibitem[Truong et~al.(2026{\natexlab{b}})Truong, Wang, Haber, and
+  Koyejo]{truong2026strategic}
+Sang Truong, Serena Wang, Nick Haber, and Sanmi Koyejo.
+\newblock Strategic evaluation: Incentivizing {AI} capability coverage with
+  private benchmarks.
+\newblock Advances in Neural Information Processing Systems (NeurIPS),
+  2026{\natexlab{b}}.
+
+\bibitem[Yue et~al.(2025)Yue, Chen, Lu, Zhao, Wang, Yue, Song, and
+  Huang]{yue2025}
+Yang Yue, Zhiqi Chen, Rui Lu, Andrew Zhao, Zhaokai Wang, Yang Yue, Shiji Song,
+  and Gao Huang.
+\newblock Does reinforcement learning really incentivize reasoning capacity in
+  {LLMs} beyond the base model?
+\newblock arXiv:2504.13837, 2025.
+
+\end{thebibliography}
