@@ -111,8 +111,37 @@ def goal_pair_variant(df, gold_taxa, gold_pairs, page_groups, fix_fanout=False, 
     return curve
 
 
+def pagebag_accepts(df: pd.DataFrame, gb: pd.DataFrame) -> list[int]:
+    """Row positions of predictions scored wrong that a position-free rule would accept: the
+    normalised value equals a gold mention of the same field on the same page not already used
+    by a correct prediction (one-to-one, in output order). Mechanical; nothing is re-judged."""
+    hits = []
+    for pid, p in df.groupby("page_id"):
+        gp = gb[gb.page_id == pid]
+        for field in sorted(set(p.field)):
+            pool = Counter(gp[gp.field == field].g_norm) - Counter(p[(p.field == field) & (p.outcome == "tp_value")].v_norm)
+            for idx, r in p[(p.field == field) & (p.outcome != "tp_value")].sort_values("i").iterrows():
+                if r.v_norm and pool[r.v_norm] > 0:
+                    pool[r.v_norm] -= 1
+                    hits.append(idx)
+    return hits
+
+
+def k90_pair(df, gold_taxa, gold_pairs, pg) -> dict:
+    """k90 of the field-plus-risk order and of the dynamic queue, for both targets."""
+    args = (gold_taxa, gold_pairs, pg)
+    out = {}
+    for target, col, fields in [("taxon checklist", 0, ["taxon"]), ("page taxon x locality pairs", 1, ["taxon", "locality"])]:
+        d2 = df.assign(_nt=~df.field.isin(fields))
+        order = d2.sort_values(["_nt", "p_err", "page_id", "i"], ascending=[True, False, True, True]).index.tolist()
+        static = g.replay_static_order(df, order, *args)[col]
+        dyn = g.replay_goal_taxon_checklist(df, *args)[0] if col == 0 else g.replay_goal_page_distribution(df, *args)[1]
+        out[target] = (g.budget_to_reach(static, 0.90), g.budget_to_reach(dyn, 0.90), round(float(dyn[0]), 3), round(float(dyn[-1]), 3))
+    return out
+
+
 def main() -> None:
-    rows, cand = [], []
+    rows, cand, sens = [], [], []
     rng = np.random.default_rng(g.RNG_SEED)
     for book in BOOKS:
         df, gb, gold_taxa, gold_pairs, pg = prepare(book)
@@ -143,6 +172,17 @@ def main() -> None:
             row.update({f"k90_{name}": v for name, v in k.items()})
             row["goal_vs_field_risk_saving"] = round(1 - k["goal_directed"] / max(1, k["field_risk"]), 3)
             rows.append(row)
+        # scorer-rule sensitivity (DEVIATIONS.md 2026-12-22, second entry): frozen outcomes vs a position-free rule
+        hits = pagebag_accepts(df, gb)
+        alt = df.copy()
+        alt.loc[hits, "outcome"] = "tp_value"
+        alt.loc[hits, "error"] = False
+        alt.loc[hits, "g_norm"] = alt.loc[hits, "v_norm"]
+        for rule, d in [("frozen scorer", df), ("position-free rule", alt)]:
+            for target, (kf, kd, s0, s1) in k90_pair(d, gold_taxa, gold_pairs, pg).items():
+                sens.append({"book": book, "scoring_rule": rule, "predictions_accepted_by_rule_only": 0 if d is df else len(hits),
+                             "target": target, "score_unreviewed": s0, "score_all_reviewed": s1,
+                             "k90_field_risk": kf, "k90_goal_directed": kd})
         # facts for the author: wrong-scored predictions whose value equals an unmatched gold mention
         if book == "Reeve":
             for pid, p in df.groupby("page_id"):
@@ -157,6 +197,8 @@ def main() -> None:
     t = pd.DataFrame(rows)
     t.to_csv(TABLES / "review_baselines.csv", index=False)
     pd.DataFrame(cand).to_csv(TABLES / "reeve_alignment_candidates.csv", index=False)
+    pd.DataFrame(sens).to_csv(TABLES / "review_pagebag_sensitivity.csv", index=False)
+    print(pd.DataFrame(sens).to_string(index=False))
     print(t.to_string(index=False))
     print(pd.DataFrame(cand).to_string(index=False))
 

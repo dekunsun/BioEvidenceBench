@@ -18,7 +18,7 @@ python studies/proxy-validity-audit/scripts/fig_ocr_ladder.py          # figure 
 | --- | --- | --- | --- |
 | A | `ocr_ladder_intervals.py` | `ocr_ladder_per_page.csv`, `ocr_ladder_intervals.csv`, `cer_threshold_audit.csv` | Per-page value counts for 24 OCR versions (checked against `results/ocr_ladder/downstream.csv`), page-bootstrap intervals for the rank correlations, and a CER threshold acceptance audit whose rule was written in `DEVIATIONS.md` before it was run |
 | B | `cross_representation.py` | `cross_representation.csv`, `cross_representation_differences.csv` | Errors inside the accepted set when the second reading comes from the same OCR, a modern OCR, the page image, or a plain look-up in the modern OCR text |
-| C | `review_baselines.py` | `review_baselines.csv`, `reeve_alignment_candidates.csv` | The review replay of 2026-12-08 against field-first baselines, with two ablations of its dynamic score |
+| C | `review_baselines.py` | `review_baselines.csv`, `review_pagebag_sensitivity.csv`, `reeve_alignment_candidates.csv` | The review replay of 2026-12-08 against field-first baselines, with two ablations of its dynamic score |
 
 ## Reconciliation with the paper plan
 
@@ -32,7 +32,7 @@ then were they compared with the figures quoted in the paper plan. No method was
 | B: accepted-set errors | identical counts in every cell | same | match |
 | B: second model on modern OCR, image | -1.40 points [-3.38, 0.00] Butler, -0.88 [-2.78, 0.01] Reeve | -0.70 [-2.32, 0.00], -0.43 [-2.60, 0.07] | the plan's two figures equal this study's "second model on the same modern OCR" row (-0.71, -0.44), not the image row |
 | C: k90 budgets | identical in every cell, ablations included | same | match |
-| C: Reeve re-judging sensitivity | not run | three-way sensitivity | re-judging individual predictions is a judgment for the author; the 11 candidates are listed as facts only |
+| C: Reeve alignment sensitivity | position-free scoring rule, applied by code: 11 Reeve predictions and no Butler prediction change; k90 budgets unchanged (37 / 36 and 63 / 47); fully reviewed scores 0.931 to 0.941 and 0.924 to 0.920 | three-way sensitivity with 0, 10 and 11 predictions re-judged; same budgets for 0 and 11 | the author chose the mechanical rule only (2026-12-22); no prediction was checked against the scans, so none is described as a correct extraction; the 10-prediction variant needs a human choice and was not run |
 
 ## Limits
 

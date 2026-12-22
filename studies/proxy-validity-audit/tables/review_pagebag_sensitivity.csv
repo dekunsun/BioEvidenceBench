@@ -1,0 +1,9 @@
+book,scoring_rule,predictions_accepted_by_rule_only,target,score_unreviewed,score_all_reviewed,k90_field_risk,k90_goal_directed
+Butler,frozen scorer,0,taxon checklist,0.242,0.964,29,29
+Butler,frozen scorer,0,page taxon x locality pairs,0.217,0.884,47,38
+Butler,position-free rule,0,taxon checklist,0.242,0.964,29,29
+Butler,position-free rule,0,page taxon x locality pairs,0.217,0.884,47,38
+Reeve,frozen scorer,0,taxon checklist,0.491,0.931,37,36
+Reeve,frozen scorer,0,page taxon x locality pairs,0.436,0.924,63,47
+Reeve,position-free rule,11,taxon checklist,0.491,0.941,37,36
+Reeve,position-free rule,11,page taxon x locality pairs,0.436,0.92,63,47

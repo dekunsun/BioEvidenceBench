@@ -30,6 +30,6 @@ outputs were saved (`results/phase1_raw/`), and only then compared with the plan
 "Reconciliation"). The reproduction was not blind: the person-in-the-loop and the assistant had seen
 the plan's values beforehand. No definition was changed after the comparison.
 
-**What is not done here.** No prediction is re-judged. `tables/reeve_alignment_candidates.csv` lists
+**What is not done here.** No prediction is re-judged by a person. A position-free scoring rule is reported as a mechanical sensitivity check (`tables/review_pagebag_sensitivity.csv`). `tables/reeve_alignment_candidates.csv` lists
 Reeve predictions scored wrong whose value equals an unmatched gold mention on the same page; whether
 any of them is a correct extraction is for the author to decide against the scans.

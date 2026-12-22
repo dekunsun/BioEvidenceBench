@@ -35,16 +35,15 @@ releases data, waives review or trains a model (a \emph{certificate}). We audit 
 points of a pipeline that turns scanned historical science into database records, each step checkable
 against the printed page. Results are labelled pre-registered, locked test or exploratory; the two books
 are never pooled.
-\emph{Measurement.} Across 24 OCR systems, page character error rate (CER) ranks systems by extraction
-quality weakly in one book and moderately in the other (Spearman $-0.11$ and $-0.61$); as an acceptance
+\emph{Measurement.} Across 24 OCR systems, page character error rate (CER) orders systems weakly in one book and moderately in the other (Spearman $-0.11$ and $-0.61$); as an acceptance
 threshold it fails: the four systems under 0.5\% page CER keep only 54--77\% of the first book's taxon names.
 \emph{Decision.} In a pre-registered test, two models agreed on 99\% of extractions from legacy OCR, so
 the planned comparison could not be made; the agreed set held 50 errors in 130 records in one book and
 75 in 211 in the other. Looking the value up in a better OCR text, with no second model, removed most of them.
 \emph{Optimisation.} In a locked test, a 0.6B model trained with a verifiable reward (GRPO) learned to
-return its input unchanged in 85--93\% of training answers and repaired almost nothing, while supervised
-fine-tuning repaired 40--41\% of damaged words. In each case a cheap check against what the decision
-depends on exposed the gap. This is a pilot on 16 pages; the exploratory results need a fresh test set.
+return its input unchanged in 85--93\% of late training answers and repaired almost nothing; supervised
+fine-tuning repaired 40--41\% of damaged words. Each time, a cheap check against what the decision
+depends on exposed the gap. A 16-page pilot; exploratory results need a fresh test set.
 \end{abstract}
 
 \section{Introduction}
@@ -207,8 +206,27 @@ it reads, legacy-OCR F1 rises to 0.96 and 0.91, above survival (0.61 and 0.66), 
 mentions, three OCR systems) predicted that ordering the systems by names intact equals ordering them by
 F1. The prediction was not falsified (names intact 0.93, 0.73, 0.71; F1 0.88, 0.72, 0.67), a descriptive
 comparison of three systems. F1 on the scan-verified text was 0.94 $[0.91, 0.98]$, above its threshold.
-Three of the five pre-registered hypotheses, all about \emph{why} names are lost, were falsified. The
-ordering replicates in another script; our account of the mechanisms did not.
+Three of the five pre-registered hypotheses, all about \emph{why} names are lost, were falsified. The ordering replicates in another script; our account of the mechanisms did not
+(Table~\ref{tab:bencao}).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}lLLl@{}}
+\toprule
+ & Hypothesis, frozen before the run & Observed & Verdict \\
+\midrule
+H1 & Value F1 on the scan-verified text is at least 0.90 & 0.943 $[0.907, 0.978]$ & not falsified \\
+H2 & Order of three OCR texts by names intact equals order by F1 & 0.93, 0.73, 0.71 and 0.88, 0.72, 0.67 & not falsified \\
+H3 & Folding glyph variants recovers at least 5 points of names & 2.2 points & falsified \\
+H4 & Two named loss mechanisms differ between two OCR systems as predicted & 0.19 against 0.18; 31 against 13 & falsified \\
+H5 & Invalid quotes stay at or under 1\% on every text & up to 4 of 187 (2.1\%) & falsified \\
+\bottomrule
+\end{tabularx}
+\caption{\lck{} Classical Chinese manuscript, 8 half-leaves, 183 gold mentions, scored once. H2 is a
+descriptive comparison of three systems.}
+\label{tab:bencao}
+\end{table}
 
 \paragraph{One step further \pre{}.} Even correct extraction is not yet a usable record. A plain GBIF
 name look-up \citep{gbif} lost 14 of 34 gold-resolved Butler names at linking and none before it
@@ -263,6 +281,9 @@ strings, so they are coupled: all referred records were value errors, but only 0
 in the wrong place. And when extraction starts from modern OCR, where the error rate is already 4.4\% and
 2.8\%, adding the second model reading the image changes it by $-1.4$ points $[-3.4, 0.0]$ and $-0.9$
 $[-2.8, 0.0]$. On this evidence, the representation of the evidence matters more than the number of models.
+The same pattern holds for pointing at the page: against hand-drawn boxes, positions borrowed from the legacy
+OCR's word boxes through the verbatim quote were right for 96\% of the values they placed, against 40\% for
+boxes drawn by a vision model.
 
 \paragraph{Review order \expl{}.} If records must be reviewed, in what order? An earlier exploratory replay
 ranked legacy-OCR records by an observable error-risk score and by a goal-directed dynamic queue, revealing
@@ -275,7 +296,11 @@ reviews in Butler, 47 against 63 in Reeve); fixing its fan-out term to one costs
 (43), and in Reeve both the fan-out and the repeat discount contribute (52 and 53). Limits: the counts
 are simulated reviews, not curator time; the risk weights were set by hand after the test outputs had been
 seen; and in a third track from the earlier study (ordering 24 name links by whole-book frequency) the
-dynamic queue did worse than ranking by the linker's own confidence (20 against 18 reviews).
+dynamic queue did worse than ranking by the linker's own confidence (20 against 18 reviews). Some Reeve
+predictions are scored wrong because of where the aligner places them on two-column pages. Under a second,
+position-free scoring rule (a wrong-scored prediction counts as right when its value equals an unused gold
+mention of the same field on the same page) 11 Reeve predictions and no Butler prediction change, and the
+budgets are the same (37 and 36; 63 and 47). We did not check those 11 against the scans.
 
 \begin{table}[t]
 \centering\small
@@ -340,16 +365,37 @@ solved 289 of the 500 in-book lines in eight tries, and one small model with one
 
 \paragraph{Auditing the scorer.} The reward itself was audited in two ways. Automated probes (10,530
 constructed answers, such as empty lines, deleted hard words or padding) never scored above the honest
-answer. A blind human review of 30 high-scoring candidates, all confirmed as violations, and line-by-line
-reading found two holes the probes had not: finishing a word cut by a line-end hyphen earned full credit,
-and dash glyphs were scored inconsistently. In total five holes were documented; none was exploited by a
+answer, and they exposed three holes: copying is a safe floor, an inserted word costs little, and
+punctuation is not scored. A blind human review of 30 high-scoring candidates, all confirmed as violations,
+and line-by-line reading found two more that the probes had not: finishing a word cut by a line-end hyphen earned full credit,
+and dash glyphs were scored inconsistently. Of these five holes, none was exploited by a
 trained model, and one (copying is a safe floor) decided the result. Under this audit the untrained
 model's confirmed hacking rate was 2.2\% in-book and 3.4\% on the unseen book, above a 2\% reliability
 threshold set in advance. \expl{} A revised reward re-scored the 193,040 saved test answers without
 retraining: no reported conclusion changed, and four of the 30 confirmed violations exposed a sixth hole
-(replacing a damaged word with a different wrong word costs nothing extra). Statistical screening of
+(replacing a damaged word with a different wrong word costs nothing extra). Table~\ref{tab:holes} lists the holes. Statistical screening of
 benchmark items for flaws \citep{truong2025bugs} and human review found different problems here, and the
 revised reward has not itself been reviewed by a person.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}LlL@{}}
+\toprule
+Hole in the reward & Found by & Effect \\
+\midrule
+H1 Copying a damaged line never scores below zero & automated probes & decided the GRPO result \\
+H2 One inserted word costs only 0.25 & automated probes & untrained model 2.4\% of answers; trained at most 0.15\% \\
+H3 Punctuation is not scored & automated probes & reported as a separate check from v1.4 \\
+H4 A word cut by a line-end hyphen can be finished for free & blind human review & untrained model, 43 answers at full score \\
+H5 Dash glyphs scored inconsistently & reading of lines by a person & rare; no conclusion depends on it \\
+H6 A damaged word replaced by another wrong word costs nothing extra & re-score \expl{} & 4 of the 30 confirmed violations; not fixed \\
+\bottomrule
+\end{tabularx}
+\caption{Audit of the verifiable reward. None of the 10,530 automated probe answers scored above the honest
+answer. No hole was exploited by a trained model.}
+\label{tab:holes}
+\end{table}
 
 \section{Discussion and limitations}
 \label{sec:discussion}
