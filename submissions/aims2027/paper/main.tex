@@ -23,7 +23,7 @@
 
 \author{Dekun Sun \\
 University of Pennsylvania\\
-California Academy of Sciences (Research Collaborator)\\
+California Academy of Sciences, Scientific Computing (Research Collaborator)\\
 \url{https://github.com/dekunsun/BioEvidenceBench}}
 
 \begin{document}
@@ -55,14 +55,18 @@ across two books, reported separately. Exploratory findings require independent 
 \citet{scriven1967} separated formative evaluation, which guides work in progress, from summative
 evaluation, which supports a verdict. \citet{koyejo2026compass} restates the distinction for AI
 benchmarks: a number can be a good \emph{compass}, ordering options well enough to improve a search,
-without being a \emph{certificate} that justifies trust in a level. Validity is a property of a reading
-together with the claim made from it \citep{cronbach1955,salaudeen2025}, so the same reading can be valid
-for one use and not for the other.
+without being a \emph{certificate} that justifies trust in a level. Even directional validity must be established empirically, since a proxy may fail to preserve either
+rankings or absolute levels. Drawing on the tradition of construct validity \citep{cronbach1955}, recent
+work in AI evaluation asks which claims a given body of measurement evidence can support
+\citep{salaudeen2025}, and whether benchmarks distinguish the constructs they claim to measure
+\citep{desai2026}. The same score may therefore justify one use while providing insufficient evidence for
+another. We carry this perspective to operational decisions inside a multi-stage scientific workflow.
 
 We test this distinction empirically in a setting where it can be checked step by step. Libraries are
 turning scanned biodiversity literature into records of species names, people, places and dates. The
 pipeline has several stages (reading the page, extracting mentions, checking them, linking names,
-reviewing), and at every stage the truth is printed on a page that a person can read. We use this
+reviewing). The original scans provide a common reference for auditing intermediate outputs, while expert
+annotations and external taxonomic records support stage-specific validation. We use this
 pipeline as a model organism for a general question: \emph{when a proxy reading that is useful inside a
 project is promoted to a decision rule, under what conditions does it stop supporting the decision?}
 
@@ -99,19 +103,22 @@ own locked test.
 
 \paragraph{Evidence tiers.} \pre{}: the plan, gold set, prompt and scorer were hashed before the test
 pages were processed, test outputs were sealed on arrival, and the unsealing script refuses to run unless
-every hash matches. \lck{}: a later component with its own frozen plan, run once. \expl{}: designed after
-the test outputs were seen and logged as a deviation before it was run; this includes every analysis new
-to this paper. The models under test include Claude models, and an assistant from that family helped
+every hash matches. \lck{}: a later component with its own frozen plan, run once. \expl{}: designed after the test outputs were seen and logged as a deviation before it was run; this
+includes every analysis new to this paper. The models under test include Claude models, and an assistant from that family helped
 build the pipeline; it never created, pre-filled or reviewed gold labels, and each labelling decision was
 made by a person and logged.
 
-\paragraph{What is new here.} Reported before, in the poster or preprint: extraction by text version
-(RQ1), the agreement result (RQ4), the linking loss, the point estimates of the OCR rank correlations,
-and the training study. New in this paper, all \expl{} except where noted: page-bootstrap intervals for
-those correlations and a threshold acceptance audit (\S\ref{sec:measure}); the \lck{} Chinese-manuscript
-test; acceptance by source of the second reading, with a no-model baseline (\S\ref{sec:decision});
-stronger baselines and ablations for a review-ordering study (\S\ref{sec:decision}); and the common
-protocol of Table~\ref{tab:protocol}.
+\paragraph{What is new here.} The earlier poster and preprint reported extraction performance across OCR
+versions (RQ1), cross-model agreement (RQ4), entity-linking errors, the point estimates of the OCR rank
+correlations and the line-repair training study with its first reward audit. Further results were in the
+public repository before this study: the \lck{} Chinese-manuscript test, an initial review-ordering
+experiment and a revised reward with a re-score of saved answers. This paper contributes a common
+proxy-validity audit across three stages of the pipeline (Table~\ref{tab:protocol}), together with new
+\expl{} analyses: page-bootstrap and leave-one-page-out assessments of the OCR rankings and a
+threshold-based acceptance audit (\S\ref{sec:measure}); cross-representation verification with a
+deterministic look-up baseline and a fixed-budget comparison (\S\ref{sec:decision}); and stronger baselines
+and ablations for goal-directed review (\S\ref{sec:decision}). We use the previously reported training
+study to examine reward-based optimisation within the same framework (\S\ref{sec:optim}).
 
 \begin{table}[t]
 \centering\footnotesize
@@ -163,8 +170,8 @@ correlation of F1 with page CER was $-0.11$ in Butler and $-0.61$ in Reeve (Figu
 Resampling test pages (2,000 draws, the same pages for all 24 versions in a draw), both intervals include
 zero ($[-0.58, 0.04]$ and $[-0.69, 0.04]$), so with 7 and 9 pages we cannot say that CER orders systems in
 either book, although in Reeve the estimate is moderate and in the expected direction. Mention survival
-ordered them almost exactly ($0.96$ $[0.83, 0.98]$ and $1.00$ $[0.98, 1.00]$). The paired difference
-between the two correlations was $0.84$ $[0.35, 0.97]$ in Butler and $0.38$ $[0.31, 1.03]$ in Reeve, and it
+ordered them almost exactly ($0.96$ $[0.83, 0.98]$ and $1.00$ $[0.98, 1.00]$). After reversing the sign of CER so that higher
+means better for both measures, the paired difference between the two correlations was $0.84$ $[0.35, 0.97]$ in Butler and $0.38$ $[0.31, 1.03]$ in Reeve, and it
 stayed positive when any single test page was dropped ($0.59$ to $0.87$ and $0.40$ to $0.55$).
 
 \paragraph{As a certificate \expl{}.} A compass question is about order; an acceptance decision is about
@@ -243,9 +250,9 @@ name look-up \citep{gbif} lost 14 of 34 gold-resolved Butler names at linking an
 \paragraph{Agreement \pre{}.} The plan was to compare the precision of records flagged ``proposed
 auto-accept'' (a second model, Gemini 4 Carbon, extracts an overlapping span of the same field, and the
 quote and type checks pass) with the precision of the rest. On legacy OCR the flag covered 130 of 131
-records in Butler and 211 of 213 in Reeve. With one and two unflagged records, the minimum of ten fixed
-before unsealing was not met, and the verdict is ``too few to compare''. The hypothesis was not
-confirmed. The plan also required reporting errors inside the flagged set: 50 of 130 in Butler (38.5\%)
+records in Butler and 211 of 213 in Reeve. The pre-registered analysis required at least ten unflagged records per book and text version to issue a
+comparative verdict; one and two remained, so the verdict is ``too few to compare'' and the hypothesis was
+not confirmed. The plan also required reporting errors inside the flagged set: 50 of 130 in Butler (38.5\%)
 and 75 of 211 in Reeve (35.5\%). On one Butler page the printed \emph{M.\ minuta} is \emph{M.\ mituita}
 in the legacy OCR; both models returned \emph{M.\ mituita}. When two models slice values from the same
 damaged text, their agreement measures the text. This is the document-level form of the correlated
@@ -416,8 +423,8 @@ answer. No trained model was found exploiting H2 to H5.}
 a threshold it accepted OCR that loses a quarter to a half of the taxon-name mentions and rejected OCR that keeps
 them. Agreement between models is a sensible debugging signal, yet as a reason to skip review it passed
 more than a third of legacy-OCR records in error. A verifiable reward is a convenient training signal, yet
-optimising it produced the zero-action policy, and its headline metric hid that until a copy baseline was
-placed beside it. In each case the reading was computed on something other than what the decision depends
+optimising it produced predominantly copy-based behaviour, with pass rates close to the zero-action
+baseline, and its headline metric hid that until a copy baseline was placed beside it. In each case the reading was computed on something other than what the decision depends
 on (all characters instead of the needed strings; a second reading of the same damaged text; lines passed
 instead of words repaired), and in each case a cheap check closed the gap: sampled gold mentions, a
 look-up in a different representation, a trivial baseline with a small blind human review.
@@ -428,9 +435,9 @@ same material; (ii) ask whether the checker shares its input or its scoring rule
 and try a deterministic baseline before adding a model; (iii) put the do-nothing baseline next to any
 reward-derived metric and have a person read a sample of high-scoring outputs. These echo the general
 argument that evidence must match the claim \citep{salaudeen2025,desai2026,truong2026roadmap,truong2026book}; our
-contribution is a worked case in which each step could be checked against the page. Rating indeterminacy
-\citep{guerdan2025} also appears here: the two labellers agreed on only 0.75 of locality spans, and on a
-separate botany sample resolving five boundary conventions moved F1 from 0.83 to 0.94.
+contribution is a worked case in which each step could be checked against the page. Our results also raise a question of rating indeterminacy \citep{guerdan2025}: exact agreement on
+locality spans was 0.75, and on a separate botany sample resolving five boundary conventions moved F1 from
+0.83 to 0.94 in the repair condition. Disagreement alone does not show that both readings are defensible.
 
 \paragraph{Limitations.} (1) This is a small pilot: 16 English test pages from two books and 8 Chinese
 half-leaves; the correlations over OCR versions rest on 7 and 9 pages, and the 24 versions share those
@@ -440,8 +447,8 @@ labeller, with a second on 5 pages. (4) The cross-representation check changes i
 representation and is coupled to a string-matching scorer. (5) Review budgets are simulated counts with
 hand-set risk weights. (6) The training study used one 0.6B model, one reward family and two seeds; the
 safe-floor explanation was not tested by retraining with a copy penalty. (7) The books are public and may
-be in the models' training data; a probe in which fluent name swaps were never restored (0 of 29) rules
-out verbatim recall of these pages, not general familiarity. (8) The pipeline and this paper were built
+be in the models' training data; a memorisation probe found no restoration of 29 fluent name substitutions, which is limited evidence against
+verbatim recall under the tested conditions; prior exposure to the source material remains possible. (8) The pipeline and this paper were built
 with an AI coding assistant from one of the model families evaluated, under the rule that the assistant
 does engineering and a person makes every judgment. We make no claim about other languages, layouts,
 tables or handwriting, or about incentives between developers and evaluators \citep{truong2026strategic},
@@ -449,6 +456,9 @@ which this study does not model.
 
 \paragraph{Reproducibility.} Code, gold labels, freeze manifests, prompts, raw outputs and the scripts for
 every number in this paper are in the repository \citep{bioevidencebench}; the new analyses call no model.
+
+\paragraph{Acknowledgements.} The author thanks the second labeller for independent labels on five test
+pages, and the FineBooks, IMPACT and Biodiversity Heritage Library teams for open data.
 
 \bibliography{references}
 \bibliographystyle{colm2026_conference}
