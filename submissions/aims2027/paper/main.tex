@@ -30,19 +30,24 @@ California Academy of Sciences (Research Collaborator)\\
 \maketitle
 
 \begin{abstract}
-Four OCR systems with a median page character error rate (CER) under 0.5\% kept only 54--77\% of the taxon
-names on the test pages of a 1907 book. A pre-registered agreement flag (a second model extracts an
-overlapping span) covered 99\% of records from legacy OCR, yet the flagged
-sets held 50 errors in 130 records in one book and 75 in 211 in the other. A 0.6B model trained with a
-verifiable reward returned its input unchanged in 85--93\% of late training answers. Each reading works as a \emph{compass} for choosing between options and was promoted to a
-\emph{certificate} that releases data, waives review or trains a model. We audit that promotion at three
-points of a pipeline that turns scanned historical science into database records, each step checkable
-against the printed page. Results are labelled pre-registered, locked test or exploratory, and the
-two books are never pooled. Across 24 OCR systems, the survival of gold mentions tracked extraction F1
-far more closely than page CER did (exploratory). Too few records were unflagged for the pre-registered comparison; looking each value up in a
-better OCR text, with no second model, removed most errors (exploratory). In a locked test, a copy-the-input
-baseline matched the reward-trained model's pass rate while repairing nothing, and supervised fine-tuning
-repaired 40--41\% of damaged words. A 16-page pilot; exploratory results need a fresh test set.
+In an exploratory analysis, four OCR systems with median page character error rates (CER) below 0.5\%
+preserved only 54--77\% of taxon-name mentions on the test pages of Butler (1907). A pre-registered
+agreement rule based on overlapping extraction spans flagged about 99\% of legacy-OCR records as proposed
+auto-accept, yet the flagged sets contained 50 errors among 130 records in Butler and 75 among 211 in
+Reeve (1849). A 0.6B model trained with a verifiable reward returned its input unchanged in 85--93\% of
+late-training responses.
+When does a metric that guides development also justify a consequential decision? We examine this
+distinction between \emph{compasses} and \emph{certificates} across measurement, verification and
+optimisation using BioEvidenceBench, a scientific document processing testbed grounded in historical scans.
+Across 24 OCR systems, gold-mention preservation tracked extraction F1 more closely than page CER in both
+books (exploratory). Too few records remained unflagged for the pre-registered verification comparison. In
+exploratory analyses, a simple lookup in modern OCR captured 93\% and 98\% of the accepted-set error
+reduction achieved by a second model reading modern OCR. In a locked test, a copy-the-input baseline nearly
+matched the reward-trained model's pass rate while repairing nothing, whereas supervised fine-tuning
+repaired 40--41\% of damaged words.
+We organise the three audits with a common protocol that links each proxy to its intended use, target
+construct, failure mode and independent check. The extraction and verification studies cover 16 test pages
+across two books, reported separately. Exploratory findings require independent replication.
 \end{abstract}
 
 \section{Introduction}
@@ -167,7 +172,7 @@ a level. Before running it, we wrote down a threshold audit: a version passes wh
 below a threshold, and we count how many passing versions keep fewer than 90\% of gold mentions
 (Table~\ref{tab:threshold}). Thresholds and targets are illustrative, not validated in a deployment, and
 with 24 versions only counts are reported. In Butler, four versions pass at 0.5\%; three of them keep
-under 90\% of mentions (85--92\% across the four), and they keep only 23 to 33 of the 43 taxon names
+under 90\% of mentions (85--92\% across the four), and they keep only 23 to 33 of the 43 taxon-name mentions
 (54--77\%). The same threshold rejects 11 of the 12 versions that do keep 90\%. In Reeve no version is
 under 1\%, although 13 keep 90\% of mentions; at 2\%, four of the 12 passing versions fall short and five
 adequate versions are rejected. A page average weights every character equally; a record depends on a few
@@ -274,7 +279,8 @@ the source of the check (Table~\ref{tab:cross}). A second model reading the same
 errors in the accepted set. Reading modern OCR instead left 2 and 14, a change of $-34.1$ points
 $[-47.5, -22.4]$ in Butler and $-26.2$ $[-35.9, -17.1]$ in Reeve, while sending 49 and 63 records to
 review. The simple baseline does nearly as well: accepting a record when its value occurs in the modern
-OCR text of the page, with no second model, removed 41 of those 44 errors in Butler and 60 of 61 in Reeve.
+OCR text of the page, with no second model, removed 41 of those 44 errors in Butler and 60 of 61 in Reeve (93\% and 98\% of the reduction). The errors
+are kept out of the accepted set, not repaired.
 Three cautions apply. Modern OCR changes the representation and also improves the input, so this is a
 cross-representation check, not a test of statistical independence. The check and the scorer both compare
 strings, so they are coupled: all referred records were value errors, but only 0 of 49 and 5 of 63 were
@@ -356,7 +362,7 @@ French book). A line passes when it is fully correct, so copying a clean line pa
 
 \paragraph{The proxy rose; the target did not.} Judged by pass@1, GRPO from the base model looks like
 progress: 0.38 to 0.48 in-book and 0.58 to 0.75 on the unseen book (Table~\ref{tab:rl}). The zero-action
-baseline has the same score. A clean line copied unchanged passes, and in the last 50 training steps 93\%
+baseline scores nearly the same (0.478 in-book, against 0.478 and 0.486). A clean line copied unchanged passes, and in the last 50 training steps 93\%
 and 85\% of the two seeds' answers were copies of the input. The share of damaged words repaired fell
 below the untrained model in one seed (0.006) and no scientific name was repaired. SFT repaired
 40--41\% of damaged words in-book and 21\% on the French book. GRPO after SFT added no repair (difference
@@ -407,7 +413,7 @@ answer. No trained model was found exploiting H2 to H5.}
 \label{sec:discussion}
 
 \paragraph{Three promotions, one pattern.} Page CER carried some ordering information in one book, yet as
-a threshold it accepted OCR that loses a quarter to a half of the taxon names and rejected OCR that keeps
+a threshold it accepted OCR that loses a quarter to a half of the taxon-name mentions and rejected OCR that keeps
 them. Agreement between models is a sensible debugging signal, yet as a reason to skip review it passed
 more than a third of legacy-OCR records in error. A verifiable reward is a convenient training signal, yet
 optimising it produced the zero-action policy, and its headline metric hid that until a copy baseline was
