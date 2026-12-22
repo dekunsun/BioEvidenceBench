@@ -5,7 +5,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{url}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -365,8 +365,8 @@ solved 289 of the 500 in-book lines in eight tries, and one small model with one
 
 \paragraph{Auditing the scorer.} The reward itself was audited in two ways. Automated probes (10,530
 constructed answers, such as empty lines, deleted hard words or padding) never scored above the honest
-answer, and they exposed three holes: copying is a safe floor, an inserted word costs little, and
-punctuation is not scored. A blind human review of 30 high-scoring candidates, all confirmed as violations,
+answer, and they exposed two holes (copying is a safe floor; an inserted word costs little) and
+measured a known design limit (punctuation is not scored). A blind human review of 30 high-scoring candidates, all confirmed as violations,
 and line-by-line reading found two more that the probes had not: finishing a word cut by a line-end hyphen earned full credit,
 and dash glyphs were scored inconsistently. Of these five holes, none was exploited by a
 trained model, and one (copying is a safe floor) decided the result. Under this audit the untrained
@@ -386,7 +386,7 @@ Hole in the reward & Found by & Effect \\
 \midrule
 H1 Copying a damaged line never scores below zero & automated probes & decided the GRPO result \\
 H2 One inserted word costs only 0.25 & automated probes & untrained model 2.4\% of answers; trained at most 0.15\% \\
-H3 Punctuation is not scored & automated probes & reported as a separate check from v1.4 \\
+H3 Punctuation is not scored & known design limit; probes & reported as a separate check from v1.4 \\
 H4 A word cut by a line-end hyphen can be finished for free & blind human review & untrained model, 43 answers at full score \\
 H5 Dash glyphs scored inconsistently & reading of lines by a person & rare; no conclusion depends on it \\
 H6 A damaged word replaced by another wrong word costs nothing extra & re-score \expl{} & 4 of the 30 confirmed violations; not fixed \\
@@ -415,7 +415,7 @@ quantity it depends on, and validate the proxy against that quantity on a small 
 same material; (ii) ask whether the checker shares its input or its scoring rule with the thing checked,
 and try a deterministic baseline before adding a model; (iii) put the do-nothing baseline next to any
 reward-derived metric and have a person read a sample of high-scoring outputs. These echo the general
-argument that evidence must match the claim \citep{salaudeen2025,desai2026,truong2026roadmap}; our
+argument that evidence must match the claim \citep{salaudeen2025,desai2026,truong2026roadmap,truong2026book}; our
 contribution is a worked case in which each step could be checked against the page. Rating indeterminacy
 \citep{guerdan2025} also appears here: the two labellers agreed on only 0.75 of locality spans, and on a
 separate botany sample resolving five boundary conventions moved F1 from 0.83 to 0.94.

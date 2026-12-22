@@ -1,4 +1,4 @@
-\begin{thebibliography}{16}
+\begin{thebibliography}{17}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -107,6 +107,11 @@ Sang Truong, Serena Wang, Nick Haber, and Sanmi Koyejo.
   private benchmarks.
 \newblock Advances in Neural Information Processing Systems (NeurIPS),
   2026{\natexlab{b}}.
+
+\bibitem[Truong \& Koyejo(2026)Truong and Koyejo]{truong2026book}
+Sang~T. Truong and Sanmi Koyejo.
+\newblock {AI} measurement science.
+\newblock Open textbook. \url{https://aimsbook.org/}, 2026.
 
 \bibitem[Yue et~al.(2025)Yue, Chen, Lu, Zhao, Wang, Yue, Song, and
   Huang]{yue2025}
