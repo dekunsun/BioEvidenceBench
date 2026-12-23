@@ -31,7 +31,7 @@ California Academy of Sciences, Scientific Computing (Research Collaborator)\\
 
 \begin{abstract}
 In an exploratory analysis, four OCR systems with median page character error rates (CER) below 0.5\%
-preserved only 54--77\% of taxon-name mentions on the test pages of a 1907 bird book (Butler). A pre-registered
+preserved only 53--77\% of taxon-name mentions on the test pages of a 1907 bird book (Butler). A pre-registered
 agreement rule based on overlapping extraction spans flagged about 99\% of legacy-OCR records as proposed
 auto-accept, yet the flagged sets contained 50 errors among 130 records in Butler and 75 among 211 in an 1849
 shell book (Reeve). A 0.6B model trained with a verifiable reward (GRPO) returned its input unchanged in 85--93\% of
@@ -86,11 +86,11 @@ London; the technical report, data and code are public \citep{bioevidencebench}.
 \paragraph{Testbed.} BioEvidenceBench \citep{bioevidencebench} uses two English books from the
 Biodiversity Heritage Library with expert transcriptions \citep{finebooks}: Butler 1907 (birds) and Reeve
 1849 (shells). Each page exists as the library's legacy OCR, as modern OCR, and as the expert
-transcription, so the page is held constant while the text varies. The author labelled 607 mentions on 22
-pages (taxon, person, locality, institution, date) before seeing any model output on that page. The 16
+transcription, so the page is held constant while the text varies. The author labelled 607 mentions on 22 pages (taxon, person, locality, institution, date); test pages were
+labelled before any output of the evaluated models on them existed. The 16
 test pages hold 137 primary mentions in Butler (7 pages) and 213 in Reeve (9 pages). A second labeller
-marked 5 test pages independently (agreement 0.90 on exact spans, 0.95 on overlap, 0.75 for locality
-spans). The extraction model never rewrites the source: it returns a line number and a verbatim quote,
+marked 5 test pages independently (over the five pages together, agreement 0.90 on exact spans, 0.95 on
+overlap, 0.75 for locality spans). The extraction model never rewrites the source: it returns a line number and a verbatim quote,
 and code checks the quote and slices the value from the text. The primary metric is value-level F1 (the
 span overlaps the gold span and the characters match). Book and OCR quality are confounded, so every
 number is reported per book. Two further components are used below: a locked test on a classical Chinese
@@ -100,9 +100,8 @@ own locked test.
 \paragraph{Evidence tiers.} \pre{}: the plan, gold set, prompt and scorer were hashed before the test
 pages were processed, test outputs were sealed on arrival, and the unsealing script refuses to run unless
 every hash matches. \lck{}: a later component with its own frozen plan, run once. \expl{}: designed after the test outputs were seen and logged as a deviation before it was run; this
-includes every analysis new to this paper. The models under test include Claude models, and an assistant from that family helped
-build the pipeline; it never created, pre-filled or reviewed gold labels, and each labelling decision was
-made by a person and logged.
+includes every analysis new to this paper. The models under test include Claude models, and an AI coding assistant from that family built the
+pipeline under the author's direction; its role is stated in \S\ref{sec:discussion}.
 
 \paragraph{What is new here.} This paper contributes a common proxy-validity audit across three stages
 of the pipeline (Table~\ref{tab:protocol}) and new \expl{} analyses: page-bootstrap and
@@ -172,7 +171,7 @@ below a threshold, and we count how many passing versions keep fewer than 90\% o
 (Table~\ref{tab:threshold}). Thresholds and targets are illustrative, not validated in a deployment, and
 with 24 versions only counts are reported. In Butler, four versions pass at 0.5\%; three of them keep
 under 90\% of mentions (85--92\% across the four), and they keep only 23 to 33 of the 43 taxon-name mentions
-(54--77\%). The same threshold rejects 11 of the 12 versions that do keep 90\%. In Reeve no version is
+(53--77\%). The same threshold rejects 11 of the 12 versions that do keep 90\%. In Reeve no version is
 under 1\%, although 13 keep 90\% of mentions; at 2\%, four of the 12 passing versions fall short and five
 adequate versions are rejected. A page average weights every character equally; a record depends on a few
 strings in italics, small capitals and ligatures.
@@ -200,8 +199,8 @@ the share of primary gold mentions whose characters survive OCR. No version in e
 by OCR cannot be scored correct, so mention survival is close to an upper bound on recall and part of its
 correlation with F1 is definitional. It also needs gold labels, so it is a sample-based acceptance test
 for procurement, not a label-free predictor. Two findings are not definitional. Page CER does not stand in
-for survival, as shown above. And the bound is nearly reached: recall minus survival had a median of
-$+0.014$ across versions (range $-0.007$ to $+0.044$), so extraction added almost no loss. The bound
+for survival, as shown above. And the bound is nearly reached: survival minus recall had a median of $0.025$ across versions in Butler
+(range $-0.007$ to $0.044$) and $0.010$ in Reeve ($-0.005$ to $0.019$), so extraction added almost no loss. The bound
 holds only for verbatim extraction: in a separate exploratory condition where the model may repair what
 it reads, legacy-OCR F1 rises to 0.96 and 0.91, above survival (0.61 and 0.66), at the price that about
 8\% of the values it changes become confident wrong readings.
@@ -280,8 +279,8 @@ reviews, routing by the same-OCR second model is expected to find 14 errors in B
 cross-representation check 30 and 30, since every record it refers is a value error under this scorer.
 On this evidence, the representation of the evidence matters more than the number of models.
 The same pattern holds for pointing at the page: against hand-drawn boxes, positions borrowed from the legacy
-OCR's word boxes through the verbatim quote were right for 96\% of the values they placed, against 40\% for
-boxes drawn by a vision model.
+OCR's word boxes through the verbatim quote were right for 93\% and 98\% of the values they placed, against
+63\% and 25\% for boxes drawn by a vision model.
 
 \paragraph{Review order \expl{}.} If records must be reviewed, in what order? An earlier exploratory replay
 ranked legacy-OCR records by an observable error-risk score and by a goal-directed dynamic queue, revealing
@@ -351,8 +350,7 @@ measured a known design limit (punctuation is not scored). A blind human review 
 and line-by-line reading found two more that the probes had not: finishing a word cut by a line-end hyphen earned full credit,
 and dash glyphs were scored inconsistently. No trained model was found exploiting a scoring loophole (H2 to H5). The safe floor (H1) is a different
 kind of weakness: not a loophole that an answer triggers, but an incentive under which a conservative
-policy scores well, and it is the one consistent with the GRPO outcome. Under this audit the untrained
-model's confirmed hacking rate was 2.2\% in-book and 3.4\% on the unseen book, above a 2\% reliability
+policy scores well, and it is the one consistent with the GRPO outcome. The untrained model's rate of such candidates was 2.2\% in-book and 3.4\% on the unseen book, above a 2\% reliability
 threshold set in advance.
 
 \paragraph{Re-scoring \expl{}.} A revised reward re-scored the 193,040 saved test answers without
@@ -401,7 +399,7 @@ and try a deterministic baseline before adding a model; (iii) put the do-nothing
 reward-derived metric and have a person read a sample of high-scoring outputs. These echo the general
 argument that evidence must match the claim \citep{salaudeen2025,desai2026,truong2026roadmap,truong2026book}; our
 contribution is a worked case in which each step could be checked against the page. Our results also raise a question of rating indeterminacy \citep{guerdan2025}: exact agreement on
-locality spans was 0.75, and on a separate botany sample resolving five boundary conventions moved F1 from
+locality spans was 0.75, and on a separate botany sample resolving five boundary conventions, after model outputs had been seen, moved F1 from
 0.83 to 0.94 in the repair condition. Disagreement alone does not show that both readings are defensible.
 
 \paragraph{Limitations.} (1) This is a small pilot: 16 English test pages from two books and 8 Chinese
@@ -413,9 +411,11 @@ representation and is coupled to a string-matching scorer. (5) Review budgets ar
 hand-set risk weights. (6) The training study used one 0.6B model, one reward family and two seeds; the
 safe-floor explanation was not tested by retraining with a copy penalty. (7) The books are public and may
 be in the models' training data; a memorisation probe found no restoration of 29 fluent name substitutions, which is limited evidence against
-verbatim recall under the tested conditions; prior exposure to the source material remains possible. (8) The pipeline and this paper were built
-with an AI coding assistant from one of the model families evaluated, under the rule that the assistant
-does engineering and a person makes every judgment. We make no claim about other languages, layouts,
+verbatim recall under the tested conditions; prior exposure to the source material remains possible. (8) The pipeline, analyses and this paper were built with an AI coding assistant from one of the model families
+evaluated. It did not create or pre-fill gold labels. It typed the author's logged decisions into label files, computed
+agreement and scores, and recommended resolutions for some disputed rows; the author made every labelling, adjudication
+and design decision, several by adopting a recommendation. One test row was added after the author discussed a page with
+an AI assistant. We make no claim about other languages, layouts,
 tables or handwriting, or about incentives between developers and evaluators \citep{truong2026strategic},
 which this study does not model.
 

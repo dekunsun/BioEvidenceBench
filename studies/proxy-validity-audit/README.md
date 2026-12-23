@@ -23,6 +23,8 @@ python studies/proxy-validity-audit/scripts/fig_audits.py              # figures
 
 The audit steps as a stand-alone method, with the three cases: [AUDIT_PROTOCOL.md](AUDIT_PROTOCOL.md).
 What was built, and how to rebuild it (versions, seeds, run time, inputs): [BUILD_RECORD.md](BUILD_RECORD.md).
+Every quantitative claim of the paper with its source, denominator, tier and check: [CLAIM_EVIDENCE_MATRIX.csv](CLAIM_EVIDENCE_MATRIX.csv)
+(written and checked by `scripts/claim_matrix.py`). AI assistance and human oversight: BUILD_RECORD.md, section 8.
 
 ## Reconciliation with the paper plan
 
@@ -32,7 +34,7 @@ then were they compared with the figures quoted in the paper plan. No method was
 | Item | This study | Paper plan | Note |
 | --- | --- | --- | --- |
 | A: correlations, intervals | rho(F1, -CER) 0.112 [-0.037, 0.579] Butler, 0.614 [-0.035, 0.685] Reeve; preservation 0.956 and 0.998; difference 0.844 and 0.384 | 0.110, 0.955, 0.845; same intervals | third-decimal differences |
-| A: names lost under 0.5% CER | on the 7 Butler test pages, four versions keep 23-33 of 43 taxon names (54-77%) and 85-92% of all primary mentions | "lose 21-43% of species names" | the plan's figure is on 10 sample pages including development pages (56 taxon mentions); the paper uses test pages only |
+| A: names lost under 0.5% CER | on the 7 Butler test pages, four versions keep 23-33 of 43 taxon names (53-77%) and 85-92% of all primary mentions | "lose 21-43% of species names" | the plan's figure is on 10 sample pages including development pages (56 taxon mentions); the paper uses test pages only |
 | B: accepted-set errors | identical counts in every cell | same | match |
 | B: second model on modern OCR, image | -1.40 points [-3.38, 0.00] Butler, -0.88 [-2.78, 0.01] Reeve | -0.70 [-2.32, 0.00], -0.43 [-2.60, 0.07] | the plan's two figures equal this study's "second model on the same modern OCR" row (-0.71, -0.44), not the image row |
 | C: k90 budgets | identical in every cell, ablations included | same | match |
