@@ -48,7 +48,7 @@ Three habits made the steps usable in practice.
 | 7. Limits | 7 and 9 test pages; 24 versions that share those pages; thresholds are illustrative; mention survival needs gold labels and is partly definitional for verbatim extraction |
 
 **What the audit found (exploratory).** As a compass, CER was weak in Butler and moderate in Reeve:
-rank correlation with extraction F1 of -0.11 [-0.58, 0.04] and -0.61 [-0.69, 0.04], both intervals
+rank correlation with extraction F1 of -0.11 [-0.58, 0.04] and -0.61 [-0.68, 0.03], both intervals
 including zero. Mention survival ordered the systems almost exactly (0.96 [0.83, 0.98] and 1.00
 [0.98, 1.00]); the paired difference stayed positive whichever page was dropped. As a certificate,
 CER failed in both directions: in Butler, four versions pass a 0.5% threshold, three of them keep

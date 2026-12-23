@@ -137,14 +137,14 @@ def main() -> None:
                             ("difference (preservation - (-CER))", r_pres - r_cer, boot[ok, 1] - boot[ok, 0])]:
             lo, hi = q(v)
             out.append({"book": book, "test_pages": len(pages), "ocr_versions": len(ocrs), "statistic": name,
-                        "point": round(float(pt), 3), "ci_lo": round(float(lo), 3), "ci_hi": round(float(hi), 3),
+                        "point": round(float(pt), 4), "ci_lo": round(float(lo), 4), "ci_hi": round(float(hi), 4),
                         "resamples_used": int(ok.sum()), "resamples": N_BOOT})
         # 2b. leave one page out (DEVIATIONS.md, second entry of 2026-12-22)
         full = np.arange(len(pages))
         for k, page in enumerate(pages):
             _, _, _, rc, rp = stats(np.delete(full, k))
-            lopo.append({"book": book, "page_dropped": int(page), "rho_minus_cer": round(float(rc), 3),
-                         "rho_preservation": round(float(rp), 3), "difference": round(float(rp - rc), 3)})
+            lopo.append({"book": book, "page_dropped": int(page), "rho_minus_cer": round(float(rc), 4),
+                         "rho_preservation": round(float(rp), 4), "difference": round(float(rp - rc), 4)})
         # 3. threshold audit on the full test pages
         for thr in CER_THRESHOLDS:
             passed = C < thr

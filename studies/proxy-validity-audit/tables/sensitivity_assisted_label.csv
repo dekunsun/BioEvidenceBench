@@ -1,0 +1,61 @@
+analysis,item,measure,V0_frozen_gold,V1_without_discussed_row,V2_without_two_discussed_pages
+frozen extraction,legacy,gold mentions (tp + fn),137,136,89
+frozen extraction,legacy,predictions (tp + fp),131,131,87
+frozen extraction,legacy,true positives,80,80,60
+frozen extraction,legacy,value precision,0.611,0.611,0.69
+frozen extraction,legacy,value recall,0.584,0.588,0.674
+frozen extraction,legacy,value F1,0.597,0.599,0.682
+frozen extraction,modern_dots-mocr,gold mentions (tp + fn),137,136,89
+frozen extraction,modern_dots-mocr,predictions (tp + fp),136,136,88
+frozen extraction,modern_dots-mocr,true positives,130,130,86
+frozen extraction,modern_dots-mocr,value precision,0.956,0.956,0.977
+frozen extraction,modern_dots-mocr,value recall,0.949,0.956,0.966
+frozen extraction,modern_dots-mocr,value F1,0.952,0.956,0.972
+frozen extraction,expert,gold mentions (tp + fn),137,136,89
+frozen extraction,expert,predictions (tp + fp),138,138,89
+frozen extraction,expert,true positives,135,135,89
+frozen extraction,expert,value precision,0.978,0.978,1.0
+frozen extraction,expert,value recall,0.985,0.993,1.0
+frozen extraction,expert,value F1,0.982,0.985,1.0
+"acceptance rules, legacy OCR",1 always accept,accepted records,131,131,87
+"acceptance rules, legacy OCR",1 always accept,errors in accepted set,51,51,27
+"acceptance rules, legacy OCR",1 always accept,error rate in accepted set (%),38.9,38.9,31.0
+"acceptance rules, legacy OCR",1 always accept,referred records,0,0,0
+"acceptance rules, legacy OCR",2 pre-registered flag,accepted records,130,130,87
+"acceptance rules, legacy OCR",2 pre-registered flag,errors in accepted set,50,50,27
+"acceptance rules, legacy OCR",2 pre-registered flag,error rate in accepted set (%),38.5,38.5,31.0
+"acceptance rules, legacy OCR",2 pre-registered flag,referred records,1,1,0
+"acceptance rules, legacy OCR","3 second model, legacy OCR",accepted records,126,126,85
+"acceptance rules, legacy OCR","3 second model, legacy OCR",errors in accepted set,46,46,25
+"acceptance rules, legacy OCR","3 second model, legacy OCR",error rate in accepted set (%),36.5,36.5,29.4
+"acceptance rules, legacy OCR","3 second model, legacy OCR",referred records,5,5,2
+"acceptance rules, legacy OCR","4 look-up, modern OCR",accepted records,85,85,62
+"acceptance rules, legacy OCR","4 look-up, modern OCR",errors in accepted set,5,5,2
+"acceptance rules, legacy OCR","4 look-up, modern OCR",error rate in accepted set (%),5.9,5.9,3.2
+"acceptance rules, legacy OCR","4 look-up, modern OCR",referred records,46,46,25
+"acceptance rules, legacy OCR","5 second model, modern OCR",accepted records,82,82,60
+"acceptance rules, legacy OCR","5 second model, modern OCR",errors in accepted set,2,2,0
+"acceptance rules, legacy OCR","5 second model, modern OCR",error rate in accepted set (%),2.4,2.4,0.0
+"acceptance rules, legacy OCR","5 second model, modern OCR",referred records,49,49,27
+"acceptance rules, legacy OCR","6 second model, page image",accepted records,82,82,60
+"acceptance rules, legacy OCR","6 second model, page image",errors in accepted set,2,2,0
+"acceptance rules, legacy OCR","6 second model, page image",error rate in accepted set (%),2.4,2.4,0.0
+"acceptance rules, legacy OCR","6 second model, page image",referred records,49,49,27
+"acceptance rules, legacy OCR",look-up against second model on modern OCR,errors removed by the look-up (rule 3 minus rule 4),41,41,23
+"acceptance rules, legacy OCR",look-up against second model on modern OCR,errors removed by the second model (rule 3 minus rule 5),44,44,25
+"acceptance rules, legacy OCR",look-up against second model on modern OCR,share of the reduction reached by the look-up (%),93.2,93.2,92.0
+OCR ladder,24 OCR versions,OCR versions,24,24,24
+OCR ladder,rank correlation of F1 with page CER,Spearman rho,-0.11,-0.11,-0.22
+OCR ladder,rank correlation of F1 with page CER,95% page-bootstrap interval,"[-0.58, 0.04]","[-0.58, 0.04]","[-0.56, 0.02]"
+OCR ladder,rank correlation of F1 with mention survival,Spearman rho,0.96,0.96,0.9
+OCR ladder,rank correlation of F1 with mention survival,95% page-bootstrap interval,"[0.83, 0.98]","[0.83, 0.98]","[0.69, 0.99]"
+OCR ladder,difference of the two correlations,point,0.84,0.84,0.68
+OCR ladder,difference of the two correlations,95% page-bootstrap interval,"[0.34, 0.97]","[0.34, 0.97]","[0.23, 0.95]"
+OCR ladder,0.5% CER threshold audit,versions with median page CER under 0.5%,4,4,8
+OCR ladder,0.5% CER threshold audit,"of these, keeping under 90% of gold mentions",3,3,0
+OCR ladder,0.5% CER threshold audit,versions keeping at least 90% of gold mentions,12,12,19
+OCR ladder,0.5% CER threshold audit,"of these, rejected by the 0.5% threshold",11,11,11
+OCR ladder,0.5% CER threshold audit,taxon-name mentions kept by the passing versions,23-33 of 43,23-33 of 43,18-24 of 25
+OCR ladder,0.5% CER threshold audit,the same as a share (%),53-77,53-77,72-96
+OCR ladder,0.5% CER threshold audit,"taxon-name mentions kept, ligatures and glyph variants folded",29-33 of 43,29-33 of 43,18-24 of 25
+scope,Butler test pages,pages,7,7,5

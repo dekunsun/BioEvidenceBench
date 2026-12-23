@@ -10,6 +10,8 @@ python "$S/cross_representation.py"
 python "$S/review_baselines.py"
 python "$S/fig_ocr_ladder.py"
 python "$S/fig_audits.py"
+# sensitivity to the test label that came out of a discussion with an AI assistant (exploratory)
+python "$S/sensitivity_assisted_label.py"
 # every number printed in the paper against the committed files (writes CLAIM_EVIDENCE_MATRIX.csv)
 python "$S/claim_matrix.py"
 # the paper keeps its own copy of the figures

@@ -25,6 +25,8 @@ The audit steps as a stand-alone method, with the three cases: [AUDIT_PROTOCOL.m
 What was built, and how to rebuild it (versions, seeds, run time, inputs): [BUILD_RECORD.md](BUILD_RECORD.md).
 Every quantitative claim of the paper with its source, denominator, tier and check: [CLAIM_EVIDENCE_MATRIX.csv](CLAIM_EVIDENCE_MATRIX.csv)
 (written and checked by `scripts/claim_matrix.py`). AI assistance and human oversight: BUILD_RECORD.md, section 8.
+Sensitivity of the Butler results to the test label that was discussed with an AI assistant: BUILD_RECORD.md, section 9
+(`scripts/sensitivity_assisted_label.py`, `tables/sensitivity_assisted_label.csv`).
 
 ## Reconciliation with the paper plan
 

@@ -100,8 +100,8 @@ own locked test.
 \paragraph{Evidence tiers.} \pre{}: the plan, gold set, prompt and scorer were hashed before the test
 pages were processed, test outputs were sealed on arrival, and the unsealing script refuses to run unless
 every hash matches. \lck{}: a later component with its own frozen plan, run once. \expl{}: designed after the test outputs were seen and logged as a deviation before it was run; this
-includes every analysis new to this paper. The models under test include Claude models, and an AI coding assistant from that family built the
-pipeline under the author's direction; its role is stated in \S\ref{sec:discussion}.
+includes every analysis new to this paper. The models under test include Claude models, and AI assistants, one of them from that family, were used to
+build the pipeline and write this paper; \S\ref{sec:discussion} states their roles.
 
 \paragraph{What is new here.} This paper contributes a common proxy-validity audit across three stages
 of the pipeline (Table~\ref{tab:protocol}) and new \expl{} analyses: page-bootstrap and
@@ -159,10 +159,10 @@ pages (22 public outputs from an OCR leaderboard, one commercial OCR and the leg
 version, median page CER and the share of gold mentions whose characters survive OCR. The rank
 correlation of F1 with page CER was $-0.11$ in Butler and $-0.61$ in Reeve (Figure~\ref{fig:ladder}).
 Resampling test pages (2,000 draws, the same pages for all 24 versions in a draw), both intervals include
-zero ($[-0.58, 0.04]$ and $[-0.69, 0.04]$), so with 7 and 9 pages we cannot say that CER orders systems in
+zero ($[-0.58, 0.04]$ and $[-0.68, 0.03]$), so with 7 and 9 pages we cannot say that CER orders systems in
 either book, although in Reeve the estimate is moderate and in the expected direction. Mention survival
 ordered them almost exactly ($0.96$ $[0.83, 0.98]$ and $1.00$ $[0.98, 1.00]$). After reversing the sign of CER so that higher
-means better for both measures, the paired difference between the two correlations was $0.84$ $[0.35, 0.97]$ in Butler and $0.38$ $[0.31, 1.03]$ in Reeve, and it
+means better for both measures, the paired difference between the two correlations was $0.84$ $[0.34, 0.97]$ in Butler and $0.38$ $[0.31, 1.03]$ in Reeve, and it
 stayed positive when any single test page was dropped ($0.59$ to $0.87$ and $0.40$ to $0.55$).
 
 \paragraph{As a certificate \expl{}.} A compass question is about order; an acceptance decision is about
@@ -202,8 +202,7 @@ for procurement, not a label-free predictor. Two findings are not definitional. 
 for survival, as shown above. And the bound is nearly reached: survival minus recall had a median of $0.025$ across versions in Butler
 (range $-0.007$ to $0.044$) and $0.010$ in Reeve ($-0.005$ to $0.019$), so extraction added almost no loss. The bound
 holds only for verbatim extraction: in a separate exploratory condition where the model may repair what
-it reads, legacy-OCR F1 rises to 0.96 and 0.91, above survival (0.61 and 0.66), at the price that about
-8\% of the values it changes become confident wrong readings.
+it reads, legacy-OCR F1 rises to 0.96 and 0.91, above survival (0.61 and 0.66), and some of the values it changes become confident wrong readings.
 
 \paragraph{A second script \lck{}.} A frozen plan for a classical Chinese manuscript (8 half-leaves, 183
 mentions, three OCR systems) predicted that ordering the systems by names intact equals ordering them by
@@ -302,7 +301,7 @@ budgets are the same (37 and 36; 63 and 47). We did not check those 11 against t
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig3_review_budgets.pdf}
+\includegraphics[width=0.94\linewidth]{figures/fig3_review_budgets.pdf}
 \caption{\expl{} Simulated reviews needed to close 90\% of the gap between unreviewed and fully reviewed
 downstream scores, legacy OCR, for seven review orders. The two ablations of the dynamic queue apply only
 to the two-dimensional goal.}
@@ -322,18 +321,19 @@ once. GRPO \citep{shao2024} was run from the base model and after SFT.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig4_reward_training.pdf}
-\caption{\lck{} Line repair by Qwen3-0.6B on 500 test lines per book (filled: seed 1; open: seed 2). A line
-passes when it is fully correct, so copying a clean line passes; the dashed line is the copy-the-input
-baseline. The two right panels are in-book (22 damaged name words).}
+\includegraphics[width=0.94\linewidth]{figures/fig4_reward_training.pdf}
+\caption{\lck{} Line repair by Qwen3-0.6B on 500 in-book test lines (100 from each of five books) and 500
+lines of an unseen book, Cuvier 1835 (filled: seed 1; open: seed 2). A line passes when it is fully correct, so copying a
+clean line passes; the dashed line is the copy-the-input baseline. The two right panels are in-book (22 damaged
+name words).}
 \label{fig:rl}
 \end{figure}
 
 \paragraph{The proxy rose; the target did not.} Judged by pass@1, GRPO from the base model looks like
 progress: 0.38 to 0.48 in-book and 0.58 to 0.75 on the unseen book (Figure~\ref{fig:rl}). The zero-action
 baseline scores nearly the same (0.478 in-book, against 0.478 and 0.486). A clean line copied unchanged passes, and in the last 50 training steps 93\%
-and 85\% of the two seeds' answers were copies of the input. The share of damaged words repaired fell
-below the untrained model in one seed (0.006) and no scientific name was repaired. SFT repaired
+and 85\% of the two seeds' answers were copies of the input. The share of damaged words repaired was 0.0056 and 0.0335 in the two seeds, against 0.0365 for the
+untrained model, and no scientific name was repaired. SFT repaired
 40--41\% of damaged words in-book and 21\% on the French book. GRPO after SFT added no repair (difference
 $-0.004$, intervals including zero) and broke slightly fewer correct words. The copying is consistent with the reward structure: the base model's edits are right about 4\% of the
 time, copying a damaged line never scores below zero and a broken word costs 0.5, which favours leaving the
@@ -355,9 +355,8 @@ threshold set in advance.
 
 \paragraph{Re-scoring \expl{}.} A revised reward re-scored the 193,040 saved test answers without
 retraining: no reported conclusion changed, and four of the 30 confirmed violations exposed a sixth hole
-(replacing a damaged word with a different wrong word costs nothing extra). Table~\ref{tab:holes} lists the holes. Statistical screening of
-benchmark items for flaws \citep{truong2025bugs} and human review found different problems here, and the
-revised reward has not itself been reviewed by a person.
+(replacing a damaged word with a different wrong word costs nothing extra). Table~\ref{tab:holes} lists the holes. Automated probes and human reading found different problems here, as is reported for statistical screening of
+benchmark items \citep{truong2025bugs}, which we did not run; the revised reward has not itself been reviewed by a person.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -386,8 +385,7 @@ answer. No trained model was found exploiting H2 to H5.}
 a threshold it accepted OCR that loses a quarter to a half of the taxon-name mentions and rejected OCR that keeps
 them. Agreement between models is a sensible debugging signal, yet as a reason to skip review it passed
 more than a third of legacy-OCR records in error. A verifiable reward is a convenient training signal, yet
-optimising it produced predominantly copy-based behaviour, with pass rates close to the zero-action
-baseline, and its headline metric hid that until a copy baseline was placed beside it. In each case the reading was computed on something other than what the decision depends
+optimising it produced mostly copying, which its headline metric hid until a copy baseline was placed beside it. In each case the reading was computed on something other than what the decision depends
 on (all characters instead of the needed strings; a second reading of the same damaged text; lines passed
 instead of words repaired), and in each case a cheap check closed the gap: sampled gold mentions, a
 look-up in a different representation, a trivial baseline with a small blind human review.
@@ -409,21 +407,21 @@ seen; they need a fresh test set. No correction for multiple comparisons is appl
 labeller, with a second on 5 pages. (4) The cross-representation check changes input quality as well as
 representation and is coupled to a string-matching scorer. (5) Review budgets are simulated counts with
 hand-set risk weights. (6) The training study used one 0.6B model, one reward family and two seeds; the
-safe-floor explanation was not tested by retraining with a copy penalty. (7) The books are public and may
-be in the models' training data; a memorisation probe found no restoration of 29 fluent name substitutions, which is limited evidence against
-verbatim recall under the tested conditions; prior exposure to the source material remains possible. (8) The pipeline, analyses and this paper were built with an AI coding assistant from one of the model families
-evaluated. It did not create or pre-fill gold labels. It typed the author's logged decisions into label files, computed
-agreement and scores, and recommended resolutions for some disputed rows; the author made every labelling, adjudication
-and design decision, several by adopting a recommendation. One test row was added after the author discussed a page with
-an AI assistant. We make no claim about other languages, layouts,
-tables or handwriting, or about incentives between developers and evaluators \citep{truong2026strategic},
-which this study does not model.
+safe-floor explanation was not tested by retraining with a copy penalty. (7) The books are public and may be in the models' training data; a memorisation probe (no restoration of 29
+fluent name substitutions) is limited evidence against verbatim recall, and prior exposure remains possible. (8) AI assistants were used throughout: a coding assistant from one of the evaluated model families wrote the
+pipeline, analyses and figures and drafted text, and an assistant from another provider criticised the design,
+reviewed drafts and recomputed one check. Assistants proposed several analyses and recommended resolutions for
+some disputed labels; the author approved or rejected each and is responsible for the labels and the claims. By
+the labelling records, gold labels were made by the author, not created or pre-filled by an assistant; one test
+row was added after the author discussed a page with an AI assistant.
+(9) Removing that row moves Butler F1 by at most 0.004 and nothing else. Removing the two Butler pages
+discussed with the assistant keeps the correlation difference positive ($0.68$ $[0.23, 0.95]$) but changes the
+threshold result: eight versions then pass 0.5\%, all keep 90\% of mentions, and they keep 18 to 24 of 25
+taxon-name mentions. Most names lost there are repeated family headings with a ligature; with ligatures folded, the four versions keep 29 to 33 of 43. We make no claim about other languages, layouts or handwriting, or about developer and evaluator incentives \citep{truong2026strategic}.
 
-\paragraph{Reproducibility.} Code, gold labels, freeze manifests, prompts, raw outputs and the scripts for
-every number in this paper are in the repository \citep{bioevidencebench}; the new analyses call no model.
-
-\paragraph{Acknowledgements.} The author thanks the second labeller for independent labels on five test
-pages, and the FineBooks, IMPACT and Biodiversity Heritage Library teams for open data.
+\paragraph{Reproducibility and acknowledgements.} Code, gold labels, freeze manifests, prompts, raw outputs and a
+checker for the printed numbers are in the repository \citep{bioevidencebench}; new analyses call no model. The
+author thanks the second labeller, and the FineBooks, IMPACT and Biodiversity Heritage Library teams for open data.
 
 \bibliography{references}
 \bibliographystyle{colm2026_conference}
