@@ -46,11 +46,11 @@ frozen extraction,expert,value F1,0.982,0.985,1.0
 "acceptance rules, legacy OCR",look-up against second model on modern OCR,share of the reduction reached by the look-up (%),93.2,93.2,92.0
 OCR ladder,24 OCR versions,OCR versions,24,24,24
 OCR ladder,rank correlation of F1 with page CER,Spearman rho,-0.11,-0.11,-0.22
-OCR ladder,rank correlation of F1 with page CER,95% page-bootstrap interval,"[-0.58, 0.04]","[-0.58, 0.04]","[-0.56, 0.02]"
+OCR ladder,rank correlation of F1 with page CER,"page-resampling range, 2,000 random draws (the paper uses exact enumeration)","[-0.58, 0.04]","[-0.58, 0.04]","[-0.56, 0.02]"
 OCR ladder,rank correlation of F1 with mention survival,Spearman rho,0.96,0.96,0.9
-OCR ladder,rank correlation of F1 with mention survival,95% page-bootstrap interval,"[0.83, 0.98]","[0.83, 0.98]","[0.69, 0.99]"
+OCR ladder,rank correlation of F1 with mention survival,"page-resampling range, 2,000 random draws (the paper uses exact enumeration)","[0.83, 0.98]","[0.83, 0.98]","[0.69, 0.99]"
 OCR ladder,difference of the two correlations,point,0.84,0.84,0.68
-OCR ladder,difference of the two correlations,95% page-bootstrap interval,"[0.34, 0.97]","[0.34, 0.97]","[0.23, 0.95]"
+OCR ladder,difference of the two correlations,"page-resampling range, 2,000 random draws (the paper uses exact enumeration)","[0.34, 0.97]","[0.34, 0.97]","[0.23, 0.95]"
 OCR ladder,0.5% CER threshold audit,versions with median page CER under 0.5%,4,4,8
 OCR ladder,0.5% CER threshold audit,"of these, keeping under 90% of gold mentions",3,3,0
 OCR ladder,0.5% CER threshold audit,versions keeping at least 90% of gold mentions,12,12,19

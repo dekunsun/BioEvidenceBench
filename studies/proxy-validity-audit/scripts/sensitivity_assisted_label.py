@@ -186,10 +186,11 @@ def main() -> None:
     if (out_stats[0][1], out_stats[0][3], out_stats[0][5]) != (-0.11, 0.96, 0.84) or passing[0][:2] != (4, 3):
         raise SystemExit("V0 does not reproduce the committed OCR-ladder statistics")
     for j, (item, measure) in enumerate([("24 OCR versions", "OCR versions"), ("rank correlation of F1 with page CER", "Spearman rho"),
-                                         ("rank correlation of F1 with page CER", "95% page-bootstrap interval"),
+                                         ("rank correlation of F1 with page CER", "page-resampling range, 2,000 random draws (the paper uses exact enumeration)"),
                                          ("rank correlation of F1 with mention survival", "Spearman rho"),
-                                         ("rank correlation of F1 with mention survival", "95% page-bootstrap interval"),
-                                         ("difference of the two correlations", "point"), ("difference of the two correlations", "95% page-bootstrap interval")]):
+                                         ("rank correlation of F1 with mention survival", "page-resampling range, 2,000 random draws (the paper uses exact enumeration)"),
+                                         ("difference of the two correlations", "point"),
+                                         ("difference of the two correlations", "page-resampling range, 2,000 random draws (the paper uses exact enumeration)")]):
         add("OCR ladder", item, measure, *[s[j] for s in out_stats])
     # Two denominators are in play and must not be read against each other: the 90% target is on all
     # primary gold mentions (five fields); the taxon rows count taxon-name mentions only.

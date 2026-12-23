@@ -1,19 +1,19 @@
 region,token,status,claims_or_reason,context
-abstract,0.5%,covered by a claim,M09 N01 N02 O01 S02,A 0.5% character-error threshol
-abstract,11,covered by a claim,M07 M09 N01,A 0.5% character-error threshold rejected 11 of the 12 OCR systems th
+abstract,1907,allowlisted,year of the Butler volume,"On seven pages of a 1907 bird book (Butler), a 0."
+abstract,0.5%,covered by a claim,M09 N01 N02 O01 S02,"seven pages of a 1907 bird book (Butler), a 0.5% median character-error t"
+abstract,11,covered by a claim,M07 M09 N01,5% median character-error threshold rejected 11 of the 12 OCR systems th
 abstract,12,covered by a claim,M07 M09 N03,character-error threshold rejected 11 of the 12 OCR systems that kept at
-abstract,90%,covered by a claim,M07 M09 N01 N03 S02,11 of the 12 OCR systems that kept at least 90% of annotated mentions on
-abstract,1907,allowlisted,year of the Butler volume,"annotated mentions on seven test pages of a 1907 bird book (Butler), and"
-abstract,130,covered by a claim,D01 D02 D03,ent flag between two language models covered 130 of 131 and 211 of 213 le
-abstract,131,covered by a claim,D01 D02 D03 M01 M13,g between two language models covered 130 of 131 and 211 of 213 legacy-OC
-abstract,211,covered by a claim,D01 D02 D03,n two language models covered 130 of 131 and 211 of 213 legacy-OCR record
-abstract,213,covered by a claim,D01 D02 D03 M01 M09 T01,anguage models covered 130 of 131 and 211 of 213 legacy-OCR records in tw
-abstract,50,covered by a claim,D02 D03 O02,"213 legacy-OCR records in two books, so the 50 and 75 errors inside it"
-abstract,75,covered by a claim,D02 D03 D04 D05,"gacy-OCR records in two books, so the 50 and 75 errors inside it were si"
-abstract,0.6,covered by a claim,O01,inside it were simply the base error rate. A 0.6B model trained with a ve
-abstract,24,covered by a claim,M03 M04 M05 M09 M10 N01 N05 N06 S02,ds. For page character error rate (CER) over 24 OCR versions (explorator
-abstract,1849,allowlisted,year of the Reeve volume,"red headings, and in the second book (Reeve, 1849) every shortfall vanishe"
-abstract,16,covered by a claim,M09 T01,"he extraction and verification studies cover 16 test pages in two books,"
+abstract,90%,covered by a claim,M07 M09 N01 N03 S02,11 of the 12 OCR systems that kept at least 90% of annotated mentions ex
+abstract,130,covered by a claim,D01 D02 D03,registered two-model agreement flag accepted 130 of 131 and 211 of 213 le
+abstract,131,covered by a claim,D01 D02 D03 M01 M13,red two-model agreement flag accepted 130 of 131 and 211 of 213 legacy-OC
+abstract,211,covered by a claim,D01 D02 D03,model agreement flag accepted 130 of 131 and 211 of 213 legacy-OCR record
+abstract,213,covered by a claim,D01 D02 D03 M01 M09 T01,greement flag accepted 130 of 131 and 211 of 213 legacy-OCR records in tw
+abstract,50,covered by a claim,D02 D03 O02,"213 legacy-OCR records in two books, so its 50 and 75 errors were nearl"
+abstract,75,covered by a claim,D02 D03 D04 D05,"gacy-OCR records in two books, so its 50 and 75 errors were nearly all t"
+abstract,0.6,covered by a claim,O01,ors were nearly all the errors there were. A 0.6B model trained with a ve
+abstract,24,covered by a claim,M03 M04 M05 M09 M10 N01 N05 N06 S02,"canned biodiversity books into records. Over 24 OCR versions, page chara"
+abstract,1849,allowlisted,year of the Reeve volume,"h a ligature, and in the second book (Reeve, 1849) every shortfall vanishe"
+abstract,16,covered by a claim,M09 T01,". All threshold analyses are exploratory, on 16 test pages in two books"
 Table 1,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,correct words & Verifiable line reward; pass@1 & Copying is never penal
 Figure 1,24,covered by a claim,M03 M04 M05 M09 M10 N01 N05 N06 S02,"t is one OCR version of the same test pages (24 per book), run through t"
 Figure 1,7,covered by a claim,M04 M06 M09 N02 T01,sampling ranges (not calibrated intervals at 7 and 9 pages). Dashed lin
@@ -83,7 +83,7 @@ Table 2,43,covered by a claim,M09 N01 N04 O08,"e); ``taxon names'' are taxon-nam
 Table 2,74,covered by a claim,M09,"axon names'' are taxon-name mentions (43 and 74), a different denominato"
 Table 2,18,covered by a claim,M09 N04 O07,"ntions (43 and 74), a different denominator; 18 Butler and 17 Reeve ment"
 Table 2,17,covered by a claim,M09 N04,"74), a different denominator; 18 Butler and 17 Reeve mentions are print"
-Table 2,90%,covered by a claim,M07 M09 N01 N03 S02,e uniform-error reference also expects under 90% of all mentions.}
+Table 2,90%,covered by a claim,M07 M09 N01 N03 S02,"ch the uniform-error reference expects under 90% of all mentions, whether"
 Figure 2,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,[t] \centering \caption{\expl{} (rules 1 and 2 are \pre{}) Six ac
 Figure 2,2,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,] \centering \caption{\expl{} (rules 1 and 2 are \pre{}) Six acceptan
 Figure 2,3,covered by a claim,M07 M09 M13,brackets: errors of records accepted). Rules 3 to 6 require the same va
@@ -97,8 +97,7 @@ Figure 3,1835,covered by a claim,O11,"oks) and 500 lines of an unseen book, Cuvi
 Figure 3,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,"of an unseen book, Cuvier 1835 (filled: seed 1; open: seed 2). A line p"
 Figure 3,2,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,"ook, Cuvier 1835 (filled: seed 1; open: seed 2). A line passes when it"
 Figure 3,22,covered by a claim,M03 O04 T01,baseline. The two right panels are in-book (22 damaged name words).}
-Table 3,0.5%,covered by a claim,M09 N01 N02 O01 S02,how pages are aggregated & Errs both ways at 0.5%; the shortfall is what a
-Table 3,11,covered by a claim,M07 M09 N01,all is what a per-character rate implies for 11-character strings \\ Exa
+Table 3,0.5%,covered by a claim,M09 N01 N02 O01 S02,how pages are aggregated & Errs both ways at 0.5%; a median hides the wors
 Table 3,90%,covered by a claim,M07 M09 N01 N03 S02,"almost exactly, largely by construction & A 90% level moves with the pag"
 Table 3,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,"is the base rate \\ Verifiable reward, pass@1 & Failed: pass@1 rose wh"
 Table 3,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,"\\ Verifiable reward, pass@1 & Failed: pass@1 rose while repair did no"
@@ -114,14 +113,14 @@ section 1: Introduction,2026,allowlisted,date of the Deep Matters poster,ed was 
 "section 2: Testbed, evidence tiers and audit protocol",9,covered by a claim,M02 M04 M06 N03 T01,ntions in Butler (7 pages) and 213 in Reeve (9 pages). A second labelle
 "section 2: Testbed, evidence tiers and audit protocol",5,covered by a claim,D03 D05 M09 S02 T02,in Reeve (9 pages). A second labeller marked 5 test pages separately (o
 "section 2: Testbed, evidence tiers and audit protocol",0.90,covered by a claim,T02,"ely (over the five pages together, agreement 0.90 on exact spans, 0.95 on"
-"section 2: Testbed, evidence tiers and audit protocol",0.95,covered by a claim,M01 T02,"ges together, agreement 0.90 on exact spans, 0.95 on overlap, 0.75 for loc"
+"section 2: Testbed, evidence tiers and audit protocol",0.95,covered by a claim,M01 N01 T02,"ges together, agreement 0.90 on exact spans, 0.95 on overlap, 0.75 for loc"
 "section 2: Testbed, evidence tiers and audit protocol",0.75,covered by a claim,O03 T02,"eement 0.90 on exact spans, 0.95 on overlap, 0.75 for locality spans). The"
 "section 2: Testbed, evidence tiers and audit protocol",8,covered by a claim,M09 M13 N04 S02,"al Chinese manuscript (\emph{Bencao gangmu}, 8 half-leaves, 183 mention"
 "section 2: Testbed, evidence tiers and audit protocol",183,covered by a claim,M13,"script (\emph{Bencao gangmu}, 8 half-leaves, 183 mentions) and a line-rep"
 section 3: Describing: page error rate as an acceptance test,5.5,allowlisted,version in the model name Claude Opus 5.5,"paragraph{Baseline \pre{}.} With Claude Opus 5.5, value F1 was 0.60 (Butl"
 section 3: Describing: page error rate as an acceptance test,0.60,covered by a claim,M01,"\pre{}.} With Claude Opus 5.5, value F1 was 0.60 (Butler) and 0.64 (Reeve"
 section 3: Describing: page error rate as an acceptance test,0.64,covered by a claim,M01,"ude Opus 5.5, value F1 was 0.60 (Butler) and 0.64 (Reeve) on legacy OCR, 0"
-section 3: Describing: page error rate as an acceptance test,0.95,covered by a claim,M01 T02,".60 (Butler) and 0.64 (Reeve) on legacy OCR, 0.95 and 0.98 on modern OCR,"
+section 3: Describing: page error rate as an acceptance test,0.95,covered by a claim,M01 N01 T02,".60 (Butler) and 0.64 (Reeve) on legacy OCR, 0.95 and 0.98 on modern OCR,"
 section 3: Describing: page error rate as an acceptance test,0.98,covered by a claim,M01 M05,"er) and 0.64 (Reeve) on legacy OCR, 0.95 and 0.98 on modern OCR, and 0.98"
 section 3: Describing: page error rate as an acceptance test,0.98,covered by a claim,M01 M05,"legacy OCR, 0.95 and 0.98 on modern OCR, and 0.98 for both on the expert t"
 section 3: Describing: page error rate as an acceptance test,0.34,covered by a claim,M02,"e-registered book, legacy to modern gained +0.34 [0.25, 0.46] and mode"
@@ -178,8 +177,14 @@ section 3: Describing: page error rate as an acceptance test,1,covered by a clai
 section 3: Describing: page error rate as an acceptance test,11,covered by a claim,M07 M09 N01,(1-\mathrm{CER})^L . With a mean length of 11 characters this predicts
 section 3: Describing: page error rate as an acceptance test,0.86,covered by a claim,N01,of 11 characters this predicts a survival of 0.86 to 0.92 for the four But
 section 3: Describing: page error rate as an acceptance test,0.92,covered by a claim,N01,aracters this predicts a survival of 0.86 to 0.92 for the four Butler vers
-section 3: Describing: page error rate as an acceptance test,0.85,covered by a claim,N01,"for the four Butler versions, and they keep 0.85 to 0.92. The shortfall o"
-section 3: Describing: page error rate as an acceptance test,0.92,covered by a claim,N01,"four Butler versions, and they keep 0.85 to 0.92. The shortfall on all me"
+section 3: Describing: page error rate as an acceptance test,0.85,covered by a claim,N01,"for the four Butler versions, and they keep 0.85 to 0.92. For these four,"
+section 3: Describing: page error rate as an acceptance test,0.92,covered by a claim,N01,"four Butler versions, and they keep 0.85 to 0.92. For these four, the sho"
+section 3: Describing: page error rate as an acceptance test,0.5%,covered by a claim,M09 N01 N02 O01 S02,median is not what implies it: at a uniform 0.5% an 11-character string s
+section 3: Describing: page error rate as an acceptance test,11,covered by a claim,M07 M09 N01,is not what implies it: at a uniform 0.5% an 11-character string survive
+section 3: Describing: page error rate as an acceptance test,0.95,covered by a claim,M01 N01 T02,1-character string survives with probability 0.95. The median hides the wo
+section 3: Describing: page error rate as an acceptance test,0.76%,covered by a claim,N02,"worst pages (the lowest mean of page CERs is 0.76%), and string length comp"
+section 3: Describing: page error rate as an acceptance test,1%,covered by a claim,M05 M09 N01 O01 O02 O03 P02,. The reference is not a general account: at 1% and 2% it expects more s
+section 3: Describing: page error rate as an acceptance test,2%,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,eference is not a general account: at 1% and 2% it expects more shortfal
 section 3: Describing: page error rate as an acceptance test,13,covered by a claim,D03 M09 N01,carry information. Taxon-name mentions fall 13 to 29 points below it fo
 section 3: Describing: page error rate as an acceptance test,29,covered by a claim,N01 N04 X02,information. Taxon-name mentions fall 13 to 29 points below it for thos
 section 3: Describing: page error rate as an acceptance test,11,covered by a claim,M07 M09 N01,ts below it for those four versions. And the 11 rejected versions that k
@@ -198,10 +203,10 @@ section 3: Describing: page error rate as an acceptance test,2%,covered by a cla
 section 3: Describing: page error rate as an acceptance test,45,covered by a claim,N03,"ll at 2% disappears, in all pages and in all 45 page subsets: it is \emp"
 section 3: Describing: page error rate as an acceptance test,18,covered by a claim,M09 N04 O07,"\ae{}us} read as \emph{Linnaeus}. In Butler, 18 of the 43 taxon-name men"
 section 3: Describing: page error rate as an acceptance test,43,covered by a claim,M09 N01 N04 O08,"ead as \emph{Linnaeus}. In Butler, 18 of the 43 taxon-name mentions (6 o"
-section 3: Describing: page error rate as an acceptance test,6,covered by a claim,D07 M09 N04 T01,"In Butler, 18 of the 43 taxon-name mentions (6 of 29 distinct names) ar"
-section 3: Describing: page error rate as an acceptance test,29,covered by a claim,N01 N04 X02,"tler, 18 of the 43 taxon-name mentions (6 of 29 distinct names) are prin"
-section 3: Describing: page error rate as an acceptance test,17,covered by a claim,M09 N04,"distinct names) are printed with a ligature, 17 of them five capitalised"
-section 3: Describing: page error rate as an acceptance test,65,covered by a claim,N04,headings repeated before each entry. Of the 65 taxon-name mentions that
+section 3: Describing: page error rate as an acceptance test,6,covered by a claim,D07 M09 N04 T01,"In Butler, 18 of the 43 taxon-name mentions (6 of 29 distinct names) ca"
+section 3: Describing: page error rate as an acceptance test,29,covered by a claim,N01 N04 X02,"tler, 18 of the 43 taxon-name mentions (6 of 29 distinct names) carry a"
+section 3: Describing: page error rate as an acceptance test,17,covered by a claim,M09 N04,s (6 of 29 distinct names) carry a ligature; 17 are repeats of five capi
+section 3: Describing: page error rate as an acceptance test,65,covered by a claim,N04,alised family and subfamily headings. Of the 65 taxon-name mentions that
 section 3: Describing: page error rate as an acceptance test,172,covered by a claim,N04,"ame mentions that the four versions lose (of 172), 51 are those headings;"
 section 3: Describing: page error rate as an acceptance test,51,covered by a claim,D02 D03 N04,"ntions that the four versions lose (of 172), 51 are those headings; 19 o"
 section 3: Describing: page error rate as an acceptance test,19,covered by a claim,N04,"rsions lose (of 172), 51 are those headings; 19 only spell out the ligat"
@@ -326,6 +331,6 @@ section 6: Discussion and limitations,0.008,covered by a claim,S01,ving that row
 section 6: Discussion and limitations,0.004,covered by a claim,O04 S01,er recall by at most 0.008 and F1 by at most 0.004. Without the two pages d
 section 6: Discussion and limitations,0.5%,covered by a claim,M09 N01 N02 O01 S02,"y effect of the discussion, no version under 0.5% CER keeps under 90% of a"
 section 6: Discussion and limitations,90%,covered by a claim,M07 M09 N01 N03 S02,"ssion, no version under 0.5% CER keeps under 90% of all mentions, five of"
-section 6: Discussion and limitations,90%,covered by a claim,M07 M09 N01 N03 S02,"0% of all mentions, five of eight keep under 90% of taxon-name mentions,"
-section 6: Discussion and limitations,27,covered by a claim,S02,"on-name mentions, and flagged-set errors are 27 of 87. We make no claim"
-section 6: Discussion and limitations,87,covered by a claim,S02,"e mentions, and flagged-set errors are 27 of 87. We make no claim about"
+section 6: Discussion and limitations,90%,covered by a claim,M07 M09 N01 N03 S02,"0% of all mentions, five of eight keep under 90% of taxon-name mentions ("
+section 6: Discussion and limitations,27,covered by a claim,S02,"igatures folded), and flagged-set errors are 27 of 87. We make no claim"
+section 6: Discussion and limitations,87,covered by a claim,S02,"es folded), and flagged-set errors are 27 of 87. We make no claim about"

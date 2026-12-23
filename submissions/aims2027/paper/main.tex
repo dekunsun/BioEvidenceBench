@@ -30,20 +30,22 @@ California Academy of Sciences, Scientific Computing (Research Collaborator)\\
 \maketitle
 
 \begin{abstract}
-A 0.5\% character-error threshold rejected 11 of the 12 OCR systems that kept at least 90\% of annotated mentions
-on seven test pages of a 1907 bird book (Butler), and three of the four it accepted kept fewer. A pre-registered
-agreement flag between two language models covered 130 of 131 and 211 of 213 legacy-OCR records in two books,
-so the 50 and 75 errors inside it were simply the base error rate. A 0.6B model trained with a verifiable reward
-(GRPO) matched the pass rate of copying its input while repairing almost nothing.
+On seven pages of a 1907 bird book (Butler), a 0.5\% median character-error threshold rejected 11 of the 12 OCR
+systems that kept at least 90\% of annotated mentions exactly; three of the four it accepted
+kept fewer, a count that depends on pages and matching. A pre-registered two-model agreement flag accepted 130
+of 131 and 211 of 213 legacy-OCR records in two books, so its 50 and 75 errors were nearly all the errors there
+were. A 0.6B model trained with a verifiable reward (GRPO) matched the pass rate of copying its input while
+repairing almost nothing.
 When does a metric that guides development also justify a decision? We audit this distinction between
 \emph{compasses} and \emph{certificates} at three stages of BioEvidenceBench, a pipeline that turns scanned
-biodiversity books into records. For page character error rate (CER) over 24 OCR versions (exploratory), the
-compass was weak to moderate, and the certificate failed because a per-character rate was read as a per-record
-guarantee: a uniform-error reference reproduces the shortfall. The criterion we checked it against, exact
-survival of gold mentions, was a proxy too: the set of passing systems ranged from none to eleven
-across page subsets, most lost names were ligatured headings, and in the second book (Reeve, 1849) every
-shortfall vanished once one ligature was normalised. A look-up in modern OCR removed nearly all the errors that a second model removed. The extraction and verification studies cover 16 test pages
-in two books, reported separately; the threshold analyses are exploratory and need independent replication.
+biodiversity books into records. Over 24 OCR versions, page character error rate (CER) was a weak to moderate
+compass; as a certificate it failed because a median hides the worst pages and string length compounds their
+errors, as a uniform-error reference shows for the four accepted systems. The criterion itself, exact survival
+of gold mentions, was a proxy too: the set of passing systems ranged from none to eleven across page subsets,
+most lost taxon-name mentions were five repeated headings with a ligature, and in the second book (Reeve, 1849)
+every shortfall vanished once one ligature was normalised. A look-up in modern OCR removed nearly all the errors
+that a second model removed. All threshold analyses are exploratory, on 16 test pages in two books reported
+separately.
 \end{abstract}
 
 \section{Introduction}
@@ -112,11 +114,11 @@ verification with a deterministic look-up baseline (\S\ref{sec:decision}).
 Role of the metric & Target and decision & Proxy reading & Threat to validity & Criterion check and simple baseline \\
 \midrule
 \emph{Describing} (\S\ref{sec:measure}) & Names intact enough to enter a database; accept an OCR system
-& Page-level character error rate & A page average hides errors concentrated on rare strings
-& Gold mentions on test pages; survival of sampled gold mentions \\
-\emph{Deciding} (\S\ref{sec:decision}) & Record is correct; skip or order human review
-& Agreement of two models; error-risk ranking & Both models read the same damaged text; ranking ignores the goal
-& Gold outcome per record; look-up in a better OCR text, target-field-first order \\
+& Page-level character error rate & A per-character average is read as a per-record guarantee
+& Gold mentions on test pages; a uniform-error reference; the criterion itself varied \\
+\emph{Deciding} (\S\ref{sec:decision}) & Record is correct; skip human review
+& Agreement of two models & Both models read the same damaged text
+& Gold outcome per record; look-up in a better OCR text \\
 \emph{Optimising} (\S\ref{sec:optim}) & Damaged text repaired without breaking correct words
 & Verifiable line reward; pass@1 & Copying is never penalised; scorer tokenisation
 & Locked test, probes and blind human review; copy-the-input and supervised fine-tuning \\
@@ -175,9 +177,10 @@ keep 90\%.
 
 A uniform-error reference shows why. If errors fell independently at each page's CER, a mention of $L$
 characters would survive with probability $(1-\mathrm{CER})^L$. With a mean length of 11 characters this
-predicts a survival of 0.86 to 0.92 for the four Butler versions, and they keep 0.85 to 0.92. The shortfall
-on all mentions is what the error rate already implies: a per-character rate was being read as a per-record
-guarantee. Two departures from the reference carry information. Taxon-name mentions fall 13 to 29 points
+predicts a survival of 0.86 to 0.92 for the four Butler versions, and they keep 0.85 to 0.92. For these four, the shortfall on all mentions is what the page error rates already imply. The median is not what
+implies it: at a uniform 0.5\% an 11-character string survives with probability 0.95. The median hides the worst
+pages (the lowest mean of page CERs is 0.76\%), and string length compounds their errors. The reference is not
+a general account: at 1\% and 2\% it expects more shortfalls than occur (Table~\ref{tab:threshold}). Two departures from the reference carry information. Taxon-name mentions fall 13 to 29 points
 below it for those four versions. And the 11 rejected versions that keep 90\% sit 2 to 24 points above it:
 their errors lie outside the mentions.
 
@@ -200,8 +203,8 @@ Reeve & $<2\%$ & 12 & 4 (0) & 12 & 0 (0) & 0 & 5 of 13 (6 of 18) \\
 \caption{\expl{} Threshold acceptance audit over 24 OCR versions per book, all test pages, exact matching; in
 brackets, the count with the ligatures \ae{} and \oe{} spelled out before matching. ``All mentions'' are
 primary gold mentions (137 in Butler, 213 in Reeve); ``taxon names'' are taxon-name mentions (43 and 74),
-a different denominator; 18 Butler and 17 Reeve mentions are printed with a ligature. ``Reference'': passing
-versions for which the uniform-error reference also expects under 90\% of all mentions.}
+a different denominator; 18 Butler and 17 Reeve mentions are printed with a ligature. ``Reference'': passing versions for which the uniform-error reference expects under 90\% of all mentions, whether or
+not they fall short.}
 \label{tab:threshold}
 \end{table}
 
@@ -213,8 +216,8 @@ of page CERs no version is under 0.5\% at all (lowest 0.76\%). ``Four systems un
 median over these seven pages. The false rejections are stable: at least half of the adequate versions are
 rejected in 62 of the 63 subsets. \emph{Matching.} With the two ligatures spelled out, Reeve's shortfall at
 2\% disappears, in all pages and in all 45 page subsets: it is \emph{Linn\ae{}us} read as \emph{Linnaeus}.
-In Butler, 18 of the 43 taxon-name mentions (6 of 29 distinct names) are printed with a ligature, 17 of
-them five capitalised family and subfamily headings repeated before each entry. Of the 65 taxon-name
+In Butler, 18 of the 43 taxon-name mentions (6 of 29 distinct names) carry a ligature; 17 are repeats of five
+capitalised family and subfamily headings. Of the 65 taxon-name
 mentions that the four versions lose (of 172), 51 are those headings; 19 only spell out the ligature,
 four swap \ae{} and \oe{}, and 42 change letters (\textsc{sylviin\ae{}} read as \textsc{sylvinae}). Per
 version, 4 to 8 of the 29 distinct names have no intact mention. On the 119 mentions without a ligature the
@@ -264,10 +267,8 @@ referred record was a value-level error. Dashed: the same number of reviews rout
 \end{figure}
 
 \paragraph{Where the second reading comes from \expl{}.} We kept the primary extraction fixed and required
-the same value from a second reading (Figure~\ref{fig:cross}). One caution comes first. The scorer compares a
-value with the expert text and each check compares it with another text, so where that text is close to
-the expert text the check is a noisy copy of the scorer; modern OCR also improves the input, so this is
-not a test of statistical independence. With that said: a second model reading the same legacy OCR left 46
+the same value from a second reading (Figure~\ref{fig:cross}). One caution comes first. Scorer and check both match the value against a text. Where the check's text is close to the
+expert text, the check nearly repeats the scorer; modern OCR is also better input, so independence is not tested. With that said: a second model reading the same legacy OCR left 46
 and 75 errors in the accepted set, and reading modern OCR left 2 and 14, a change of $-34.1$ points
 $[-47.5, -22.4]$ in Butler and $-26.2$ $[-35.9, -17.1]$ in Reeve, with 49 and 63 records referred, all of
 them value errors. A look-up of the value in the modern OCR text of the page, with no second model, left 5
@@ -332,7 +333,7 @@ not run.
 \toprule
 Proxy & As a compass (orders options) & As a certificate (justifies a level or a decision) \\
 \midrule
-Median page CER & Weak in Butler, moderate in Reeve; depends on how pages are aggregated & Errs both ways at 0.5\%; the shortfall is what a per-character rate implies for 11-character strings \\
+Median page CER & Weak in Butler, moderate but unstable in Reeve; depends on how pages are aggregated & Errs both ways at 0.5\%; a median hides the worst pages, and string length compounds their errors \\
 Exact mention survival & Orders systems almost exactly, largely by construction & A 90\% level moves with the pages sampled, ligature folding and noise in the reference \\
 Two-model agreement flag & Not tested & Did not discriminate: its error rate is the base rate \\
 Verifiable reward, pass@1 & Failed: pass@1 rose while repair did not & Equal to copying the input \\
@@ -345,14 +346,14 @@ Verifiable reward, pass@1 & Failed: pass@1 rose while repair did not & Equal to 
 \paragraph{What the audits share.} They do not show one pattern of a good compass that fails as a
 certificate (Table~\ref{tab:summary}): CER was a middling compass, agreement was never tested as one, and the
 reward failed as both. What they share is narrower. In each case the reading was computed on something other
-than what the decision depends on (characters instead of strings; a second reading of the same damaged
+than what the decision depends on (a median of character rates instead of strings; a second reading of the same damaged
 text; lines passed instead of words repaired), and a cheap check exposed it: a uniform-error reference and
 a sample of gold mentions, a look-up in another representation, a copy baseline with a small blind review.
 The criterion needed the same treatment as the proxy it was meant to check, which is the argument that
 validity belongs to a use of a measurement, not to the measurement \citep{cronbach1955,salaudeen2025}.
 
 \paragraph{Practical reading.} Before a proxy is used as a certificate, (i) state the decision and the
-quantity it depends on, convert the proxy to that scale (a character rate to a string survival), and check
+quantity it depends on, convert the proxy to that scale (page error rates to a string survival), and check
 it on a labelled sample of the same material; (ii) ask whether the checker shares its input or its scoring
 rule with the thing checked, and try a deterministic baseline before adding a model; (iii) put the
 do-nothing baseline next to any reward-derived metric and have a person read high-scoring outputs; (iv) vary
@@ -371,16 +372,15 @@ pages. (4) The cross-representation check changes input quality as well as repre
 to a string-matching scorer. (5) The training study used one 0.6B model, one reward family and two seeds.
 (6) The books are public and may be in the models' training data; a memorisation probe (no restoration of
 29 fluent name substitutions) is limited evidence against verbatim recall. (7) Several AI assistants were
-used throughout. A coding assistant from one of the evaluated model families wrote the pipeline, analyses
-and figures, drafted text, read the test labels to score them, and recommended resolutions for disputed
+used throughout. An assistant from one of the evaluated model families wrote most of the pipeline, analyses and figures, drafted
+text, read the test labels to score them, and recommended resolutions for disputed
 test labels (their wording was not kept); an assistant from another provider criticised the design,
-proposed three of the analyses, reviewed drafts and recomputed one check. The author decided each question
-and is responsible for the labels and the claims. By the labelling records, gold labels were made by the
+proposed three of the analyses, reviewed drafts and recomputed one check. The author is responsible for the labels, the decisions and the claims. By the labelling records, gold labels were made by the
 author, not created or pre-filled by an assistant; one test row was added after the author discussed a page
 with an AI assistant, and some details of AI use during labelling are not recorded. (8) Removing that row
 moves Butler recall by at most 0.008 and F1 by at most 0.004. Without the two pages discussed with the assistant,
 which confounds page composition with any effect of the discussion, no version under 0.5\% CER keeps under
-90\% of all mentions, five of eight keep under 90\% of taxon-name mentions, and flagged-set errors are 27 of
+90\% of all mentions, five of eight keep under 90\% of taxon-name mentions (four with ligatures folded), and flagged-set errors are 27 of
 87. We make no claim about other languages, layouts or handwriting, or about developer and evaluator
 incentives \citep{truong2026strategic}.
 
