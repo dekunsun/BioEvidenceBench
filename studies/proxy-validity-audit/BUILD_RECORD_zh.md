@@ -19,7 +19,7 @@
 1. **快照。** 标签 `deep-matters-2026`（`2ccad6f`）和 `pre-aims-2027`（`c10bf94`）分别标记 Deep Matters 2026
    展示时的仓库和本研究开始前的仓库。它们是历史标记，不是研究冻结。
 2. **分支** `study/proxy-validity-audit`，从 `c10bf94` 切出。`main` 没有改动。
-3. **先记偏差日志。** 每项新分析都先写进 `DEVIATIONS.md` 再运行（四条记录，日期 2026-12-22）。
+3. **先记偏差日志。** 每项新分析都先写进 `DEVIATIONS.md` 再运行（三条记录，日期 2026-12-22）。
 4. **模块 A**（`scripts/ocr_ladder_intervals.py`）：24 个 OCR 版本的逐页计数，与仓库原表核对一致；
    按页自助法区间；逐页删除；CER 阈值验收。
 5. **模块 B**（`scripts/cross_representation.py`）：按第二次读数的来源统计接受集合内的错误；

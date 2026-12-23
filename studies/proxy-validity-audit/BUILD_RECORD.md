@@ -22,7 +22,7 @@ author supplied (called V3 and V3.1 below). Chinese version: [BUILD_RECORD_zh.md
    not research freezes.
 2. **Branch** `study/proxy-validity-audit`, started from `c10bf94`. `main` is untouched.
 3. **Deviation entries first.** Each new analysis was written into `DEVIATIONS.md` before it was run
-   (four entries dated 2026-12-22).
+   (three entries dated 2026-12-22).
 4. **Module A** (`scripts/ocr_ladder_intervals.py`): per-page value counts for 24 OCR versions, checked
    against the committed table; page-bootstrap intervals; leave-one-page-out; CER threshold audit.
 5. **Module B** (`scripts/cross_representation.py`): accepted-set errors by source of the second
