@@ -6,11 +6,11 @@
 
 **Dekun Sun** · University of Pennsylvania · [ai4s.fyi](https://ai4s.fyi)
 
-*开放研究试点 · 2026 年 11 月 · 预印本撰写中，尚未经过同行评审*
+*开放研究试点 · 2026 年 11 月 · 公开技术报告，尚未经过同行评审*
 
 [![Freeze verified & tests](https://github.com/dekunsun/BioEvidenceBench/actions/workflows/ci.yml/badge.svg)](https://github.com/dekunsun/BioEvidenceBench/actions/workflows/ci.yml)
 
-[**English**](README.md) · [**决策备忘录**](docs/product.md#中文版) · [**研究预印本**](https://dekunsun.github.io/BioEvidenceBench/docs/preprint/preprint.html) · [**RL 技术报告**](https://dekunsun.github.io/BioEvidenceBench/docs/rl_report/rl_report.html) · [**完整结果**](docs/results.md) · [**经验教训**](docs/lessons_learned.md) · [**如何复现**](#如何复现实验) · [**Poster**](poster/preview.png)
+[**English**](README.md) · [**决策备忘录**](docs/product.md#中文版) · [**技术报告**](https://dekunsun.github.io/BioEvidenceBench/docs/preprint/preprint.html) · [**RL 技术报告**](https://dekunsun.github.io/BioEvidenceBench/docs/rl_report/rl_report.html) · [**完整结果**](docs/results.md) · [**经验教训**](docs/lessons_learned.md) · [**如何复现**](#如何复现实验) · [**Poster**](poster/preview.png)
 
 </div>
 
@@ -310,7 +310,7 @@ python src/level3_score.py verify
 
 | 资料 | 内容 |
 | --- | --- |
-| **[研究预印本](https://dekunsun.github.io/BioEvidenceBench/docs/preprint/preprint.html)** · [PDF](docs/preprint/preprint.pdf) · [Markdown](docs/preprint.md) | 研究问题、方法、统计、局限和参考文献。 |
+| **[技术报告](https://dekunsun.github.io/BioEvidenceBench/docs/preprint/preprint.html)** · [PDF](docs/preprint/preprint.pdf) · [Markdown](docs/preprint.md) | 研究问题、方法、统计、局限和参考文献。 |
 | **[完整结果](docs/results.md)** · [运行设置](docs/eval_settings.md) | 所有预注册与探索性结果、区间和来源。 |
 | **[标注指南](ANNOTATION_GUIDE.md)** · [金标准](gold/) | 标注边界、修正记录与人工参考数据。 |
 | **[预注册](PREREGISTRATION.md)** · [冻结文件](FREEZE.json) · [变更](DEVIATIONS.md) | 测试前决定了什么、测试后又做了什么。 |

@@ -6,11 +6,11 @@
 
 **Dekun Sun** · University of Pennsylvania · [ai4s.fyi](https://ai4s.fyi)
 
-*Open research pilot · November 2026 · Preprint in progress, not peer reviewed*
+*Open research pilot · November 2026 · Public technical report, not peer reviewed*
 
 [![Freeze verified & tests](https://github.com/dekunsun/BioEvidenceBench/actions/workflows/ci.yml/badge.svg)](https://github.com/dekunsun/BioEvidenceBench/actions/workflows/ci.yml)
 
-[**Decision memo**](docs/product.md) · [**Preprint**](https://dekunsun.github.io/BioEvidenceBench/docs/preprint/preprint.html) · [**RL technical report**](https://dekunsun.github.io/BioEvidenceBench/docs/rl_report/rl_report.html) · [**Full results**](docs/results.md) · [**Lessons learned**](docs/lessons_learned.md) · [**Reproduce**](#reproduce-the-evaluation) · [**Poster**](poster/preview.png) · [**中文版**](README_zh.md)
+[**Decision memo**](docs/product.md) · [**Technical report**](https://dekunsun.github.io/BioEvidenceBench/docs/preprint/preprint.html) · [**RL technical report**](https://dekunsun.github.io/BioEvidenceBench/docs/rl_report/rl_report.html) · [**Full results**](docs/results.md) · [**Lessons learned**](docs/lessons_learned.md) · [**Reproduce**](#reproduce-the-evaluation) · [**Poster**](poster/preview.png) · [**中文版**](README_zh.md)
 
 </div>
 
@@ -310,7 +310,7 @@ For **new LLM calls**, see [`src/run_extraction.py`](src/run_extraction.py) and 
 
 | Resource | Contents |
 | --- | --- |
-| **[Preprint](https://dekunsun.github.io/BioEvidenceBench/docs/preprint/preprint.html)** · [PDF](docs/preprint/preprint.pdf) · [Markdown](docs/preprint.md) | Research questions, methods, statistics, limitations and references. |
+| **[Technical report](https://dekunsun.github.io/BioEvidenceBench/docs/preprint/preprint.html)** · [PDF](docs/preprint/preprint.pdf) · [Markdown](docs/preprint.md) | Research questions, methods, statistics, limitations and references. |
 | **[Results](docs/results.md)** · [Run settings](docs/eval_settings.md) | Full pre-registered and exploratory scores, intervals and provenance. |
 | **[Annotation guide](ANNOTATION_GUIDE.md)** · [Gold labels](gold/) | Label definitions, corrections and human reference data. |
 | **[Pre-registration](PREREGISTRATION.md)** · [Freeze](FREEZE.json) · [Deviations](DEVIATIONS.md) | What was decided in advance and what changed after testing. |

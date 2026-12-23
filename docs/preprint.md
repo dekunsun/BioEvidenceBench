@@ -2,7 +2,7 @@
 
 **Dekun Sun** · University of Pennsylvania
 
-*Preprint, work in progress, November 2026. Not peer reviewed. Code, data and every run record:
+*Public technical report, work in progress, November 2026. Not peer reviewed and not posted to a preprint server. Code, data and every run record:
 [github.com/dekunsun/BioEvidenceBench](https://github.com/dekunsun/BioEvidenceBench). Results marked
 **[pre-registered]** come from a run frozen before the test pages were processed; results marked
 **[exploratory]** were designed after the test outputs were unsealed and are logged as deviations.*

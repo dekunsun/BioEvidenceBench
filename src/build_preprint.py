@@ -99,7 +99,7 @@ def main(target: str = "preprint") -> None:
   <h1>{head}</h1>{sub}
   <p class="authors">Dekun Sun</p>
   <p class="affil">University of Pennsylvania · <a href="https://ai4s.fyi">ai4s.fyi</a></p>
-  <p class="date">November 2026 · preprint draft, work in progress, not peer reviewed · <a href="{REPO}">github.com/dekunsun/BioEvidenceBench</a> · <a href="{name}.pdf">PDF</a></p>
+  <p class="date">November 2026 · public technical report, work in progress, not peer reviewed · <a href="{REPO}">github.com/dekunsun/BioEvidenceBench</a> · <a href="{name}.pdf">PDF</a></p>
   <p class="date">{cfg["note"]}</p>
 </header>
 
