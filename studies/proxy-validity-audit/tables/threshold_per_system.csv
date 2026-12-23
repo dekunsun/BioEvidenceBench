@@ -1,0 +1,73 @@
+book,pages_used,n_pages,ocr,median_page_cer,passes_0.5%,passes_1%,passes_2%,primary_mentions,primary_kept_exact,primary_kept_folded,primary_rate_exact,primary_rate_folded,keeps_90%_of_primary_exact,taxon_mentions,taxon_kept_exact,taxon_kept_folded,taxon_rate_exact,taxon_rate_folded,value_f1
+Butler,all pages,7,unlimited-ocr2,0.0043,True,True,True,137,126,126,0.9197,0.9197,True,43,33,33,0.7674,0.7674,0.893
+Butler,all pages,7,qianfan-ocr,0.0045,True,True,True,137,119,122,0.8686,0.8905,False,43,26,29,0.6047,0.6744,0.8248
+Butler,all pages,7,unlimited-ocr,0.0045,True,True,True,137,118,124,0.8613,0.9051,False,43,25,31,0.5814,0.7209,0.8248
+Butler,all pages,7,ovis-ocr2,0.0048,True,True,True,137,117,127,0.854,0.927,False,43,23,33,0.5349,0.7674,0.8248
+Butler,all pages,7,ovis-ocr3,0.0052,False,True,True,137,127,127,0.927,0.927,True,43,34,34,0.7907,0.7907,0.8986
+Butler,all pages,7,mistral-ocr (OpenRouter),0.0052,False,True,True,137,136,136,0.9927,0.9927,True,43,42,42,0.9767,0.9767,0.9527
+Butler,all pages,7,lighton-ocr3-0.8b,0.0053,False,True,True,137,132,132,0.9635,0.9635,True,43,39,39,0.907,0.907,0.9382
+Butler,all pages,7,paddleocr-vl-16,0.0053,False,True,True,137,117,117,0.854,0.854,False,43,25,25,0.5814,0.5814,0.8364
+Butler,all pages,7,nemotron-parse-35,0.0059,False,True,True,137,123,123,0.8978,0.8978,False,43,29,29,0.6744,0.6744,0.8655
+Butler,all pages,7,lighton-ocr2,0.0092,False,True,True,137,129,129,0.9416,0.9416,True,43,35,35,0.814,0.814,0.9304
+Butler,all pages,7,smoldocling,0.0108,False,False,True,137,104,110,0.7591,0.8029,False,43,19,25,0.4419,0.5814,0.7345
+Butler,all pages,7,kraken-ppocrv6,0.0108,False,False,True,137,135,135,0.9854,0.9854,True,43,41,41,0.9535,0.9535,0.9458
+Butler,all pages,7,qwen35-9b,0.0126,False,False,True,137,134,134,0.9781,0.9781,True,43,42,42,0.9767,0.9767,0.96
+Butler,all pages,7,tesseract,0.0129,False,False,True,137,96,96,0.7007,0.7007,False,43,11,11,0.2558,0.2558,0.6812
+Butler,all pages,7,lighton-ocr3-4b,0.0176,False,False,True,137,133,133,0.9708,0.9708,True,43,40,40,0.9302,0.9302,0.9451
+Butler,all pages,7,falcon-ocr,0.0189,False,False,True,137,125,125,0.9124,0.9124,True,43,32,32,0.7442,0.7442,0.8623
+Butler,all pages,7,olmocr2,0.0192,False,False,True,137,132,132,0.9635,0.9635,True,43,40,40,0.9302,0.9302,0.9527
+Butler,all pages,7,dots-mocr,0.0195,False,False,True,137,132,132,0.9635,0.9635,True,43,39,39,0.907,0.907,0.9524
+Butler,all pages,7,minicpm-ocr,0.0202,False,False,False,137,120,132,0.8759,0.9635,False,43,28,40,0.6512,0.9302,0.8456
+Butler,all pages,7,dots-ocr,0.0231,False,False,False,137,129,129,0.9416,0.9416,True,43,36,36,0.8372,0.8372,0.9446
+Butler,all pages,7,glm-ocr,0.0252,False,False,False,137,117,123,0.854,0.8978,False,43,24,30,0.5581,0.6977,0.8806
+Butler,all pages,7,deepseek-ocr,0.038,False,False,False,137,113,113,0.8248,0.8248,False,43,22,22,0.5116,0.5116,0.8029
+Butler,all pages,7,deepseek-ocr2,0.0416,False,False,False,137,110,118,0.8029,0.8613,False,43,18,26,0.4186,0.6047,0.7709
+Butler,all pages,7,legacy (BHL),0.0474,False,False,False,137,84,84,0.6131,0.6131,False,43,8,8,0.186,0.186,0.597
+Butler,without 8992643 8992644,5,nemotron-parse-35,0.0035,True,True,True,89,87,87,0.9775,0.9775,True,25,23,23,0.92,0.92,0.9551
+Butler,without 8992643 8992644,5,mistral-ocr (OpenRouter),0.0037,True,True,True,89,88,88,0.9888,0.9888,True,25,24,24,0.96,0.96,0.9721
+Butler,without 8992643 8992644,5,unlimited-ocr,0.0037,True,True,True,89,81,81,0.9101,0.9101,True,25,18,18,0.72,0.72,0.8989
+Butler,without 8992643 8992644,5,ovis-ocr2,0.0042,True,True,True,89,82,86,0.9213,0.9663,True,25,18,22,0.72,0.88,0.9101
+Butler,without 8992643 8992644,5,unlimited-ocr2,0.0042,True,True,True,89,84,84,0.9438,0.9438,True,25,21,21,0.84,0.84,0.9371
+Butler,without 8992643 8992644,5,ovis-ocr3,0.0043,True,True,True,89,82,82,0.9213,0.9213,True,25,19,19,0.76,0.76,0.9162
+Butler,without 8992643 8992644,5,qianfan-ocr,0.0043,True,True,True,89,83,86,0.9326,0.9663,True,25,20,23,0.8,0.92,0.9101
+Butler,without 8992643 8992644,5,kraken-ppocrv6,0.0049,True,True,True,89,88,88,0.9888,0.9888,True,25,24,24,0.96,0.96,0.9721
+Butler,without 8992643 8992644,5,lighton-ocr3-0.8b,0.0052,False,True,True,89,85,85,0.9551,0.9551,True,25,22,22,0.88,0.88,0.9438
+Butler,without 8992643 8992644,5,lighton-ocr2,0.0053,False,True,True,89,88,88,0.9888,0.9888,True,25,24,24,0.96,0.96,0.9775
+Butler,without 8992643 8992644,5,paddleocr-vl-16,0.0053,False,True,True,89,81,81,0.9101,0.9101,True,25,19,19,0.76,0.76,0.9101
+Butler,without 8992643 8992644,5,falcon-ocr,0.0059,False,True,True,89,84,84,0.9438,0.9438,True,25,21,21,0.84,0.84,0.9111
+Butler,without 8992643 8992644,5,smoldocling,0.0097,False,True,True,89,75,75,0.8427,0.8427,False,25,14,14,0.56,0.56,0.8315
+Butler,without 8992643 8992644,5,tesseract,0.0123,False,False,True,89,67,67,0.7528,0.7528,False,25,6,6,0.24,0.24,0.7486
+Butler,without 8992643 8992644,5,qwen35-9b,0.0126,False,False,True,89,86,86,0.9663,0.9663,True,25,24,24,0.96,0.96,0.9663
+Butler,without 8992643 8992644,5,minicpm-ocr,0.0166,False,False,True,89,82,85,0.9213,0.9551,True,25,20,23,0.8,0.92,0.9153
+Butler,without 8992643 8992644,5,olmocr2,0.0176,False,False,True,89,85,85,0.9551,0.9551,True,25,23,23,0.92,0.92,0.9663
+Butler,without 8992643 8992644,5,lighton-ocr3-4b,0.0176,False,False,True,89,86,86,0.9663,0.9663,True,25,23,23,0.92,0.92,0.9545
+Butler,without 8992643 8992644,5,dots-mocr,0.0185,False,False,True,89,84,84,0.9438,0.9438,True,25,21,21,0.84,0.84,0.9718
+Butler,without 8992643 8992644,5,glm-ocr,0.0185,False,False,True,89,81,84,0.9101,0.9438,True,25,18,21,0.72,0.84,0.9379
+Butler,without 8992643 8992644,5,dots-ocr,0.0188,False,False,True,89,81,81,0.9101,0.9101,True,25,18,18,0.72,0.72,0.9425
+Butler,without 8992643 8992644,5,deepseek-ocr2,0.0334,False,False,False,89,76,81,0.8539,0.9101,False,25,14,19,0.56,0.76,0.8427
+Butler,without 8992643 8992644,5,legacy (BHL),0.0369,False,False,False,89,62,62,0.6966,0.6966,False,25,8,8,0.32,0.32,0.6818
+Butler,without 8992643 8992644,5,deepseek-ocr,0.038,False,False,False,89,77,77,0.8652,0.8652,False,25,16,16,0.64,0.64,0.8701
+Reeve,all pages,9,dots-ocr,0.0117,False,False,True,213,212,212,0.9953,0.9953,True,74,73,73,0.9865,0.9865,0.9813
+Reeve,all pages,9,unlimited-ocr,0.0122,False,False,True,213,195,204,0.9155,0.9577,True,74,68,68,0.9189,0.9189,0.9019
+Reeve,all pages,9,unlimited-ocr2,0.0125,False,False,True,213,200,208,0.939,0.9765,True,74,69,69,0.9324,0.9324,0.9274
+Reeve,all pages,9,dots-mocr,0.0126,False,False,True,213,211,211,0.9906,0.9906,True,74,72,72,0.973,0.973,0.9766
+Reeve,all pages,9,lighton-ocr2,0.0128,False,False,True,213,181,197,0.8498,0.9249,False,74,71,71,0.9595,0.9595,0.8364
+Reeve,all pages,9,lighton-ocr3-4b,0.013,False,False,True,213,187,203,0.8779,0.9531,False,74,67,67,0.9054,0.9054,0.8645
+Reeve,all pages,9,mistral-ocr (OpenRouter),0.0147,False,False,True,213,198,206,0.9296,0.9671,True,74,69,69,0.9324,0.9324,0.9159
+Reeve,all pages,9,nemotron-parse-35,0.0149,False,False,True,213,186,202,0.8732,0.9484,False,74,70,70,0.9459,0.9459,0.8618
+Reeve,all pages,9,ovis-ocr3,0.0164,False,False,True,213,195,211,0.9155,0.9906,True,74,72,72,0.973,0.973,0.9014
+Reeve,all pages,9,ovis-ocr2,0.0167,False,False,True,213,196,212,0.9202,0.9953,True,74,73,73,0.9865,0.9865,0.9087
+Reeve,all pages,9,qianfan-ocr,0.0181,False,False,True,213,188,204,0.8826,0.9577,False,74,69,69,0.9324,0.9324,0.8645
+Reeve,all pages,9,falcon-ocr,0.019,False,False,True,213,200,201,0.939,0.9437,True,74,70,70,0.9459,0.9459,0.9178
+Reeve,all pages,9,glm-ocr,0.0215,False,False,False,213,209,209,0.9812,0.9812,True,74,71,71,0.9595,0.9595,0.9671
+Reeve,all pages,9,kraken-ppocrv6,0.0217,False,False,False,213,206,206,0.9671,0.9671,True,74,67,67,0.9054,0.9054,0.9486
+Reeve,all pages,9,lighton-ocr3-0.8b,0.0219,False,False,False,213,195,211,0.9155,0.9906,True,74,73,73,0.9865,0.9865,0.9019
+Reeve,all pages,9,minicpm-ocr,0.022,False,False,False,213,210,210,0.9859,0.9859,True,74,72,72,0.973,0.973,0.972
+Reeve,all pages,9,qwen35-9b,0.0243,False,False,False,213,194,199,0.9108,0.9343,True,74,64,64,0.8649,0.8649,0.8972
+Reeve,all pages,9,paddleocr-vl-16,0.0256,False,False,False,213,167,182,0.784,0.8545,False,74,63,63,0.8514,0.8514,0.7728
+Reeve,all pages,9,olmocr2,0.0272,False,False,False,213,188,199,0.8826,0.9343,False,74,66,66,0.8919,0.8919,0.8692
+Reeve,all pages,9,deepseek-ocr,0.0315,False,False,False,213,178,191,0.8357,0.8967,False,74,63,63,0.8514,0.8514,0.8224
+Reeve,all pages,9,deepseek-ocr2,0.0329,False,False,False,213,175,188,0.8216,0.8826,False,74,58,58,0.7838,0.7838,0.8084
+Reeve,all pages,9,tesseract,0.036,False,False,False,213,145,145,0.6808,0.6808,False,74,39,39,0.527,0.527,0.6667
+Reeve,all pages,9,smoldocling,0.0518,False,False,False,213,127,138,0.5962,0.6479,False,74,38,38,0.5135,0.5135,0.625
+Reeve,all pages,9,legacy (BHL),0.0857,False,False,False,213,140,141,0.6573,0.662,False,74,39,39,0.527,0.527,0.6385

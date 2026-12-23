@@ -1,0 +1,64 @@
+book,threshold,pages_left_out,subsets,statement,text,holds,does_not_hold,not_applicable
+Butler,0.005,0,1,K1,a passing version keeps under 90% of primary mentions (exact),1,0,0
+Butler,0.005,0,1,K1f,a passing version keeps under 90% of primary mentions (ligatures folded),1,0,0
+Butler,0.005,0,1,K2,a passing version keeps under 90% of taxon-name mentions (exact),1,0,0
+Butler,0.005,0,1,K2f,a passing version keeps under 90% of taxon-name mentions (ligatures folded),1,0,0
+Butler,0.005,0,1,K3,the threshold rejects at least half of the versions that keep 90% of primary mentions,1,0,0
+Butler,0.005,0,1,K4,F1 tracks mention survival (exact) more closely than page CER,1,0,0
+Butler,0.005,0,1,K4f,F1 tracks mention survival (ligatures folded) more closely than page CER,1,0,0
+Butler,0.005,0,1,K5,more than a third of flagged legacy-OCR records are wrong,1,0,0
+Butler,0.005,0,1,K6,modern OCR gains at least 0.10 F1 over legacy OCR,1,0,0
+Butler,0.005,1,7,K1,a passing version keeps under 90% of primary mentions (exact),3,1,3
+Butler,0.005,1,7,K1f,a passing version keeps under 90% of primary mentions (ligatures folded),2,2,3
+Butler,0.005,1,7,K2,a passing version keeps under 90% of taxon-name mentions (exact),4,0,3
+Butler,0.005,1,7,K2f,a passing version keeps under 90% of taxon-name mentions (ligatures folded),4,0,3
+Butler,0.005,1,7,K3,the threshold rejects at least half of the versions that keep 90% of primary mentions,7,0,0
+Butler,0.005,1,7,K4,F1 tracks mention survival (exact) more closely than page CER,7,0,0
+Butler,0.005,1,7,K4f,F1 tracks mention survival (ligatures folded) more closely than page CER,7,0,0
+Butler,0.005,1,7,K5,more than a third of flagged legacy-OCR records are wrong,7,0,0
+Butler,0.005,1,7,K6,modern OCR gains at least 0.10 F1 over legacy OCR,7,0,0
+Butler,0.005,2,21,K1,a passing version keeps under 90% of primary mentions (exact),13,3,5
+Butler,0.005,2,21,K1f,a passing version keeps under 90% of primary mentions (ligatures folded),12,4,5
+Butler,0.005,2,21,K2,a passing version keeps under 90% of taxon-name mentions (exact),15,1,5
+Butler,0.005,2,21,K2f,a passing version keeps under 90% of taxon-name mentions (ligatures folded),15,1,5
+Butler,0.005,2,21,K3,the threshold rejects at least half of the versions that keep 90% of primary mentions,21,0,0
+Butler,0.005,2,21,K4,F1 tracks mention survival (exact) more closely than page CER,21,0,0
+Butler,0.005,2,21,K4f,F1 tracks mention survival (ligatures folded) more closely than page CER,21,0,0
+Butler,0.005,2,21,K5,more than a third of flagged legacy-OCR records are wrong,16,5,0
+Butler,0.005,2,21,K6,modern OCR gains at least 0.10 F1 over legacy OCR,21,0,0
+Butler,0.005,3,35,K1,a passing version keeps under 90% of primary mentions (exact),9,11,15
+Butler,0.005,3,35,K1f,a passing version keeps under 90% of primary mentions (ligatures folded),9,11,15
+Butler,0.005,3,35,K2,a passing version keeps under 90% of taxon-name mentions (exact),19,1,15
+Butler,0.005,3,35,K2f,a passing version keeps under 90% of taxon-name mentions (ligatures folded),19,1,15
+Butler,0.005,3,35,K3,the threshold rejects at least half of the versions that keep 90% of primary mentions,34,1,0
+Butler,0.005,3,35,K4,F1 tracks mention survival (exact) more closely than page CER,35,0,0
+Butler,0.005,3,35,K4f,F1 tracks mention survival (ligatures folded) more closely than page CER,35,0,0
+Butler,0.005,3,35,K5,more than a third of flagged legacy-OCR records are wrong,28,7,0
+Butler,0.005,3,35,K6,modern OCR gains at least 0.10 F1 over legacy OCR,35,0,0
+Reeve,0.02,0,1,K1,a passing version keeps under 90% of primary mentions (exact),1,0,0
+Reeve,0.02,0,1,K1f,a passing version keeps under 90% of primary mentions (ligatures folded),0,1,0
+Reeve,0.02,0,1,K2,a passing version keeps under 90% of taxon-name mentions (exact),0,1,0
+Reeve,0.02,0,1,K2f,a passing version keeps under 90% of taxon-name mentions (ligatures folded),0,1,0
+Reeve,0.02,0,1,K3,the threshold rejects at least half of the versions that keep 90% of primary mentions,0,1,0
+Reeve,0.02,0,1,K4,F1 tracks mention survival (exact) more closely than page CER,1,0,0
+Reeve,0.02,0,1,K4f,F1 tracks mention survival (ligatures folded) more closely than page CER,1,0,0
+Reeve,0.02,0,1,K5,more than a third of flagged legacy-OCR records are wrong,1,0,0
+Reeve,0.02,0,1,K6,modern OCR gains at least 0.10 F1 over legacy OCR,1,0,0
+Reeve,0.02,1,9,K1,a passing version keeps under 90% of primary mentions (exact),9,0,0
+Reeve,0.02,1,9,K1f,a passing version keeps under 90% of primary mentions (ligatures folded),0,9,0
+Reeve,0.02,1,9,K2,a passing version keeps under 90% of taxon-name mentions (exact),4,5,0
+Reeve,0.02,1,9,K2f,a passing version keeps under 90% of taxon-name mentions (ligatures folded),4,5,0
+Reeve,0.02,1,9,K3,the threshold rejects at least half of the versions that keep 90% of primary mentions,0,9,0
+Reeve,0.02,1,9,K4,F1 tracks mention survival (exact) more closely than page CER,9,0,0
+Reeve,0.02,1,9,K4f,F1 tracks mention survival (ligatures folded) more closely than page CER,9,0,0
+Reeve,0.02,1,9,K5,more than a third of flagged legacy-OCR records are wrong,8,1,0
+Reeve,0.02,1,9,K6,modern OCR gains at least 0.10 F1 over legacy OCR,9,0,0
+Reeve,0.02,2,36,K1,a passing version keeps under 90% of primary mentions (exact),35,1,0
+Reeve,0.02,2,36,K1f,a passing version keeps under 90% of primary mentions (ligatures folded),0,36,0
+Reeve,0.02,2,36,K2,a passing version keeps under 90% of taxon-name mentions (exact),24,12,0
+Reeve,0.02,2,36,K2f,a passing version keeps under 90% of taxon-name mentions (ligatures folded),24,12,0
+Reeve,0.02,2,36,K3,the threshold rejects at least half of the versions that keep 90% of primary mentions,8,28,0
+Reeve,0.02,2,36,K4,F1 tracks mention survival (exact) more closely than page CER,36,0,0
+Reeve,0.02,2,36,K4f,F1 tracks mention survival (ligatures folded) more closely than page CER,36,0,0
+Reeve,0.02,2,36,K5,more than a third of flagged legacy-OCR records are wrong,28,8,0
+Reeve,0.02,2,36,K6,modern OCR gains at least 0.10 F1 over legacy OCR,36,0,0

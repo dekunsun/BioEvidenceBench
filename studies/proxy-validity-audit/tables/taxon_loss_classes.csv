@@ -1,0 +1,22 @@
+book,scope,versions,class,version_mention_pairs,share_of_all_pairs_%,distinct_gold_mentions,distinct_names,pairs_from_two_most_frequent_names,two_most_frequent_names
+Butler,versions passing the headline threshold,4,2 ligature spelled out,19,11.0,12,4,16,turdidæ; motacillidæ
+Butler,versions passing the headline threshold,4,4 æ and œ interchanged,4,2.3,1,1,4,emberizinœ
+Butler,versions passing the headline threshold,4,5 letters changed,42,24.4,18,9,26,sylviinæ; motacillidæ
+Butler,versions passing the headline threshold,4,all lost,65,37.8,23,11,37,sylviinæ; turdidæ
+Butler,all 24 versions,24,1 not located in the OCR text,18,1.7,12,5,11,sylviinæ; turdidæ
+Butler,all 24 versions,24,2 ligature spelled out,51,4.9,17,5,40,turdidæ; motacillidæ
+Butler,all 24 versions,24,"3 layout only (letter-spacing, footnote mark)",1,0.1,1,1,1,sylviinæ
+Butler,all 24 versions,24,4 æ and œ interchanged,16,1.6,1,1,16,emberizinœ
+Butler,all 24 versions,24,5 letters changed,235,22.8,41,27,116,sylviinæ; turdidæ
+Butler,all 24 versions,24,all lost,321,31.1,41,27,161,sylviinæ; turdidæ
+Butler,gold,0,taxon-name mentions printed with a ligature,0,41.9,18,6,0,"43 taxon-name mentions, 29 distinct names"
+Reeve,versions passing the headline threshold,12,"3 layout only (letter-spacing, footnote mark)",8,0.9,2,2,8,eburna; cassidaria
+Reeve,versions passing the headline threshold,12,4 æ and œ interchanged,8,0.9,1,1,8,turritellœ
+Reeve,versions passing the headline threshold,12,5 letters changed,29,3.3,16,15,8,turritellœ; turritella terebra
+Reeve,versions passing the headline threshold,12,all lost,45,5.1,17,16,20,turritellœ; eburna
+Reeve,all 24 versions,24,1 not located in the OCR text,15,0.8,11,11,4,b. rugiferus; t. lentiginosa
+Reeve,all 24 versions,24,"3 layout only (letter-spacing, footnote mark)",14,0.8,3,3,13,eburna; cassidaria
+Reeve,all 24 versions,24,4 æ and œ interchanged,13,0.7,1,1,13,turritellœ
+Reeve,all 24 versions,24,5 letters changed,178,10.0,64,50,28,turbo ungulinus; turritellœ
+Reeve,all 24 versions,24,all lost,220,12.4,65,51,41,turritellœ; turbo ungulinus
+Reeve,gold,0,taxon-name mentions printed with a ligature,0,1.4,1,1,0,"74 taxon-name mentions, 54 distinct names"

@@ -1,4 +1,4 @@
-\begin{thebibliography}{17}
+\begin{thebibliography}{19}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -26,11 +26,6 @@ Meera Desai, Sang~T. Truong, Hanna Wallach, Alex Chouldechova, A.~Feder Cooper,
   expert transcriptions, {CC BY} 3.0) and \texttt{bhl-metadata} ({CC0}).
 \newblock \url{https://finebooks-readme.static.hf.space/README.md}, 2026.
 
-\bibitem[{GBIF}(2026)]{gbif}
-{GBIF}.
-\newblock Species {API} (v1), \texttt{species/match}.
-\newblock \url{https://techdocs.gbif.org/en/openapi/v1/species}, 2026.
-
 \bibitem[Guerdan et~al.(2025)Guerdan, Barocas, Holstein, Wallach, Wu, and
   Chouldechova]{guerdan2025}
 Luke Guerdan, Solon Barocas, Kenneth Holstein, Hanna Wallach, Zhiwei~Steven Wu,
@@ -44,6 +39,13 @@ Elias Hossain, Niloofar Yousefi, and Ser-Nam Lim.
   consensus.
 \newblock arXiv:2609.22512, 2026.
 
+\bibitem[{International Commission on Zoological Nomenclature}(1999)]{iczn1999}
+{International Commission on Zoological Nomenclature}.
+\newblock \emph{International Code of Zoological Nomenclature}.
+\newblock The International Trust for Zoological Nomenclature, London, 4th
+  edition, 1999.
+\newblock Article 27.
+
 \bibitem[Kim et~al.(2025)Kim, Garg, Peng, and Garg]{kim2025}
 Elliot Kim, Avi Garg, Kenny Peng, and Nikhil Garg.
 \newblock Correlated errors in large language models.
@@ -54,6 +56,23 @@ Sanmi Koyejo.
 \newblock Compass and certificate.
 \newblock AI Measurement Science blog, Stanford University, 18 August 2026.
   \url{https://aims.stanford.edu/blog/compass-and-certificate}, 2026.
+
+\bibitem[Mozzherin et~al.(2017)Mozzherin, Myltsev, and
+  Patterson]{mozzherin2017}
+Dmitry~Y. Mozzherin, Alexander~A. Myltsev, and David~J. Patterson.
+\newblock ``gnparser'': a powerful parser for scientific names based on parsing
+  expression grammar.
+\newblock \emph{BMC Bioinformatics}, 18:\penalty0 279, 2017.
+\newblock \doi{10.1186/s12859-017-1663-3}.
+
+\bibitem[Neudecker et~al.(2021)Neudecker, Baierer, Gerber, Clausner,
+  Antonacopoulos, and Pletschacher]{neudecker2021}
+Clemens Neudecker, Konstantin Baierer, Mike Gerber, Christian Clausner,
+  Apostolos Antonacopoulos, and Stefan Pletschacher.
+\newblock A survey of {OCR} evaluation tools and metrics.
+\newblock In \emph{The 6th International Workshop on Historical Document
+  Imaging and Processing (HIP '21)}, pp.\  13--18. ACM, 2021.
+\newblock \doi{10.1145/3476887.3476888}.
 
 \bibitem[Salaudeen et~al.(2025)Salaudeen, Reuel, Ahmed, Bedi, Robertson,
   Sundar, Domingue, Wang, and Koyejo]{salaudeen2025}

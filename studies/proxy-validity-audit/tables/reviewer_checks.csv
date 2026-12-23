@@ -1,0 +1,63 @@
+book,check,item,value,note
+Butler,a CER aggregation,"rho(F1, page CER), median of page CERs",-0.11,
+Butler,a CER aggregation,median under 0.5%: passing; of these under 90% of mentions,4; 3,
+Butler,a CER aggregation,median under 1%: passing; of these under 90% of mentions,10; 5,
+Butler,a CER aggregation,median under 2%: passing; of these under 90% of mentions,18; 7,
+Butler,a CER aggregation,lowest median page CER (%),0.43,
+Butler,a CER aggregation,"rho(F1, page CER), mean of page CERs",-0.35,
+Butler,a CER aggregation,mean under 0.5%: passing; of these under 90% of mentions,0; 0,
+Butler,a CER aggregation,mean under 1%: passing; of these under 90% of mentions,2; 0,
+Butler,a CER aggregation,mean under 2%: passing; of these under 90% of mentions,13; 5,
+Butler,a CER aggregation,lowest mean page CER (%),0.76,
+Butler,a CER aggregation,"rho(F1, page CER), weighted of page CERs",-0.4,
+Butler,a CER aggregation,weighted under 0.5%: passing; of these under 90% of mentions,0; 0,
+Butler,a CER aggregation,weighted under 1%: passing; of these under 90% of mentions,2; 0,
+Butler,a CER aggregation,weighted under 2%: passing; of these under 90% of mentions,11; 4,
+Butler,a CER aggregation,lowest weighted page CER (%),0.8,
+Butler,b ligature mentions,"mentions printed with a ligature, by field",taxon 18,of 137 primary mentions
+Butler,b ligature mentions,distinct strings among them,emberizinœ; fringillidæ; fringillinæ; motacillidæ; sylviinæ; turdidæ,
+Butler,b ligature mentions,median under 0.5%: passing; under 90% on the mentions without a ligature,4; 0,range kept 95.8-98.3% of 119
+Butler,b ligature mentions,median under 1%: passing; under 90% on the mentions without a ligature,10; 0,range kept 95.8-100.0% of 119
+Butler,b ligature mentions,median under 2%: passing; under 90% on the mentions without a ligature,18; 2,range kept 80.7-100.0% of 119
+Butler,c lenient F1,"rho(lenient F1, median page CER)",-0.51,
+Butler,c lenient F1,"rho(lenient F1, mention survival)",-0.0,
+Butler,c lenient F1,lenient F1 range over 24 versions,0.963-0.996,
+Butler,d folded adequate set,"median under 0.5%: adequate rejected, exact; folded",11 of 12; 12 of 15,
+Butler,d folded adequate set,"median under 1%: adequate rejected, exact; folded",7 of 12; 8 of 15,
+Butler,d folded adequate set,"median under 2%: adequate rejected, exact; folded",1 of 12; 2 of 15,
+Butler,e flagged errors,flagged records that are wrong,50,
+Butler,e flagged errors,"of these, the second model returned the same value",46,the frozen plan's falsifier: 'most flagged errors are shared by both models'
+Butler,e flagged errors,"of these, overlap a gold mention that is not intact in the legacy OCR",46,1 flagged errors overlap no gold mention
+Butler,f gold strings reproduced by no version,Emberizinœ (page 8992408),0 of 24,most frequent reading: emberizinae (14 versions)
+Butler,g distinct names,"distinct taxon names (of 29) with no mention intact, passing versions at the headline threshold",4-8,with at least one mention lost: 5-8; versions: 4
+Reeve,a CER aggregation,"rho(F1, page CER), median of page CERs",-0.61,
+Reeve,a CER aggregation,median under 0.5%: passing; of these under 90% of mentions,0; 0,
+Reeve,a CER aggregation,median under 1%: passing; of these under 90% of mentions,0; 0,
+Reeve,a CER aggregation,median under 2%: passing; of these under 90% of mentions,12; 4,
+Reeve,a CER aggregation,lowest median page CER (%),1.17,
+Reeve,a CER aggregation,"rho(F1, page CER), mean of page CERs",-0.46,
+Reeve,a CER aggregation,mean under 0.5%: passing; of these under 90% of mentions,0; 0,
+Reeve,a CER aggregation,mean under 1%: passing; of these under 90% of mentions,0; 0,
+Reeve,a CER aggregation,mean under 2%: passing; of these under 90% of mentions,12; 4,
+Reeve,a CER aggregation,lowest mean page CER (%),1.26,
+Reeve,a CER aggregation,"rho(F1, page CER), weighted of page CERs",-0.67,
+Reeve,a CER aggregation,weighted under 0.5%: passing; of these under 90% of mentions,0; 0,
+Reeve,a CER aggregation,weighted under 1%: passing; of these under 90% of mentions,0; 0,
+Reeve,a CER aggregation,weighted under 2%: passing; of these under 90% of mentions,15; 4,
+Reeve,a CER aggregation,lowest weighted page CER (%),1.19,
+Reeve,b ligature mentions,"mentions printed with a ligature, by field",person 12; institution 4; taxon 1,of 213 primary mentions
+Reeve,b ligature mentions,distinct strings among them,linnæan collection; linnæan society; linnæan society of london; linnæus; turritellœ,
+Reeve,b ligature mentions,median under 0.5%: passing; under 90% on the mentions without a ligature,0; 0,
+Reeve,b ligature mentions,median under 1%: passing; under 90% on the mentions without a ligature,0; 0,
+Reeve,b ligature mentions,median under 2%: passing; under 90% on the mentions without a ligature,12; 0,range kept 92.3-100.0% of 196
+Reeve,c lenient F1,"rho(lenient F1, median page CER)",-0.62,
+Reeve,c lenient F1,"rho(lenient F1, mention survival)",0.4,
+Reeve,c lenient F1,lenient F1 range over 24 versions,0.930-0.993,
+Reeve,d folded adequate set,"median under 0.5%: adequate rejected, exact; folded",13 of 13; 18 of 18,
+Reeve,d folded adequate set,"median under 1%: adequate rejected, exact; folded",13 of 13; 18 of 18,
+Reeve,d folded adequate set,"median under 2%: adequate rejected, exact; folded",5 of 13; 6 of 18,
+Reeve,e flagged errors,flagged records that are wrong,75,
+Reeve,e flagged errors,"of these, the second model returned the same value",75,the frozen plan's falsifier: 'most flagged errors are shared by both models'
+Reeve,e flagged errors,"of these, overlap a gold mention that is not intact in the legacy OCR",59,14 flagged errors overlap no gold mention
+Reeve,f gold strings reproduced by no version,Turritellœ (page 8967281),0 of 24,most frequent reading: turritellæ (11 versions)
+Reeve,g distinct names,"distinct taxon names (of 54) with no mention intact, passing versions at the headline threshold",1-6,with at least one mention lost: 1-6; versions: 12

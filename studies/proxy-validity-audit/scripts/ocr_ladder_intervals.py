@@ -21,6 +21,9 @@ Writes tables/ocr_ladder_per_page.csv, ocr_ladder_intervals.csv, cer_threshold_a
 """
 from __future__ import annotations
 
+from itertools import combinations_with_replacement
+from math import lgamma, log
+
 import hashlib
 import json
 
@@ -130,15 +133,27 @@ def main() -> None:
             return F, P, C, r_cer, r_pres
 
         F, P, C, r_cer, r_pres = stats(np.arange(len(pages)))
-        boot = np.array([stats(rng.integers(0, len(pages), len(pages)))[3:] for _ in range(N_BOOT)])
+        # Exact page resampling (DEVIATIONS.md, 2026-12-23): every multiset of pages once, weighted by
+        # its multinomial probability, instead of 2,000 random draws.
+        n = len(pages)
+        sets = list(combinations_with_replacement(range(n), n))
+        logw = np.array([lgamma(n + 1) - sum(lgamma(c + 1) for c in np.bincount(ms, minlength=n)) - n * log(n) for ms in sets])
+        w_all = np.exp(logw)
+        boot = np.array([stats(np.array(ms))[3:] for ms in sets])
         ok = ~np.isnan(boot).any(axis=1)
-        q = lambda v: np.percentile(v, [2.5, 97.5])
+        w = w_all[ok] / w_all[ok].sum()
+
+        def q(v):
+            o = np.argsort(v)
+            c = np.cumsum(w[o])
+            return v[o][np.searchsorted(c, 0.025)], v[o][min(np.searchsorted(c, 0.975), len(v) - 1)]
         for name, pt, v in [("rho(F1, -page CER)", r_cer, boot[ok, 0]), ("rho(F1, preservation)", r_pres, boot[ok, 1]),
                             ("difference (preservation - (-CER))", r_pres - r_cer, boot[ok, 1] - boot[ok, 0])]:
             lo, hi = q(v)
             out.append({"book": book, "test_pages": len(pages), "ocr_versions": len(ocrs), "statistic": name,
                         "point": round(float(pt), 4), "ci_lo": round(float(lo), 4), "ci_hi": round(float(hi), 4),
-                        "resamples_used": int(ok.sum()), "resamples": N_BOOT})
+                        "resamples_used": int(ok.sum()), "resamples": len(sets),
+                        "share_at_or_below_zero": round(float(w[v <= 0].sum()), 4)})
         # 2b. leave one page out (DEVIATIONS.md, second entry of 2026-12-22)
         full = np.arange(len(pages))
         for k, page in enumerate(pages):

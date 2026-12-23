@@ -176,10 +176,13 @@ def main() -> None:
         tf = tax[tax.page_id.isin(pg)].groupby("ocr").preserved_folded.sum()
         kept_t = [int(t.loc[o, "sum"]) for o, p in zip(ocrs, ok) if p]
         kept_f = [int(tf.loc[o]) for o, p in zip(ocrs, ok) if p]
+        n_tax = int(t["size"].iloc[0])
         passing.append((int(ok.sum()), int((P[ok] < 0.90).sum()), int((P >= 0.90).sum()), int(((P >= 0.90) & ~ok).sum()),
                         f"{min(kept_t)}-{max(kept_t)} of {int(t['size'].iloc[0])}" if kept_t else "none pass",
                         f"{100 * min(kept_t) / t['size'].iloc[0]:.0f}-{100 * max(kept_t) / t['size'].iloc[0]:.0f}" if kept_t else "none pass",
-                        f"{min(kept_f)}-{max(kept_f)} of {int(t['size'].iloc[0])}" if kept_f else "none pass"))
+                        f"{min(kept_f)}-{max(kept_f)} of {int(t['size'].iloc[0])}" if kept_f else "none pass",
+                        sum(k < 0.90 * n_tax for k in kept_t), sum(k < 0.90 * n_tax for k in kept_f),
+                        int(cube["pres_den"][0].sum()), n_tax))
     if (out_stats[0][1], out_stats[0][3], out_stats[0][5]) != (-0.11, 0.96, 0.84) or passing[0][:2] != (4, 3):
         raise SystemExit("V0 does not reproduce the committed OCR-ladder statistics")
     for j, (item, measure) in enumerate([("24 OCR versions", "OCR versions"), ("rank correlation of F1 with page CER", "Spearman rho"),
@@ -188,10 +191,15 @@ def main() -> None:
                                          ("rank correlation of F1 with mention survival", "95% page-bootstrap interval"),
                                          ("difference of the two correlations", "point"), ("difference of the two correlations", "95% page-bootstrap interval")]):
         add("OCR ladder", item, measure, *[s[j] for s in out_stats])
+    # Two denominators are in play and must not be read against each other: the 90% target is on all
+    # primary gold mentions (five fields); the taxon rows count taxon-name mentions only.
     for j, measure in enumerate(["versions with median page CER under 0.5%", "of these, keeping under 90% of gold mentions",
                                  "versions keeping at least 90% of gold mentions", "of these, rejected by the 0.5% threshold",
                                  "taxon-name mentions kept by the passing versions", "the same as a share (%)",
-                                 "taxon-name mentions kept, ligatures and glyph variants folded"]):
+                                 "taxon-name mentions kept, ligatures and glyph variants folded",
+                                 "passing versions keeping under 90% of taxon-name mentions",
+                                 "passing versions keeping under 90% of taxon-name mentions, ligatures folded",
+                                 "denominator: primary gold mentions (five fields)", "denominator: taxon-name mentions"]):
         add("OCR ladder", "0.5% CER threshold audit", measure, *[p[j] for p in passing])
     add("scope", "Butler test pages", "pages", len(pages7), len(pages7), len(pages5))
 

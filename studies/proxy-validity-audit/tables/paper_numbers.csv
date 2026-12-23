@@ -1,0 +1,331 @@
+region,token,status,claims_or_reason,context
+abstract,0.5%,covered by a claim,M09 N01 N02 O01 S02,A 0.5% character-error threshol
+abstract,11,covered by a claim,M07 M09 N01,A 0.5% character-error threshold rejected 11 of the 12 OCR systems th
+abstract,12,covered by a claim,M07 M09 N03,character-error threshold rejected 11 of the 12 OCR systems that kept at
+abstract,90%,covered by a claim,M07 M09 N01 N03 S02,11 of the 12 OCR systems that kept at least 90% of annotated mentions on
+abstract,1907,allowlisted,year of the Butler volume,"annotated mentions on seven test pages of a 1907 bird book (Butler), and"
+abstract,130,covered by a claim,D01 D02 D03,ent flag between two language models covered 130 of 131 and 211 of 213 le
+abstract,131,covered by a claim,D01 D02 D03 M01 M13,g between two language models covered 130 of 131 and 211 of 213 legacy-OC
+abstract,211,covered by a claim,D01 D02 D03,n two language models covered 130 of 131 and 211 of 213 legacy-OCR record
+abstract,213,covered by a claim,D01 D02 D03 M01 M09 T01,anguage models covered 130 of 131 and 211 of 213 legacy-OCR records in tw
+abstract,50,covered by a claim,D02 D03 O02,"213 legacy-OCR records in two books, so the 50 and 75 errors inside it"
+abstract,75,covered by a claim,D02 D03 D04 D05,"gacy-OCR records in two books, so the 50 and 75 errors inside it were si"
+abstract,0.6,covered by a claim,O01,inside it were simply the base error rate. A 0.6B model trained with a ve
+abstract,24,covered by a claim,M03 M04 M05 M09 M10 N01 N05 N06 S02,ds. For page character error rate (CER) over 24 OCR versions (explorator
+abstract,1849,allowlisted,year of the Reeve volume,"red headings, and in the second book (Reeve, 1849) every shortfall vanishe"
+abstract,16,covered by a claim,M09 T01,"he extraction and verification studies cover 16 test pages in two books,"
+Table 1,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,correct words & Verifiable line reward; pass@1 & Copying is never penal
+Figure 1,24,covered by a claim,M03 M04 M05 M09 M10 N01 N05 N06 S02,"t is one OCR version of the same test pages (24 per book), run through t"
+Figure 1,7,covered by a claim,M04 M06 M09 N02 T01,sampling ranges (not calibrated intervals at 7 and 9 pages). Dashed lin
+Figure 1,9,covered by a claim,M02 M04 M06 N03 T01,ng ranges (not calibrated intervals at 7 and 9 pages). Dashed lines: th
+Figure 1,0.5%,covered by a claim,M09 N01 N02 O01 S02,tervals at 7 and 9 pages). Dashed lines: the 0.5% CER threshold and the 90
+Figure 1,90%,covered by a claim,M07 M09 N01 N03 S02,Dashed lines: the 0.5% CER threshold and the 90% survival target of the a
+Table 2,90%,covered by a claim,M07 M09 N01 N03 S02,le & & & {Passing versions that keep under 90% of} & Keep 90% of all \\
+Table 2,90%,covered by a claim,M07 M09 N01 N03 S02,sing versions that keep under 90% of} & Keep 90% of all \\ Book & CER t
+Table 2,0.5%,covered by a claim,M09 N01 N02 O01 S02,"& mentions, rejected \\ \midrule Butler & <0.5% & 4 & 3 (1) & 3 & 4 (4)"
+Table 2,4,covered by a claim,M07 M09 N03 N04 O06,"ons, rejected \\ \midrule Butler & <0.5% & 4 & 3 (1) & 3 & 4 (4) & 0"
+Table 2,3,covered by a claim,M07 M09 M13,rejected \\ \midrule Butler & <0.5% & 4 & 3 (1) & 3 & 4 (4) & 0 & 11
+Table 2,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,jected \\ \midrule Butler & <0.5% & 4 & 3 (1) & 3 & 4 (4) & 0 & 11 of
+Table 2,3,covered by a claim,M07 M09 M13,d \\ \midrule Butler & <0.5% & 4 & 3 (1) & 3 & 4 (4) & 0 & 11 of 12 (
+Table 2,4,covered by a claim,M07 M09 N03 N04 O06,\midrule Butler & <0.5% & 4 & 3 (1) & 3 & 4 (4) & 0 & 11 of 12 (12 o
+Table 2,4,covered by a claim,M07 M09 N03 N04 O06,idrule Butler & <0.5% & 4 & 3 (1) & 3 & 4 (4) & 0 & 11 of 12 (12 of 1
+Table 2,0,covered by a claim,M09 N03 N06 O04 O07 S02 X02,e Butler & <0.5% & 4 & 3 (1) & 3 & 4 (4) & 0 & 11 of 12 (12 of 15) \\
+Table 2,11,covered by a claim,M07 M09 N01,tler & <0.5% & 4 & 3 (1) & 3 & 4 (4) & 0 & 11 of 12 (12 of 15) \\ Butl
+Table 2,12,covered by a claim,M07 M09 N03,<0.5% & 4 & 3 (1) & 3 & 4 (4) & 0 & 11 of 12 (12 of 15) \\ Butler &
+Table 2,12,covered by a claim,M07 M09 N03,.5% & 4 & 3 (1) & 3 & 4 (4) & 0 & 11 of 12 (12 of 15) \\ Butler & <1%
+Table 2,15,covered by a claim,D03 D05 M09,4 & 3 (1) & 3 & 4 (4) & 0 & 11 of 12 (12 of 15) \\ Butler & <1% & 10
+Table 2,1%,covered by a claim,M05 M09 N01 O01 O02 O03 P02,(4) & 0 & 11 of 12 (12 of 15) \\ Butler & <1% & 10 & 5 (3) & 8 & 8 (8
+Table 2,10,covered by a claim,M09,0 & 11 of 12 (12 of 15) \\ Butler & <1% & 10 & 5 (3) & 8 & 8 (8) & 0
+Table 2,5,covered by a claim,D03 D05 M09 S02 T02,11 of 12 (12 of 15) \\ Butler & <1% & 10 & 5 (3) & 8 & 8 (8) & 0 & 7
+Table 2,3,covered by a claim,M07 M09 M13,of 12 (12 of 15) \\ Butler & <1% & 10 & 5 (3) & 8 & 8 (8) & 0 & 7 of
+Table 2,8,covered by a claim,M09 M13 N04 S02,(12 of 15) \\ Butler & <1% & 10 & 5 (3) & 8 & 8 (8) & 0 & 7 of 12 (8
+Table 2,8,covered by a claim,M09 M13 N04 S02,of 15) \\ Butler & <1% & 10 & 5 (3) & 8 & 8 (8) & 0 & 7 of 12 (8 of
+Table 2,8,covered by a claim,M09 M13 N04 S02,15) \\ Butler & <1% & 10 & 5 (3) & 8 & 8 (8) & 0 & 7 of 12 (8 of 15)
+Table 2,0,covered by a claim,M09 N03 N06 O04 O07 S02 X02,\\ Butler & <1% & 10 & 5 (3) & 8 & 8 (8) & 0 & 7 of 12 (8 of 15) \\ B
+Table 2,7,covered by a claim,M04 M06 M09 N02 T01,utler & <1% & 10 & 5 (3) & 8 & 8 (8) & 0 & 7 of 12 (8 of 15) \\ Butle
+Table 2,12,covered by a claim,M07 M09 N03,& <1% & 10 & 5 (3) & 8 & 8 (8) & 0 & 7 of 12 (8 of 15) \\ Butler & <
+Table 2,8,covered by a claim,M09 M13 N04 S02,<1% & 10 & 5 (3) & 8 & 8 (8) & 0 & 7 of 12 (8 of 15) \\ Butler & <2%
+Table 2,15,covered by a claim,D03 D05 M09,& 10 & 5 (3) & 8 & 8 (8) & 0 & 7 of 12 (8 of 15) \\ Butler & <2% & 18
+Table 2,2%,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,8 (8) & 0 & 7 of 12 (8 of 15) \\ Butler & <2% & 18 & 7 (5) & 16 & 11
+Table 2,18,covered by a claim,M09 N04 O07,& 0 & 7 of 12 (8 of 15) \\ Butler & <2% & 18 & 7 (5) & 16 & 11 (11) &
+Table 2,7,covered by a claim,M04 M06 M09 N02 T01,& 7 of 12 (8 of 15) \\ Butler & <2% & 18 & 7 (5) & 16 & 11 (11) & 2 &
+Table 2,5,covered by a claim,D03 D05 M09 S02 T02,of 12 (8 of 15) \\ Butler & <2% & 18 & 7 (5) & 16 & 11 (11) & 2 & 1
+Table 2,16,covered by a claim,M09 T01,2 (8 of 15) \\ Butler & <2% & 18 & 7 (5) & 16 & 11 (11) & 2 & 1 of 12
+Table 2,11,covered by a claim,M07 M09 N01,of 15) \\ Butler & <2% & 18 & 7 (5) & 16 & 11 (11) & 2 & 1 of 12 (2 of
+Table 2,11,covered by a claim,M07 M09 N01,5) \\ Butler & <2% & 18 & 7 (5) & 16 & 11 (11) & 2 & 1 of 12 (2 of 15)
+Table 2,2,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,Butler & <2% & 18 & 7 (5) & 16 & 11 (11) & 2 & 1 of 12 (2 of 15) \\ R
+Table 2,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,er & <2% & 18 & 7 (5) & 16 & 11 (11) & 2 & 1 of 12 (2 of 15) \\ Reeve
+Table 2,12,covered by a claim,M07 M09 N03,<2% & 18 & 7 (5) & 16 & 11 (11) & 2 & 1 of 12 (2 of 15) \\ Reeve & <1
+Table 2,2,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,& 18 & 7 (5) & 16 & 11 (11) & 2 & 1 of 12 (2 of 15) \\ Reeve & <1%
+Table 2,15,covered by a claim,D03 D05 M09,8 & 7 (5) & 16 & 11 (11) & 2 & 1 of 12 (2 of 15) \\ Reeve & <1% & 0 &
+Table 2,1%,covered by a claim,M05 M09 N01 O01 O02 O03 P02,11 (11) & 2 & 1 of 12 (2 of 15) \\ Reeve & <1% & 0 & – & – & – & – & 1
+Table 2,0,covered by a claim,M09 N03 N06 O04 O07 S02 X02,) & 2 & 1 of 12 (2 of 15) \\ Reeve & <1% & 0 & – & – & – & – & 13 of
+Table 2,13,covered by a claim,D03 M09 N01,f 15) \\ Reeve & <1% & 0 & – & – & – & – & 13 of 13 (18 of 18) \\ Reev
+Table 2,13,covered by a claim,D03 M09 N01,\\ Reeve & <1% & 0 & – & – & – & – & 13 of 13 (18 of 18) \\ Reeve & <
+Table 2,18,covered by a claim,M09 N04 O07,eeve & <1% & 0 & – & – & – & – & 13 of 13 (18 of 18) \\ Reeve & <2%
+Table 2,18,covered by a claim,M09 N04 O07,<1% & 0 & – & – & – & – & 13 of 13 (18 of 18) \\ Reeve & <2% & 12 &
+Table 2,2%,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,– & – & – & 13 of 13 (18 of 18) \\ Reeve & <2% & 12 & 4 (0) & 12 & 0 (
+Table 2,12,covered by a claim,M07 M09 N03,& – & 13 of 13 (18 of 18) \\ Reeve & <2% & 12 & 4 (0) & 12 & 0 (0) & 0
+Table 2,4,covered by a claim,M07 M09 N03 N04 O06,13 of 13 (18 of 18) \\ Reeve & <2% & 12 & 4 (0) & 12 & 0 (0) & 0 & 5
+Table 2,0,covered by a claim,M09 N03 N06 O04 O07 S02 X02,of 13 (18 of 18) \\ Reeve & <2% & 12 & 4 (0) & 12 & 0 (0) & 0 & 5 of
+Table 2,12,covered by a claim,M07 M09 N03,3 (18 of 18) \\ Reeve & <2% & 12 & 4 (0) & 12 & 0 (0) & 0 & 5 of 13 (6
+Table 2,0,covered by a claim,M09 N03 N06 O04 O07 S02 X02,of 18) \\ Reeve & <2% & 12 & 4 (0) & 12 & 0 (0) & 0 & 5 of 13 (6 of
+Table 2,0,covered by a claim,M09 N03 N06 O04 O07 S02 X02,18) \\ Reeve & <2% & 12 & 4 (0) & 12 & 0 (0) & 0 & 5 of 13 (6 of 18)
+Table 2,0,covered by a claim,M09 N03 N06 O04 O07 S02 X02,\\ Reeve & <2% & 12 & 4 (0) & 12 & 0 (0) & 0 & 5 of 13 (6 of 18) \\ \
+Table 2,5,covered by a claim,D03 D05 M09 S02 T02,eeve & <2% & 12 & 4 (0) & 12 & 0 (0) & 0 & 5 of 13 (6 of 18) \\ \bott
+Table 2,13,covered by a claim,D03 M09 N01,& <2% & 12 & 4 (0) & 12 & 0 (0) & 0 & 5 of 13 (6 of 18) \\ \bottomrule
+Table 2,6,covered by a claim,D07 M09 N04 T01,2% & 12 & 4 (0) & 12 & 0 (0) & 0 & 5 of 13 (6 of 18) \\ \bottomrule \e
+Table 2,18,covered by a claim,M09 N04 O07,12 & 4 (0) & 12 & 0 (0) & 0 & 5 of 13 (6 of 18) \\ \bottomrule \end{tab
+Table 2,24,covered by a claim,M03 M04 M05 M09 M10 N01 N05 N06 S02,"tion{\expl{} Threshold acceptance audit over 24 OCR versions per book, a"
+Table 2,137,covered by a claim,M01 M07 M09 N01 S01 T01,"``All mentions'' are primary gold mentions (137 in Butler, 213 in Reeve)"
+Table 2,213,covered by a claim,D01 D02 D03 M01 M09 T01,"'' are primary gold mentions (137 in Butler, 213 in Reeve); ``taxon names"
+Table 2,43,covered by a claim,M09 N01 N04 O08,"e); ``taxon names'' are taxon-name mentions (43 and 74), a different den"
+Table 2,74,covered by a claim,M09,"axon names'' are taxon-name mentions (43 and 74), a different denominato"
+Table 2,18,covered by a claim,M09 N04 O07,"ntions (43 and 74), a different denominator; 18 Butler and 17 Reeve ment"
+Table 2,17,covered by a claim,M09 N04,"74), a different denominator; 18 Butler and 17 Reeve mentions are print"
+Table 2,90%,covered by a claim,M07 M09 N01 N03 S02,e uniform-error reference also expects under 90% of all mentions.}
+Figure 2,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,[t] \centering \caption{\expl{} (rules 1 and 2 are \pre{}) Six ac
+Figure 2,2,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,] \centering \caption{\expl{} (rules 1 and 2 are \pre{}) Six acceptan
+Figure 2,3,covered by a claim,M07 M09 M13,brackets: errors of records accepted). Rules 3 to 6 require the same va
+Figure 2,6,covered by a claim,D07 M09 N04 T01,ets: errors of records accepted). Rules 3 to 6 require the same value f
+Figure 2,4,covered by a claim,M07 M09 N03 N04 O06,e the same value from a second reading; rule 4 uses no model. Every ref
+Figure 3,0.6,covered by a claim,O01,ering \caption{\lck{} Line repair by Qwen3-0.6B on 500 in-book test lin
+Figure 3,500,covered by a claim,O01 O03 O04 O06 O11 O12,\caption{\lck{} Line repair by Qwen3-0.6B on 500 in-book test lines (100
+Figure 3,100,covered by a claim,O11,air by Qwen3-0.6B on 500 in-book test lines (100 from each of five books)
+Figure 3,500,covered by a claim,O01 O03 O04 O06 O11 O12,"test lines (100 from each of five books) and 500 lines of an unseen book,"
+Figure 3,1835,covered by a claim,O11,"oks) and 500 lines of an unseen book, Cuvier 1835 (filled: seed 1; open: s"
+Figure 3,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,"of an unseen book, Cuvier 1835 (filled: seed 1; open: seed 2). A line p"
+Figure 3,2,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,"ook, Cuvier 1835 (filled: seed 1; open: seed 2). A line passes when it"
+Figure 3,22,covered by a claim,M03 O04 T01,baseline. The two right panels are in-book (22 damaged name words).}
+Table 3,0.5%,covered by a claim,M09 N01 N02 O01 S02,how pages are aggregated & Errs both ways at 0.5%; the shortfall is what a
+Table 3,11,covered by a claim,M07 M09 N01,all is what a per-character rate implies for 11-character strings \\ Exa
+Table 3,90%,covered by a claim,M07 M09 N01 N03 S02,"almost exactly, largely by construction & A 90% level moves with the pag"
+Table 3,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,"is the base rate \\ Verifiable reward, pass@1 & Failed: pass@1 rose wh"
+Table 3,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,"\\ Verifiable reward, pass@1 & Failed: pass@1 rose while repair did no"
+section 1: Introduction,2026,allowlisted,date of the Deep Matters poster,ed was presented as a poster at Deep Matters 2026 in London; the technical
+"section 2: Testbed, evidence tiers and audit protocol",1907,allowlisted,year of the Butler volume,Library with expert transcriptions : Butler 1907 (birds) and Reeve 1849 (
+"section 2: Testbed, evidence tiers and audit protocol",1849,allowlisted,year of the Reeve volume,nscriptions : Butler 1907 (birds) and Reeve 1849 (shells). Each page exis
+"section 2: Testbed, evidence tiers and audit protocol",607,covered by a claim,T01,t while the text varies. The author labelled 607 mentions on 22 pages (ta
+"section 2: Testbed, evidence tiers and audit protocol",22,covered by a claim,M03 O04 T01,"varies. The author labelled 607 mentions on 22 pages (taxon, person, lo"
+"section 2: Testbed, evidence tiers and audit protocol",16,covered by a claim,M09 T01,"em stayed sealed, before the frozen run. The 16 test pages hold 137 prim"
+"section 2: Testbed, evidence tiers and audit protocol",137,covered by a claim,M01 M07 M09 N01 S01 T01,efore the frozen run. The 16 test pages hold 137 primary mentions in Butl
+"section 2: Testbed, evidence tiers and audit protocol",7,covered by a claim,M04 M06 M09 N02 T01,t pages hold 137 primary mentions in Butler (7 pages) and 213 in Reeve
+"section 2: Testbed, evidence tiers and audit protocol",213,covered by a claim,D01 D02 D03 M01 M09 T01,137 primary mentions in Butler (7 pages) and 213 in Reeve (9 pages). A se
+"section 2: Testbed, evidence tiers and audit protocol",9,covered by a claim,M02 M04 M06 N03 T01,ntions in Butler (7 pages) and 213 in Reeve (9 pages). A second labelle
+"section 2: Testbed, evidence tiers and audit protocol",5,covered by a claim,D03 D05 M09 S02 T02,in Reeve (9 pages). A second labeller marked 5 test pages separately (o
+"section 2: Testbed, evidence tiers and audit protocol",0.90,covered by a claim,T02,"ely (over the five pages together, agreement 0.90 on exact spans, 0.95 on"
+"section 2: Testbed, evidence tiers and audit protocol",0.95,covered by a claim,M01 T02,"ges together, agreement 0.90 on exact spans, 0.95 on overlap, 0.75 for loc"
+"section 2: Testbed, evidence tiers and audit protocol",0.75,covered by a claim,O03 T02,"eement 0.90 on exact spans, 0.95 on overlap, 0.75 for locality spans). The"
+"section 2: Testbed, evidence tiers and audit protocol",8,covered by a claim,M09 M13 N04 S02,"al Chinese manuscript (\emph{Bencao gangmu}, 8 half-leaves, 183 mention"
+"section 2: Testbed, evidence tiers and audit protocol",183,covered by a claim,M13,"script (\emph{Bencao gangmu}, 8 half-leaves, 183 mentions) and a line-rep"
+section 3: Describing: page error rate as an acceptance test,5.5,allowlisted,version in the model name Claude Opus 5.5,"paragraph{Baseline \pre{}.} With Claude Opus 5.5, value F1 was 0.60 (Butl"
+section 3: Describing: page error rate as an acceptance test,0.60,covered by a claim,M01,"\pre{}.} With Claude Opus 5.5, value F1 was 0.60 (Butler) and 0.64 (Reeve"
+section 3: Describing: page error rate as an acceptance test,0.64,covered by a claim,M01,"ude Opus 5.5, value F1 was 0.60 (Butler) and 0.64 (Reeve) on legacy OCR, 0"
+section 3: Describing: page error rate as an acceptance test,0.95,covered by a claim,M01 T02,".60 (Butler) and 0.64 (Reeve) on legacy OCR, 0.95 and 0.98 on modern OCR,"
+section 3: Describing: page error rate as an acceptance test,0.98,covered by a claim,M01 M05,"er) and 0.64 (Reeve) on legacy OCR, 0.95 and 0.98 on modern OCR, and 0.98"
+section 3: Describing: page error rate as an acceptance test,0.98,covered by a claim,M01 M05,"legacy OCR, 0.95 and 0.98 on modern OCR, and 0.98 for both on the expert t"
+section 3: Describing: page error rate as an acceptance test,0.34,covered by a claim,M02,"e-registered book, legacy to modern gained +0.34 [0.25, 0.46] and mode"
+section 3: Describing: page error rate as an acceptance test,0.25,covered by a claim,M02,"ered book, legacy to modern gained +0.34 [0.25, 0.46] and modern to ex"
+section 3: Describing: page error rate as an acceptance test,0.46,covered by a claim,M02 M04,"ook, legacy to modern gained +0.34 [0.25, 0.46] and modern to expert"
+section 3: Describing: page error rate as an acceptance test,0.005,covered by a claim,M02,"+0.34 [0.25, 0.46] and modern to expert +0.005 [-0.015, 0.03] , both"
+section 3: Describing: page error rate as an acceptance test,-0.015,covered by a claim,M02,"0.25, 0.46] and modern to expert +0.005 [-0.015, 0.03] , both meeting th"
+section 3: Describing: page error rate as an acceptance test,0.03,covered by a claim,M02,"46] and modern to expert +0.005 [-0.015, 0.03] , both meeting threshol"
+section 3: Describing: page error rate as an acceptance test,24,covered by a claim,M03 M04 M05 M09 M10 N01 N05 N06 S02,.} We ran the frozen extraction condition on 24 OCR versions of the test
+section 3: Describing: page error rate as an acceptance test,22,covered by a claim,M03 O04 T01,dition on 24 OCR versions of the test pages (22 public outputs from an O
+section 3: Describing: page error rate as an acceptance test,-0.11,covered by a claim,M04,he rank correlation of F1 with page CER was -0.11 in Butler and -0.61 i
+section 3: Describing: page error rate as an acceptance test,-0.61,covered by a claim,M04,F1 with page CER was -0.11 in Butler and -0.61 in Reeve (Figure~ ). Re
+section 3: Describing: page error rate as an acceptance test,7,covered by a claim,M04 M06 M09 N02 T01,"he pages exhaustively (every multiset of the 7 or 9 pages, the same pag"
+section 3: Describing: page error rate as an acceptance test,9,covered by a claim,M02 M04 M06 N03 T01,"ges exhaustively (every multiset of the 7 or 9 pages, the same pages fo"
+section 3: Describing: page error rate as an acceptance test,-0.58,covered by a claim,M04 O03,"me pages for all versions) gives ranges of [-0.58, 0.04] and [-0.69, 0.0"
+section 3: Describing: page error rate as an acceptance test,0.04,covered by a claim,M04,"s for all versions) gives ranges of [-0.58, 0.04] and [-0.69, 0.00] ; w"
+section 3: Describing: page error rate as an acceptance test,-0.69,covered by a claim,M04,"sions) gives ranges of [-0.58, 0.04] and [-0.69, 0.00] ; with the mean i"
+section 3: Describing: page error rate as an acceptance test,0.00,covered by a claim,M04 N05,"gives ranges of [-0.58, 0.04] and [-0.69, 0.00] ; with the mean instead"
+section 3: Describing: page error rate as an acceptance test,-0.35,covered by a claim,M04,he median of page CERs the correlations are -0.35 and -0.46 . CER is a w
+section 3: Describing: page error rate as an acceptance test,-0.46,covered by a claim,M02 M04,page CERs the correlations are -0.35 and -0.46 . CER is a weak to moder
+section 3: Describing: page error rate as an acceptance test,0.96,covered by a claim,M05,"urvival ordered the systems almost exactly ( 0.96 and 1.00 ), and the pa"
+section 3: Describing: page error rate as an acceptance test,1.00,covered by a claim,M05 M06 N05,"ered the systems almost exactly ( 0.96 and 1.00 ), and the paired differ"
+section 3: Describing: page error rate as an acceptance test,0.84,covered by a claim,M06,"difference was positive in every resample ( 0.84 [0.36, 0.97] and 0.3"
+section 3: Describing: page error rate as an acceptance test,0.36,covered by a claim,M06 O04,"nce was positive in every resample ( 0.84 [0.36, 0.97] and 0.38 [0.3"
+section 3: Describing: page error rate as an acceptance test,0.97,covered by a claim,M06,"s positive in every resample ( 0.84 [0.36, 0.97] and 0.38 [0.30, 1.0"
+section 3: Describing: page error rate as an acceptance test,0.38,covered by a claim,M06 O03,"n every resample ( 0.84 [0.36, 0.97] and 0.38 [0.30, 1.00] ; leave-o"
+section 3: Describing: page error rate as an acceptance test,0.30,covered by a claim,M06,"resample ( 0.84 [0.36, 0.97] and 0.38 [0.30, 1.00] ; leave-one-page-"
+section 3: Describing: page error rate as an acceptance test,1.00,covered by a claim,M05 M06 N05,"le ( 0.84 [0.36, 0.97] and 0.38 [0.30, 1.00] ; leave-one-page-out 0"
+section 3: Describing: page error rate as an acceptance test,0.59,covered by a claim,M06,"d 0.38 [0.30, 1.00] ; leave-one-page-out 0.59 to 0.87 and 0.40 to"
+section 3: Describing: page error rate as an acceptance test,0.87,covered by a claim,M06,"[0.30, 1.00] ; leave-one-page-out 0.59 to 0.87 and 0.40 to 0.55 )."
+section 3: Describing: page error rate as an acceptance test,0.40,covered by a claim,M06 N05,] ; leave-one-page-out 0.59 to 0.87 and 0.40 to 0.55 ). Much of thi
+section 3: Describing: page error rate as an acceptance test,0.55,covered by a claim,M06,one-page-out 0.59 to 0.87 and 0.40 to 0.55 ). Much of this is by co
+section 3: Describing: page error rate as an acceptance test,0.025,covered by a claim,M10,"further loss (survival minus recall: median 0.025 in Butler, 0.010 in R"
+section 3: Describing: page error rate as an acceptance test,0.010,covered by a claim,M10,"val minus recall: median 0.025 in Butler, 0.010 in Reeve). And the extr"
+section 3: Describing: page error rate as an acceptance test,0.93,covered by a claim,M13 N05,always found the place: span-overlap F1 was 0.93 to 1.00 for every versio
+section 3: Describing: page error rate as an acceptance test,1.00,covered by a claim,M05 M06 N05,"found the place: span-overlap F1 was 0.93 to 1.00 for every version, and i"
+section 3: Describing: page error rate as an acceptance test,-0.51,covered by a claim,N05,".00 for every version, and it followed CER ( -0.51 and -0.62 ), not survi"
+section 3: Describing: page error rate as an acceptance test,-0.62,covered by a claim,N05,"y version, and it followed CER ( -0.51 and -0.62 ), not survival ( 0.00"
+section 3: Describing: page error rate as an acceptance test,0.00,covered by a claim,M04 N05,"ed CER ( -0.51 and -0.62 ), not survival ( 0.00 and 0.40 ). CER predic"
+section 3: Describing: page error rate as an acceptance test,0.40,covered by a claim,M06 N05,".51 and -0.62 ), not survival ( 0.00 and 0.40 ). CER predicts whether"
+section 3: Describing: page error rate as an acceptance test,90%,covered by a claim,M07 M09 N01 N03 S02,nt the passing versions that keep fewer than 90% of primary gold mentions
+section 3: Describing: page error rate as an acceptance test,0.25%,covered by a claim,M02,"are illustrative; the logged grid also had a 0.25% threshold, which no vers"
+section 3: Describing: page error rate as an acceptance test,95%,allowlisted,alternative target of the logged audit grid (not shown),".25% threshold, which no version passes, and 95% and 99% targets, which a"
+section 3: Describing: page error rate as an acceptance test,99%,allowlisted,alternative target of the logged audit grid (not shown),"eshold, which no version passes, and 95% and 99% targets, which are in th"
+section 3: Describing: page error rate as an acceptance test,0.5%,covered by a claim,M09 N01 N02 O01 S02,"99% targets, which are in the repository. At 0.5%, the threshold we named"
+section 3: Describing: page error rate as an acceptance test,90%,covered by a claim,M07 M09 N01 N03 S02,"hree of the four passing versions keep under 90%, and 11 of the 12 versio"
+section 3: Describing: page error rate as an acceptance test,11,covered by a claim,M07 M09 N01,"he four passing versions keep under 90%, and 11 of the 12 versions that"
+section 3: Describing: page error rate as an acceptance test,12,covered by a claim,M07 M09 N03,"ssing versions keep under 90%, and 11 of the 12 versions that keep 90% a"
+section 3: Describing: page error rate as an acceptance test,90%,covered by a claim,M07 M09 N01 N03 S02,"der 90%, and 11 of the 12 versions that keep 90% are rejected. In Reeve n"
+section 3: Describing: page error rate as an acceptance test,1%,covered by a claim,M05 M09 N01 O01 O02 O03 P02,"% are rejected. In Reeve no version is under 1%, although 13 keep 90%."
+section 3: Describing: page error rate as an acceptance test,13,covered by a claim,D03 M09 N01,"d. In Reeve no version is under 1%, although 13 keep 90%. A uniform-err"
+section 3: Describing: page error rate as an acceptance test,90%,covered by a claim,M07 M09 N01 N03 S02,"eve no version is under 1%, although 13 keep 90%. A uniform-error refere"
+section 3: Describing: page error rate as an acceptance test,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,characters would survive with probability (1-\mathrm{CER})^L . With a
+section 3: Describing: page error rate as an acceptance test,11,covered by a claim,M07 M09 N01,(1-\mathrm{CER})^L . With a mean length of 11 characters this predicts
+section 3: Describing: page error rate as an acceptance test,0.86,covered by a claim,N01,of 11 characters this predicts a survival of 0.86 to 0.92 for the four But
+section 3: Describing: page error rate as an acceptance test,0.92,covered by a claim,N01,aracters this predicts a survival of 0.86 to 0.92 for the four Butler vers
+section 3: Describing: page error rate as an acceptance test,0.85,covered by a claim,N01,"for the four Butler versions, and they keep 0.85 to 0.92. The shortfall o"
+section 3: Describing: page error rate as an acceptance test,0.92,covered by a claim,N01,"four Butler versions, and they keep 0.85 to 0.92. The shortfall on all me"
+section 3: Describing: page error rate as an acceptance test,13,covered by a claim,D03 M09 N01,carry information. Taxon-name mentions fall 13 to 29 points below it fo
+section 3: Describing: page error rate as an acceptance test,29,covered by a claim,N01 N04 X02,information. Taxon-name mentions fall 13 to 29 points below it for thos
+section 3: Describing: page error rate as an acceptance test,11,covered by a claim,M07 M09 N01,ts below it for those four versions. And the 11 rejected versions that k
+section 3: Describing: page error rate as an acceptance test,90%,covered by a claim,M07 M09 N01 N03 S02,ions. And the 11 rejected versions that keep 90% sit 2 to 24 points above
+section 3: Describing: page error rate as an acceptance test,2,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,d the 11 rejected versions that keep 90% sit 2 to 24 points above it: t
+section 3: Describing: page error rate as an acceptance test,24,covered by a claim,M03 M04 M05 M09 M10 N01 N05 N06 S02,11 rejected versions that keep 90% sit 2 to 24 points above it: their e
+section 3: Describing: page error rate as an acceptance test,63,covered by a claim,D04 N02,"one, two or three of the seven Butler pages (63 subsets, which overlap a"
+section 3: Describing: page error rate as an acceptance test,0.5%,covered by a claim,M09 N01 N02 O01 S02,"t independent), the number of versions under 0.5% ranges from none to elev"
+section 3: Describing: page error rate as an acceptance test,23,covered by a claim,N02 T02,"nges from none to eleven, and none passes in 23. With the mean instead o"
+section 3: Describing: page error rate as an acceptance test,0.5%,covered by a claim,M09 N01 N02 O01 S02,the median of page CERs no version is under 0.5% at all (lowest 0.76%). `
+section 3: Describing: page error rate as an acceptance test,0.76%,covered by a claim,N02,CERs no version is under 0.5% at all (lowest 0.76%). ``Four systems under 0
+section 3: Describing: page error rate as an acceptance test,0.5%,covered by a claim,M09 N01 N02 O01 S02,at all (lowest 0.76%). ``Four systems under 0.5%'' describes a median ove
+section 3: Describing: page error rate as an acceptance test,62,covered by a claim,N02,alf of the adequate versions are rejected in 62 of the 63 subsets. \emph
+section 3: Describing: page error rate as an acceptance test,63,covered by a claim,D04 N02,adequate versions are rejected in 62 of the 63 subsets. \emph{Matching.
+section 3: Describing: page error rate as an acceptance test,2%,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,"ligatures spelled out, Reeve's shortfall at 2% disappears, in all pages"
+section 3: Describing: page error rate as an acceptance test,45,covered by a claim,N03,"ll at 2% disappears, in all pages and in all 45 page subsets: it is \emp"
+section 3: Describing: page error rate as an acceptance test,18,covered by a claim,M09 N04 O07,"\ae{}us} read as \emph{Linnaeus}. In Butler, 18 of the 43 taxon-name men"
+section 3: Describing: page error rate as an acceptance test,43,covered by a claim,M09 N01 N04 O08,"ead as \emph{Linnaeus}. In Butler, 18 of the 43 taxon-name mentions (6 o"
+section 3: Describing: page error rate as an acceptance test,6,covered by a claim,D07 M09 N04 T01,"In Butler, 18 of the 43 taxon-name mentions (6 of 29 distinct names) ar"
+section 3: Describing: page error rate as an acceptance test,29,covered by a claim,N01 N04 X02,"tler, 18 of the 43 taxon-name mentions (6 of 29 distinct names) are prin"
+section 3: Describing: page error rate as an acceptance test,17,covered by a claim,M09 N04,"distinct names) are printed with a ligature, 17 of them five capitalised"
+section 3: Describing: page error rate as an acceptance test,65,covered by a claim,N04,headings repeated before each entry. Of the 65 taxon-name mentions that
+section 3: Describing: page error rate as an acceptance test,172,covered by a claim,N04,"ame mentions that the four versions lose (of 172), 51 are those headings;"
+section 3: Describing: page error rate as an acceptance test,51,covered by a claim,D02 D03 N04,"ntions that the four versions lose (of 172), 51 are those headings; 19 o"
+section 3: Describing: page error rate as an acceptance test,19,covered by a claim,N04,"rsions lose (of 172), 51 are those headings; 19 only spell out the ligat"
+section 3: Describing: page error rate as an acceptance test,42,covered by a claim,N04,"the ligature, four swap \ae{} and \oe{}, and 42 change letters (\textsc{"
+section 3: Describing: page error rate as an acceptance test,4,covered by a claim,M07 M09 N03 N04 O06,"{}} read as \textsc{sylvinae}). Per version, 4 to 8 of the 29 distinct"
+section 3: Describing: page error rate as an acceptance test,8,covered by a claim,M09 M13 N04 S02,"ead as \textsc{sylvinae}). Per version, 4 to 8 of the 29 distinct names"
+section 3: Describing: page error rate as an acceptance test,29,covered by a claim,N01 N04 X02,"extsc{sylvinae}). Per version, 4 to 8 of the 29 distinct names have no i"
+section 3: Describing: page error rate as an acceptance test,119,covered by a claim,N04,istinct names have no intact mention. On the 119 mentions without a ligat
+section 3: Describing: page error rate as an acceptance test,96,covered by a claim,N04,ns without a ligature the four versions keep 96 to 98%. \emph{Gold.} No
+section 3: Describing: page error rate as an acceptance test,98%,covered by a claim,N04,hout a ligature the four versions keep 96 to 98%. \emph{Gold.} No version
+section 3: Describing: page error rate as an acceptance test,90%,covered by a claim,M07 M09 N01 N03 S02,s it. Survival is a good compass; at a fixed 90% it certifies what its ma
+section 3: Describing: page error rate as an acceptance test,8,covered by a claim,M09 M13 N04 S02,"zen plan for a classical Chinese manuscript (8 half-leaves, 183 mention"
+section 3: Describing: page error rate as an acceptance test,183,covered by a claim,M13,"classical Chinese manuscript (8 half-leaves, 183 mentions, three OCR syst"
+section 3: Describing: page error rate as an acceptance test,0.93,covered by a claim,M13 N05,"by F1. This was not falsified (names intact 0.93, 0.73, 0.71; F1 0.88, 0."
+section 3: Describing: page error rate as an acceptance test,0.73,covered by a claim,M13,". This was not falsified (names intact 0.93, 0.73, 0.71; F1 0.88, 0.72, 0."
+section 3: Describing: page error rate as an acceptance test,0.71,covered by a claim,M13,"was not falsified (names intact 0.93, 0.73, 0.71; F1 0.88, 0.72, 0.67), a"
+section 3: Describing: page error rate as an acceptance test,0.88,covered by a claim,M13,"falsified (names intact 0.93, 0.73, 0.71; F1 0.88, 0.72, 0.67), a descript"
+section 3: Describing: page error rate as an acceptance test,0.72,covered by a claim,M13,"ied (names intact 0.93, 0.73, 0.71; F1 0.88, 0.72, 0.67), a descriptive co"
+section 3: Describing: page error rate as an acceptance test,0.67,covered by a claim,M13,"ames intact 0.93, 0.73, 0.71; F1 0.88, 0.72, 0.67), a descriptive comparis"
+section 4: Deciding: agreement between models,4,covered by a claim,M07 M09 N03 N04 O06,"oposed auto-accept'' (a second model, Gemini 4 Carbon, extracts an over"
+section 4: Deciding: agreement between models,130,covered by a claim,D01 D02 D03,of the rest. On legacy OCR the flag covered 130 of 131 records in Butler
+section 4: Deciding: agreement between models,131,covered by a claim,D01 D02 D03 M01 M13,rest. On legacy OCR the flag covered 130 of 131 records in Butler and 21
+section 4: Deciding: agreement between models,211,covered by a claim,D01 D02 D03,lag covered 130 of 131 records in Butler and 211 of 213 in Reeve. The pla
+section 4: Deciding: agreement between models,213,covered by a claim,D01 D02 D03 M01 M09 T01,ered 130 of 131 records in Butler and 211 of 213 in Reeve. The plan requi
+section 4: Deciding: agreement between models,50,covered by a claim,D02 D03 O02,"g cannot discriminate: the errors inside it, 50 of 130 (38.5%) and 75 of"
+section 4: Deciding: agreement between models,130,covered by a claim,D01 D02 D03,"ot discriminate: the errors inside it, 50 of 130 (38.5%) and 75 of 211 (3"
+section 4: Deciding: agreement between models,38.5%,covered by a claim,D02,"scriminate: the errors inside it, 50 of 130 (38.5%) and 75 of 211 (35.5%),"
+section 4: Deciding: agreement between models,75,covered by a claim,D02 D03 D04 D05,"the errors inside it, 50 of 130 (38.5%) and 75 of 211 (35.5%), are the"
+section 4: Deciding: agreement between models,211,covered by a claim,D01 D02 D03,"rrors inside it, 50 of 130 (38.5%) and 75 of 211 (35.5%), are the base er"
+section 4: Deciding: agreement between models,35.5%,covered by a claim,D02,"inside it, 50 of 130 (38.5%) and 75 of 211 (35.5%), are the base error rat"
+section 4: Deciding: agreement between models,51,covered by a claim,D02 D03 N04,se error rate of extraction from legacy OCR (51 of 131 and 77 of 213). T
+section 4: Deciding: agreement between models,131,covered by a claim,D01 D02 D03 M01 M13,or rate of extraction from legacy OCR (51 of 131 and 77 of 213). The froz
+section 4: Deciding: agreement between models,77,covered by a claim,D02 D03,of extraction from legacy OCR (51 of 131 and 77 of 213). The frozen plan
+section 4: Deciding: agreement between models,213,covered by a claim,D01 D02 D03 M01 M09 T01,raction from legacy OCR (51 of 131 and 77 of 213). The frozen plan named
+section 4: Deciding: agreement between models,46,covered by a claim,D02 D03 D04 D05,ost flagged errors be shared by both models; 46 of the 50 and all 75 wer
+section 4: Deciding: agreement between models,50,covered by a claim,D02 D03 O02,d errors be shared by both models; 46 of the 50 and all 75 were. And 46
+section 4: Deciding: agreement between models,75,covered by a claim,D02 D03 D04 D05,shared by both models; 46 of the 50 and all 75 were. And 46 of the 50 a
+section 4: Deciding: agreement between models,46,covered by a claim,D02 D03 D04 D05,th models; 46 of the 50 and all 75 were. And 46 of the 50 and 59 of the
+section 4: Deciding: agreement between models,50,covered by a claim,D02 D03 O02,46 of the 50 and all 75 were. And 46 of the 50 and 59 of the 75 sit on
+section 4: Deciding: agreement between models,59,covered by a claim,D02,the 50 and all 75 were. And 46 of the 50 and 59 of the 75 sit on a gold
+section 4: Deciding: agreement between models,75,covered by a claim,D02 D03 D04 D05,all 75 were. And 46 of the 50 and 59 of the 75 sit on a gold mention th
+section 4: Deciding: agreement between models,46,covered by a claim,D02 D03 D04 D05,econd model reading the same legacy OCR left 46 and 75 errors in the acc
+section 4: Deciding: agreement between models,75,covered by a claim,D02 D03 D04 D05,odel reading the same legacy OCR left 46 and 75 errors in the accepted s
+section 4: Deciding: agreement between models,2,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,"he accepted set, and reading modern OCR left 2 and 14, a change of -34"
+section 4: Deciding: agreement between models,14,covered by a claim,D03 D04 D05,"epted set, and reading modern OCR left 2 and 14, a change of -34.1 poi"
+section 4: Deciding: agreement between models,-34.1,covered by a claim,D04,"ading modern OCR left 2 and 14, a change of -34.1 points [-47.5, -22.4]"
+section 4: Deciding: agreement between models,-47.5,covered by a claim,D04,"left 2 and 14, a change of -34.1 points [-47.5, -22.4] in Butler and"
+section 4: Deciding: agreement between models,-22.4,covered by a claim,D04,"and 14, a change of -34.1 points [-47.5, -22.4] in Butler and -26.2"
+section 4: Deciding: agreement between models,-26.2,covered by a claim,D04,"34.1 points [-47.5, -22.4] in Butler and -26.2 [-35.9, -17.1] in Ree"
+section 4: Deciding: agreement between models,-35.9,covered by a claim,D04,"nts [-47.5, -22.4] in Butler and -26.2 [-35.9, -17.1] in Reeve, with"
+section 4: Deciding: agreement between models,-17.1,covered by a claim,D04,"47.5, -22.4] in Butler and -26.2 [-35.9, -17.1] in Reeve, with 49 and"
+section 4: Deciding: agreement between models,49,covered by a claim,D04,"and -26.2 [-35.9, -17.1] in Reeve, with 49 and 63 records referred,"
+section 4: Deciding: agreement between models,63,covered by a claim,D04 N02,"26.2 [-35.9, -17.1] in Reeve, with 49 and 63 records referred, all of"
+section 4: Deciding: agreement between models,5,covered by a claim,D03 D05 M09 S02 T02,"text of the page, with no second model, left 5 and 15: it removed 41 of"
+section 4: Deciding: agreement between models,15,covered by a claim,D03 D05 M09,"f the page, with no second model, left 5 and 15: it removed 41 of the 44"
+section 4: Deciding: agreement between models,41,covered by a claim,D05 O04,"h no second model, left 5 and 15: it removed 41 of the 44 errors that th"
+section 4: Deciding: agreement between models,44,covered by a claim,D05,"d model, left 5 and 15: it removed 41 of the 44 errors that the second m"
+section 4: Deciding: agreement between models,60,covered by a claim,D05,that the second model removed in Butler and 60 of 61 in Reeve. The erro
+section 4: Deciding: agreement between models,61,covered by a claim,D05,the second model removed in Butler and 60 of 61 in Reeve. The errors are
+section 4: Deciding: agreement between models,4.4%,covered by a claim,D07,"modern OCR, where the error rate is already 4.4% and 2.8%, a second model"
+section 4: Deciding: agreement between models,2.8%,covered by a claim,D07,"CR, where the error rate is already 4.4% and 2.8%, a second model reading"
+section 4: Deciding: agreement between models,-1.4,covered by a claim,D07,"model reading the page image changes it by -1.4 points [-3.4, 0.0] an"
+section 4: Deciding: agreement between models,-3.4,covered by a claim,D07 O08,"the page image changes it by -1.4 points [-3.4, 0.0] and -0.9 [-2.8"
+section 4: Deciding: agreement between models,0.0,covered by a claim,D07,"ge image changes it by -1.4 points [-3.4, 0.0] and -0.9 [-2.8, 0.0"
+section 4: Deciding: agreement between models,-0.9,covered by a claim,D07,"anges it by -1.4 points [-3.4, 0.0] and -0.9 [-2.8, 0.0] , ranges w"
+section 4: Deciding: agreement between models,-2.8,covered by a claim,D07,"by -1.4 points [-3.4, 0.0] and -0.9 [-2.8, 0.0] , ranges whose upp"
+section 4: Deciding: agreement between models,0.0,covered by a claim,D07,"1.4 points [-3.4, 0.0] and -0.9 [-2.8, 0.0] , ranges whose upper en"
+section 5: Optimising: a verifiable reward as a training signal,0.6,covered by a claim,O01,tudy asked whether a small open model (Qwen3-0.6B) can learn to repair on
+section 5: Optimising: a verifiable reward as a training signal,0.5,covered by a claim,M09 N01 N02 O01 S02,"earns credit and a broken correct word costs 0.5. Training used 4,800 lin"
+section 5: Optimising: a verifiable reward as a training signal,"4,800",covered by a claim,O01,"broken correct word costs 0.5. Training used 4,800 lines drawn from a 31,90"
+section 5: Optimising: a verifiable reward as a training signal,"31,909",covered by a claim,O01,"0.5. Training used 4,800 lines drawn from a 31,909-line split of five books"
+section 5: Optimising: a verifiable reward as a training signal,500,covered by a claim,O01 O03 O04 O06 O11 O12,was frozen before any test line was scored: 500 in-book lines and 500 li
+section 5: Optimising: a verifiable reward as a training signal,500,covered by a claim,O01 O03 O04 O06 O11 O12,test line was scored: 500 in-book lines and 500 lines of an unseen Frenc
+section 5: Optimising: a verifiable reward as a training signal,1835,covered by a claim,O11,"d 500 lines of an unseen French book (Cuvier 1835), two seeds, run once, w"
+section 5: Optimising: a verifiable reward as a training signal,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,"Cuvier 1835), two seeds, run once, with pass@1 taken over four sampled"
+section 5: Optimising: a verifiable reward as a training signal,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,"SFT. The reward is what was optimised; pass@1, the share of lines retu"
+section 5: Optimising: a verifiable reward as a training signal,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,"xy rose; the target did not.} Judged by pass@1, GRPO from the base mode"
+section 5: Optimising: a verifiable reward as a training signal,0.38,covered by a claim,M06 O03,RPO from the base model looks like progress: 0.38 to 0.48 in-book and 0.58
+section 5: Optimising: a verifiable reward as a training signal,0.48,covered by a claim,O03,the base model looks like progress: 0.38 to 0.48 in-book and 0.58 to 0.75
+section 5: Optimising: a verifiable reward as a training signal,0.58,covered by a claim,M04 O03,ooks like progress: 0.38 to 0.48 in-book and 0.58 to 0.75 on the unseen bo
+section 5: Optimising: a verifiable reward as a training signal,0.75,covered by a claim,O03 T02,e progress: 0.38 to 0.48 in-book and 0.58 to 0.75 on the unseen book (Figu
+section 5: Optimising: a verifiable reward as a training signal,0.478,covered by a claim,O03,"igure~ ). Copying the input scores the same (0.478 in-book, against 0.478 a"
+section 5: Optimising: a verifiable reward as a training signal,0.478,covered by a claim,O03,"nput scores the same (0.478 in-book, against 0.478 and 0.486): a clean line"
+section 5: Optimising: a verifiable reward as a training signal,0.486,covered by a claim,O03,"s the same (0.478 in-book, against 0.478 and 0.486): a clean line copied un"
+section 5: Optimising: a verifiable reward as a training signal,50,covered by a claim,D02 D03 O02,"ine copied unchanged passes, and in the last 50 training steps 93% and 8"
+section 5: Optimising: a verifiable reward as a training signal,93%,covered by a claim,O02,"ed passes, and in the last 50 training steps 93% and 85% of the two seeds"
+section 5: Optimising: a verifiable reward as a training signal,85%,covered by a claim,D03 O02,"s, and in the last 50 training steps 93% and 85% of the two seeds' sample"
+section 5: Optimising: a verifiable reward as a training signal,0.0056,covered by a claim,O12,"ies. The share of damaged words repaired was 0.0056 and 0.0335, against 0.03"
+section 5: Optimising: a verifiable reward as a training signal,0.0335,covered by a claim,O12,"are of damaged words repaired was 0.0056 and 0.0335, against 0.0365 for the"
+section 5: Optimising: a verifiable reward as a training signal,0.0365,covered by a claim,O12,"ords repaired was 0.0056 and 0.0335, against 0.0365 for the untrained model"
+section 5: Optimising: a verifiable reward as a training signal,40,covered by a claim,O04,o scientific name was repaired. SFT repaired 40–41% of damaged words in-
+section 5: Optimising: a verifiable reward as a training signal,41%,covered by a claim,D05 O04,cientific name was repaired. SFT repaired 40–41% of damaged words in-book
+section 5: Optimising: a verifiable reward as a training signal,21%,covered by a claim,N02 O04,repaired 40–41% of damaged words in-book and 21% on the French book; GRPO
+section 5: Optimising: a verifiable reward as a training signal,-0.004,covered by a claim,O04 S01,"GRPO after SFT added no repair (difference -0.004 , ranges including zero)"
+section 5: Optimising: a verifiable reward as a training signal,4%,covered by a claim,M07 M09 N03 N04 O06,"ward: the base model's edits are right about 4% of the time, copying a d"
+section 5: Optimising: a verifiable reward as a training signal,0.5,covered by a claim,M09 N01 N02 O01 S02,er scores below zero and a broken word costs 0.5. Showing this causally w
+section 5: Optimising: a verifiable reward as a training signal,0.6,covered by a claim,O01,hts answers a policy already produces . One 0.6B model with one reward f
+section 5: Optimising: a verifiable reward as a training signal,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,"ous control, and the point is only that pass@1 alone would have hidden"
+section 5: Optimising: a verifiable reward as a training signal,"10,530",covered by a claim,O07,"raph{Auditing the scorer.} Automated probes (10,530 constructed answers) nev"
+section 5: Optimising: a verifiable reward as a training signal,30,covered by a claim,O07 T02,"d word costs little. A blind human review of 30 high-scoring candidates,"
+section 5: Optimising: a verifiable reward as a training signal,"193,040",covered by a claim,O07,"the probes had not; a later re-score of the 193,040 saved answers with a rev"
+section 5: Optimising: a verifiable reward as a training signal,2.2%,covered by a claim,O08,ntrained model's rate of such candidates was 2.2% in-book and 3.4% on the
+section 5: Optimising: a verifiable reward as a training signal,3.4%,covered by a claim,D07 O08,"rate of such candidates was 2.2% in-book and 3.4% on the unseen book, abov"
+section 5: Optimising: a verifiable reward as a training signal,2%,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,"in-book and 3.4% on the unseen book, above a 2% threshold set in advance"
+section 6: Discussion and limitations,0.75,covered by a claim,O03 T02,"between two labellers on locality spans was 0.75 over five pages, a remin"
+section 6: Discussion and limitations,1,covered by a claim,M05 M09 N01 O01 O02 O03 P02,nate in places . \paragraph{Limitations.} (1) A small pilot: 16 Engli
+section 6: Discussion and limitations,16,covered by a claim,M09 T01,\paragraph{Limitations.} (1) A small pilot: 16 English test pages from
+section 6: Discussion and limitations,8,covered by a claim,M09 M13 N04 S02,ot: 16 English test pages from two books and 8 Chinese half-leaves; the
+section 6: Discussion and limitations,24,covered by a claim,M03 M04 M05 M09 M10 N01 N05 N06 S02,rom two books and 8 Chinese half-leaves; the 24 OCR versions share those
+section 6: Discussion and limitations,2,covered by a claim,D03 D04 D05 M09 N01 O02 O08 T01 T02,"descriptions, not independent replications. (2) Every analysis new to t"
+section 6: Discussion and limitations,90%,covered by a claim,M07 M09 N01 N03 S02,his paper is exploratory; thresholds and the 90% target were chosen after
+section 6: Discussion and limitations,3,covered by a claim,M07 M09 M13,"ection for multiple comparisons is applied. (3) One main labeller, with"
+section 6: Discussion and limitations,5,covered by a claim,D03 D05 M09 S02 T02,"ied. (3) One main labeller, with a second on 5 pages. (4) The cross-rep"
+section 6: Discussion and limitations,4,covered by a claim,M07 M09 N03 N04 O06,"ne main labeller, with a second on 5 pages. (4) The cross-representatio"
+section 6: Discussion and limitations,5,covered by a claim,D03 D05 M09 S02 T02,and is coupled to a string-matching scorer. (5) The training study used
+section 6: Discussion and limitations,0.6,covered by a claim,O01,"hing scorer. (5) The training study used one 0.6B model, one reward famil"
+section 6: Discussion and limitations,6,covered by a claim,D07 M09 N04 T01,".6B model, one reward family and two seeds. (6) The books are public an"
+section 6: Discussion and limitations,29,covered by a claim,N01 N04 X02,ata; a memorisation probe (no restoration of 29 fluent name substitution
+section 6: Discussion and limitations,7,covered by a claim,M04 M06 M09 N02 T01,s limited evidence against verbatim recall. (7) Several AI assistants w
+section 6: Discussion and limitations,8,covered by a claim,M09 M13 N04 S02,f AI use during labelling are not recorded. (8) Removing that row moves
+section 6: Discussion and limitations,0.008,covered by a claim,S01,ving that row moves Butler recall by at most 0.008 and F1 by at most 0.004.
+section 6: Discussion and limitations,0.004,covered by a claim,O04 S01,er recall by at most 0.008 and F1 by at most 0.004. Without the two pages d
+section 6: Discussion and limitations,0.5%,covered by a claim,M09 N01 N02 O01 S02,"y effect of the discussion, no version under 0.5% CER keeps under 90% of a"
+section 6: Discussion and limitations,90%,covered by a claim,M07 M09 N01 N03 S02,"ssion, no version under 0.5% CER keeps under 90% of all mentions, five of"
+section 6: Discussion and limitations,90%,covered by a claim,M07 M09 N01 N03 S02,"0% of all mentions, five of eight keep under 90% of taxon-name mentions,"
+section 6: Discussion and limitations,27,covered by a claim,S02,"on-name mentions, and flagged-set errors are 27 of 87. We make no claim"
+section 6: Discussion and limitations,87,covered by a claim,S02,"e mentions, and flagged-set errors are 27 of 87. We make no claim about"

@@ -2,7 +2,7 @@
 computed here beyond reading and plotting.
 
   fig2_cross_representation  tables/cross_representation.csv (legacy-OCR rows)            exploratory
-  fig3_review_budgets        tables/review_baselines.csv                                  exploratory
+  (fig_review, the review-order replay, is kept in this file but no longer drawn: the paper dropped it on 2026-12-23)
   fig4_reward_training       rl/training/results_test/metrics.csv (locked test, v1.3)     locked test
 
     python studies/proxy-validity-audit/scripts/fig_audits.py
@@ -48,11 +48,10 @@ def fig_cross():
     """Each acceptance rule as one labelled point: records it refers against errors it leaves."""
     d = pd.read_csv(TABLES / "cross_representation.csv")
     d = d[d.primary_text == "legacy"]
-    mb = pd.read_csv(TABLES / "matched_review_budget.csv")
     rows = [("direct", "always accept"), ("rq4_flag", "pre-registered flag"),
             ("second_same", "2nd model, legacy OCR"), ("lookup_modern", "look-up, modern OCR"),
             ("second_modern", "2nd model, modern OCR"), ("second_image", "2nd model, page image")]
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 1.8))
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.0))
     for ax, book in zip(axes, BOOKS):
         b = d[d.book == book].set_index("strategy")
         n, e = int(b.candidates.iloc[0]), int(b.loc["direct", "errors_accepted"])
@@ -60,13 +59,7 @@ def fig_cross():
         # reference: k records sent to review at random remove k * e / n errors in expectation
         ax.plot([0, xmax], [e, e - xmax * e / n], color=MUTED, linewidth=0.8, linestyle=(0, (3, 2)), zorder=1)
         ax.annotate("random routing", (xmax * 0.5, e - xmax * 0.5 * e / n), xytext=(0, 2), textcoords="offset points",
-                    ha="left", va="bottom", fontsize=6, color=MUTED)
-        rk = mb[mb.book == book]
-        ax.plot(rk.budget, e - rk.error_risk_order, color=MUTED, linewidth=0.8, marker="s", markersize=2.6,
-                markerfacecolor="white", zorder=2)
-        mid = rk[rk.budget == 30].iloc[0]
-        ax.annotate("error-risk\norder", (mid.budget, e - mid.error_risk_order), xytext=(-5, -7),
-                    textcoords="offset points", ha="right", va="center", fontsize=6, color=MUTED, linespacing=0.95)
+                    ha="left", va="bottom", fontsize=6.5, color=MUTED)
         pts = [(int(b.loc[k, "referred"]), int(b.loc[k, "errors_accepted"])) for k, _ in rows]
         groups = [[0]]                     # points that would print on top of each other share one label
         for i in range(1, len(pts)):
@@ -82,10 +75,10 @@ def fig_cross():
                         fontsize=6.8, color=INK, fontweight="bold", zorder=5)
         for i, (key, lab) in enumerate(rows):
             r = b.loc[key]
-            ax.text(1.05, 0.95 - 0.165 * i, f"{i + 1}", transform=ax.transAxes, fontsize=6.4, color=INK,
+            ax.text(1.05, 0.95 - 0.165 * i, f"{i + 1}", transform=ax.transAxes, fontsize=7.0, color=INK,
                     va="center", ha="left", fontweight="bold")
-            ax.text(1.11, 0.95 - 0.165 * i, f"{lab} ({int(r.errors_accepted)} of {int(r.accepted)})",
-                    transform=ax.transAxes, fontsize=6.2, color=INK, va="center", ha="left")
+            ax.text(1.12, 0.95 - 0.165 * i, f"{lab} ({int(r.errors_accepted)} of {int(r.accepted)})",
+                    transform=ax.transAxes, fontsize=6.8, color=INK, va="center", ha="left")
         ax.set_xlim(-xmax * 0.05, xmax * 1.22)
         ax.set_ylim(-e * 0.07, e * 1.1)
         ax.set_xticks(range(0, xmax + 1, 20))
@@ -93,7 +86,7 @@ def fig_cross():
         ax.set_xlabel("records referred to review", color=INK)
         style(ax, "both")
     axes[0].set_ylabel("errors left in accepted set", color=INK)
-    fig.subplots_adjust(left=0.06, right=0.725, top=0.89, bottom=0.2, wspace=1.38)
+    fig.subplots_adjust(left=0.06, right=0.705, top=0.9, bottom=0.19, wspace=1.62)
     save(fig, "fig2_cross_representation")
 
 
@@ -163,5 +156,4 @@ if __name__ == "__main__":
     plt.rcParams.update({"font.size": 7.5, "font.family": "DejaVu Sans", "pdf.fonttype": 42,
                          "hatch.linewidth": 0.5, "hatch.color": MUTED})
     fig_cross()
-    fig_review()
     fig_reward()

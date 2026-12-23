@@ -1,0 +1,9 @@
+book,threshold,passing,passing_under_90_observed,of_these_reference_expects_at_least_90,of_these_reference_also_under_90,passing_reference_under_90,largest_shortfall_below_reference,passing_below_reference,taxon_passing_under_90_observed,taxon_of_these_reference_expects_at_least_90,taxon_largest_shortfall_below_reference,rho_f1_expected,rho_f1_observed,rho_f1_minus_cer
+Butler,0.005,4,3,0,3,3,-0.0251,3,4.0,0.0,-0.2871,,,
+Butler,0.01,10,5,0,5,8,-0.0251,3,8.0,0.0,-0.2871,,,
+Butler,0.02,18,7,0,7,16,-0.0507,4,11.0,0.0,-0.4299,,,
+Butler,all 24 versions,24,12,0,12,22,-0.0507,4,,,,0.3713,0.9564,0.1122
+Reeve,0.005,0,0,0,0,0,,0,0.0,0.0,,,,
+Reeve,0.01,0,0,0,0,0,,0,0.0,0.0,,,,
+Reeve,0.02,12,4,0,4,12,0.0079,0,0.0,0.0,0.0801,,,
+Reeve,all 24 versions,24,11,0,11,24,0.0079,0,,,,0.6729,0.9985,0.6142

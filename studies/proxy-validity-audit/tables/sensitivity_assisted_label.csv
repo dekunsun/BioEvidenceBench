@@ -58,4 +58,8 @@ OCR ladder,0.5% CER threshold audit,"of these, rejected by the 0.5% threshold",1
 OCR ladder,0.5% CER threshold audit,taxon-name mentions kept by the passing versions,23-33 of 43,23-33 of 43,18-24 of 25
 OCR ladder,0.5% CER threshold audit,the same as a share (%),53-77,53-77,72-96
 OCR ladder,0.5% CER threshold audit,"taxon-name mentions kept, ligatures and glyph variants folded",29-33 of 43,29-33 of 43,18-24 of 25
+OCR ladder,0.5% CER threshold audit,passing versions keeping under 90% of taxon-name mentions,4,4,5
+OCR ladder,0.5% CER threshold audit,"passing versions keeping under 90% of taxon-name mentions, ligatures folded",4,4,4
+OCR ladder,0.5% CER threshold audit,denominator: primary gold mentions (five fields),137,136,89
+OCR ladder,0.5% CER threshold audit,denominator: taxon-name mentions,43,43,25
 scope,Butler test pages,pages,7,7,5

@@ -46,7 +46,8 @@ def main() -> None:
             r = iv.loc[(book, key)]
             sign = -1 if col == "cer" else 1          # show the correlation with CER itself
             lo, hi = sorted([sign * r.ci_lo, sign * r.ci_hi])
-            ax.set_title(f"{book}\n$\\rho$ = {sign * r.point:+.2f}  [{lo:+.2f}, {hi:+.2f}]", fontsize=6.8, color=INK, loc="left")
+            z = lambda v: round(float(v), 2) + 0.0        # no "-0.00"
+            ax.set_title(f"{book}\n$\\rho$ = {z(sign * r.point):+.2f}  [{z(lo):+.2f}, {z(hi):+.2f}]", fontsize=6.8, color=INK, loc="left")
             ax.set_xlabel(lab, color=INK)
             ax.grid(color=GRID, linewidth=0.6)
             ax.set_axisbelow(True)
