@@ -21,6 +21,9 @@ python studies/proxy-validity-audit/scripts/fig_audits.py              # figures
 | B | `cross_representation.py` | `cross_representation.csv`, `cross_representation_differences.csv`, `matched_review_budget.csv` | Errors inside the accepted set when the second reading comes from the same OCR, a modern OCR, the page image, or a plain look-up in the modern OCR text |
 | C | `review_baselines.py` | `review_baselines.csv`, `review_pagebag_sensitivity.csv`, `reeve_alignment_candidates.csv` | The review replay of 2026-12-08 against field-first baselines, with two ablations of its dynamic score |
 
+The audit steps as a stand-alone method, with the three cases: [AUDIT_PROTOCOL.md](AUDIT_PROTOCOL.md).
+What was built, and how to rebuild it (versions, seeds, run time, inputs): [BUILD_RECORD.md](BUILD_RECORD.md).
+
 ## Reconciliation with the paper plan
 
 The numbers were first computed from the committed files with the scripts above and saved; only

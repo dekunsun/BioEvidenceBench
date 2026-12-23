@@ -1,4 +1,4 @@
-# Build record: the proxy-validity audit and the AIMS 2027 paper
+# Build record and reproducibility guide: the proxy-validity audit and the AIMS 2027 paper
 
 What was actually built for the paper "Compasses Are Not Certificates: Auditing Proxy Metrics in
 Scientific AI Pipelines", in the order it was done, and where it departs from the build plans the
@@ -51,7 +51,8 @@ author supplied (called V3 and V3.1 below). Chinese version: [BUILD_RECORD_zh.md
 | Same, taxon and locality pairs | 47 / 38 | 63 / 47 |
 
 The training study (locked test, one 0.6B model): GRPO from the base model returned its input
-unchanged in 85 to 93% of late training answers and matched the copy baseline's pass rate; supervised
+unchanged in 85 to 93% of late training answers and nearly matched the copy baseline's pass rate (0.478 and
+0.486 for the two seeds, against 0.478 for copying); supervised
 fine-tuning repaired 40 to 41% of damaged words.
 
 ## 4. Where the build departs from the plans
@@ -66,7 +67,6 @@ fine-tuning repaired 40 to 41% of damaged words.
 | Variance inequality and equilibrium terms | Left out | no such model was fitted |
 | Re-judge 10 or 11 Reeve predictions | Mechanical position-free rule only | the author's decision; no item was checked against the scans |
 | Blind reproduction | Not blind | the plan's values had been seen; first-run outputs are archived in `results/phase1_raw/` |
-| Co-author line in commit messages | Removed on this branch | the author's decision, now in `CLAUDE.md` |
 
 ## 5. Open items
 
@@ -74,3 +74,39 @@ fine-tuning repaired 40 to 41% of damaged words.
 - The conference page states no policy on previously presented work; the paper discloses the earlier
   poster and the public technical report, data and code in its first section.
 - Submission on OpenReview is done by the author; the tag `aims-2027-submission` is set afterwards.
+
+## 6. Reproducibility guide
+
+Measured on 2026-12-23 with `bash studies/proxy-validity-audit/reproduce.sh`, run with the network
+switched off (`unshare -n`).
+
+| Item | Value |
+| --- | --- |
+| Python | 3.13.18 for the run measured here; CI runs the same checks on 3.11 |
+| Dependencies | `pip install -r requirements-lock.txt` (exact versions; `requirements.txt` has the lower bounds) |
+| Operating system | Ubuntu 24.04, x86-64. Other systems were not tried |
+| Random seeds | 20261219 for the page bootstrap (2,000 draws in module A, 5,000 in module B); 20261208 for the 200 random review orders, as in the committed replay |
+| Run time | 19 seconds for the whole script, the three freeze checks included |
+| CPU and memory | 4 virtual CPUs and 15 GB were available; about 22 CPU-seconds were used and the largest process peaked near 210 MB. No GPU |
+| Network | none needed once the dependencies are installed; the run above passed with no network |
+| Cost | US$0; no model is called |
+
+**What each analysis reads.** Everything is a committed file.
+
+| Analysis | Reads | Needs saved model outputs |
+| --- | --- | --- |
+| Module A, OCR ladder | `results/ocr_ladder/*.csv`, `results/review_signals/predictions.csv`, the run `20261120-ocrladder3`, `results/mistral_ocr_openrouter/raw/*.json`, test gold | yes: scored predictions of the frozen extraction on 24 OCR versions, and one saved OCR response per page |
+| Module B, cross-representation | `results/analysis_test_main/rq4_flags.csv`, the second-model prediction tables, modern OCR page texts, test gold | yes: predictions of both models |
+| Module C, review order | the prediction table of the committed replay (`src/goal_oriented_review_replay.py`), test gold | yes: predictions of the primary model |
+| Figure 4, training study | `rl/training/results_test/metrics.csv` | no: a committed table of test metrics |
+| Freeze checks | the frozen files and their hashes | no |
+
+**What cannot be regenerated at zero cost.** The scripts start from saved outputs; they do not produce them.
+
+- The LLM extraction runs. Spend across all runs is estimated at US$59.26 from saved token counts
+  (`docs/eval_settings.md`). Temperature was never set, so a new run would not return the same text;
+  the saved requests and raw responses in each `results/<run_id>/` are the record.
+- The commercial OCR reading (Mistral OCR through OpenRouter) was a paid call; its raw responses are committed.
+- The training study: about US$5.93 of GPU time (`docs/rl_results.md`).
+- The 22 public OCR outputs come from the FineBooks leaderboard and the legacy OCR from BHL. Fetching
+  them again needs the network but no payment; the tables derived from them are committed.
