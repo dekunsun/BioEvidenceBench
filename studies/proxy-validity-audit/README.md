@@ -12,6 +12,7 @@ python studies/proxy-validity-audit/scripts/ocr_ladder_intervals.py    # module 
 python studies/proxy-validity-audit/scripts/cross_representation.py    # module B
 python studies/proxy-validity-audit/scripts/review_baselines.py        # module C
 python studies/proxy-validity-audit/scripts/fig_ocr_ladder.py          # figure 1
+python studies/proxy-validity-audit/scripts/fig_audits.py              # figures 2 to 4 (drawn from the tables and the RL test metrics)
 ```
 
 | Module | Script | Tables | What it does |

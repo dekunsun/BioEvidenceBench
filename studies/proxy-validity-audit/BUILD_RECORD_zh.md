@@ -26,7 +26,7 @@
    不用第二个模型的查找基线；相同审核预算下的比较。
 6. **模块 C**（`scripts/review_baselines.py`）：审核回放的“目标字段优先”基线和两个消融；
    不看位置的评分规则，作为机械的敏感性检查。
-7. **论文**（`submissions/aims2027/paper/`）：9 页，参考文献从第 8 页开始；1 张图，7 张表。
+7. **论文**（`submissions/aims2027/paper/`）：9 页，参考文献从第 8 页开始；4 张图，4 张表。
 8. **表单文案**（`submissions/aims2027/OPENREVIEW_METADATA.md`）和**成果展示台账**
    （`docs/RESEARCH_EVOLUTION.md`）。
 9. **校验。** `bash studies/proxy-validity-audit/reproduce.sh` 重建全部表和图并运行三项冻结校验；
@@ -67,5 +67,5 @@
 ## 5. 未结事项
 
 - 探索性结果都基于同样 16 个测试页，需要新的测试集来确认。
-- 会议页面没有写对已展示工作的政策；论文在第一节披露了此前的海报、仓库和预印本。
+- 会议页面没有写对已展示工作的政策；论文在第一节披露了此前的海报，以及公开的技术报告、数据和代码。
 - OpenReview 的提交由作者本人完成；提交后再打 `aims-2027-submission` 标签。

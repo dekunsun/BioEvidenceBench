@@ -29,7 +29,7 @@ author supplied (called V3 and V3.1 below). Chinese version: [BUILD_RECORD_zh.md
    reading, a look-up baseline with no second model, and a matched review budget.
 6. **Module C** (`scripts/review_baselines.py`): field-first baselines and two ablations for the review
    replay; a position-free scoring rule as a mechanical sensitivity check.
-7. **Paper** (`submissions/aims2027/paper/`): 9 pages, references from page 8; one figure, seven tables.
+7. **Paper** (`submissions/aims2027/paper/`): 9 pages, references from page 8; four figures, four tables.
 8. **Form text** (`submissions/aims2027/OPENREVIEW_METADATA.md`) and the **ledger of what was shown
    when** (`docs/RESEARCH_EVOLUTION.md`).
 9. **Checks.** `bash studies/proxy-validity-audit/reproduce.sh` rebuilds every table and the figure
@@ -72,5 +72,5 @@ fine-tuning repaired 40 to 41% of damaged words.
 
 - The exploratory results rest on the same 16 test pages and need a fresh test set.
 - The conference page states no policy on previously presented work; the paper discloses the earlier
-  poster, repository and preprint in its first section.
+  poster and the public technical report, data and code in its first section.
 - Submission on OpenReview is done by the author; the tag `aims-2027-submission` is set afterwards.

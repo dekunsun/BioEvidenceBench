@@ -77,12 +77,8 @@ reward as a training signal). The contribution is the audit, not a benchmark: a 
 structure applied at three stages, with pre-registered, locked-test and exploratory evidence kept apart,
 and with a simple counterfactual baseline at each stage.
 
-\paragraph{Relationship to prior work.} An earlier poster presented at Deep Matters (London, November
-2026) examined evidence loss during scientific information extraction and entity linking, and a public
-repository and preprint report the underlying experiments \citep{bioevidencebench}. The present study
-builds on the same testbed and asks a distinct measurement-science question: when do proxy metrics
-provide sufficient evidence for evaluating performance, making verification decisions and guiding
-optimisation? Section~\ref{sec:testbed} states which results were reported before and which analyses are new.
+An earlier version of the BioEvidenceBench testbed was presented as a poster at Deep Matters 2026 in
+London; the technical report, data and code are public \citep{bioevidencebench}.
 
 \section{Testbed, evidence tiers and audit protocol}
 \label{sec:testbed}
@@ -108,17 +104,13 @@ includes every analysis new to this paper. The models under test include Claude 
 build the pipeline; it never created, pre-filled or reviewed gold labels, and each labelling decision was
 made by a person and logged.
 
-\paragraph{What is new here.} The earlier poster and preprint reported extraction performance across OCR
-versions (RQ1), cross-model agreement (RQ4), entity-linking errors, the point estimates of the OCR rank
-correlations and the line-repair training study with its first reward audit. Further results were in the
-public repository before this study: the \lck{} Chinese-manuscript test, an initial review-ordering
-experiment and a revised reward with a re-score of saved answers. This paper contributes a common
-proxy-validity audit across three stages of the pipeline (Table~\ref{tab:protocol}), together with new
-\expl{} analyses: page-bootstrap and leave-one-page-out assessments of the OCR rankings and a
-threshold-based acceptance audit (\S\ref{sec:measure}); cross-representation verification with a
-deterministic look-up baseline and a fixed-budget comparison (\S\ref{sec:decision}); and stronger baselines
-and ablations for goal-directed review (\S\ref{sec:decision}). We use the previously reported training
-study to examine reward-based optimisation within the same framework (\S\ref{sec:optim}).
+\paragraph{What is new here.} This paper contributes a common proxy-validity audit across three stages
+of the pipeline (Table~\ref{tab:protocol}) and new \expl{} analyses: page-bootstrap and
+leave-one-page-out assessments of the OCR rankings and a threshold-based acceptance audit
+(\S\ref{sec:measure}); cross-representation verification with a deterministic look-up baseline and a
+fixed-budget comparison (\S\ref{sec:decision}); and stronger baselines and ablations for goal-directed
+review (\S\ref{sec:decision}). The \pre{} and \lck{} results it builds on, including the training study
+(\S\ref{sec:optim}), were reported in the public technical report and repository.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -258,42 +250,31 @@ in the legacy OCR; both models returned \emph{M.\ mituita}. When two models slic
 damaged text, their agreement measures the text. This is the document-level form of the correlated
 errors reported across language models \citep{kim2025,hossain2026}.
 
-\begin{table}[t]
-\centering\small
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
- & \multicolumn{3}{c}{Butler (131 records)} & \multicolumn{3}{c}{Reeve (213 records)} \\
-\cmidrule(lr){2-4}\cmidrule(l){5-7}
-Accept a record when\dots & accepted & errors & referred & accepted & errors & referred \\
-\midrule
-always (no check) & 131 & 51 (38.9\%) & 0 & 213 & 77 (36.2\%) & 0 \\
-pre-registered flag \pre{} & 130 & 50 (38.5\%) & 1 & 211 & 75 (35.5\%) & 2 \\
-2nd model, same legacy OCR, same value & 126 & 46 (36.5\%) & 5 & 211 & 75 (35.5\%) & 2 \\
-\textbf{value found in modern OCR text (no model)} & 85 & 5 (5.9\%) & 46 & 151 & 15 (9.9\%) & 62 \\
-2nd model reading modern OCR, same value & 82 & 2 (2.4\%) & 49 & 150 & 14 (9.3\%) & 63 \\
-2nd model reading the page image, same value & 82 & 2 (2.4\%) & 49 & 149 & 13 (8.7\%) & 64 \\
-\bottomrule
-\end{tabular}}
-\caption{\expl{} (first two rows aside) Auditing records extracted from legacy OCR. ``Errors'' are errors
-inside the accepted set. In every row, all referred records were value-level errors. All rows but the
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_cross_representation.pdf}
+\caption{\expl{} (first two rows are \pre{}) What happens to the records extracted from legacy OCR under
+six acceptance rules. Each bar is all records of one book; the label gives the errors inside the accepted
+set and the number referred. In every row, all referred records were value-level errors. All rows but the
 first also require the quote and type checks.}
-\label{tab:cross}
-\end{table}
+\label{fig:cross}
+\end{figure}
 
 \paragraph{Where the second reading comes from \expl{}.} We kept the primary extraction fixed and varied
-the source of the check (Table~\ref{tab:cross}). A second model reading the same legacy OCR left 46 and 75
+the source of the check (Figure~\ref{fig:cross}). A second model reading the same legacy OCR left 46 and 75
 errors in the accepted set. Reading modern OCR instead left 2 and 14, a change of $-34.1$ points
-$[-47.5, -22.4]$ in Butler and $-26.2$ $[-35.9, -17.1]$ in Reeve, while sending 49 and 63 records to
-review. The simple baseline does nearly as well: accepting a record when its value occurs in the modern
+$[-47.5, -22.4]$ in Butler and $-26.2$ $[-35.9, -17.1]$ in Reeve. The simple baseline does nearly as well: accepting a record when its value occurs in the modern
 OCR text of the page, with no second model, removed 41 of those 44 errors in Butler and 60 of 61 in Reeve (93\% and 98\% of the reduction). The errors
 are kept out of the accepted set, not repaired.
-Three cautions apply. Modern OCR changes the representation and also improves the input, so this is a
+
+\paragraph{Three cautions.} Modern OCR changes the representation and also improves the input, so this is a
 cross-representation check, not a test of statistical independence. The check and the scorer both compare
 strings, so they are coupled: all referred records were value errors, but only 0 of 49 and 5 of 63 were
 in the wrong place. And when extraction starts from modern OCR, where the error rate is already 4.4\% and
 2.8\%, adding the second model reading the image changes it by $-1.4$ points $[-3.4, 0.0]$ and $-0.9$
-$[-2.8, 0.0]$. The strategies refer different numbers of records, so we also compared them at a fixed budget. With 30
+$[-2.8, 0.0]$.
+
+\paragraph{At a fixed review budget \expl{}.} The strategies refer different numbers of records. With 30
 reviews, routing by the same-OCR second model is expected to find 14 errors in Butler and 12 in Reeve
 (random routing: 12 and 11), the observable error-risk order used below 25 and 27, and each
 cross-representation check 30 and 30, since every record it refers is a value error under this scorer.
@@ -305,13 +286,14 @@ boxes drawn by a vision model.
 \paragraph{Review order \expl{}.} If records must be reviewed, in what order? An earlier exploratory replay
 ranked legacy-OCR records by an observable error-risk score and by a goal-directed dynamic queue, revealing
 the truth only when a record is reviewed. We added two baselines that a curator would try first
-(Table~\ref{tab:review}): put the fields the goal needs first, and then sort those by risk. For a species
+(Figure~\ref{fig:review}): put the fields the goal needs first, and then sort those by risk. For a species
 checklist, field-first-then-risk needs 29 and 37 reviews to close 90\% of the gap and the dynamic queue
 needs 29 and 36: the earlier gain over risk ranking came from knowing which field matters. For a
 two-dimensional goal, taxon and locality pairs on a page, the dynamic queue still helps (38 against 47
 reviews in Butler, 47 against 63 in Reeve); fixing its fan-out term to one costs most of that in Butler
-(43), and in Reeve both the fan-out and the repeat discount contribute (52 and 53). Limits: the counts
-are simulated reviews, not curator time; the risk weights were set by hand after the test outputs had been
+(43), and in Reeve both the fan-out and the repeat discount contribute (52 and 53).
+
+\paragraph{Limits of the replay.} The counts are simulated reviews, not curator time; the risk weights were set by hand after the test outputs had been
 seen; and in a third track from the earlier study (ordering 24 name links by whole-book frequency) the
 dynamic queue did worse than ranking by the linker's own confidence (20 against 18 reviews). Some Reeve
 predictions are scored wrong because of where the aligner places them on two-column pages. Under a second,
@@ -319,23 +301,14 @@ position-free scoring rule (a wrong-scored prediction counts as right when its v
 mention of the same field on the same page) 11 Reeve predictions and no Butler prediction change, and the
 budgets are the same (37 and 36; 63 and 47). We did not check those 11 against the scans.
 
-\begin{table}[t]
-\centering\small
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}llrrrrrrr@{}}
-\toprule
-Goal & Book & Random & Risk & Field & Field+risk & No fan-out & No repeat disc. & Dynamic \\
-\midrule
-Taxon checklist & Butler & 119 & 46 & 32 & 29 & -- & -- & 29 \\
- & Reeve & 192 & 44 & 70 & 37 & -- & -- & 36 \\
-Taxon $\times$ locality pairs & Butler & 120 & 70 & 77 & 47 & 43 & 38 & 38 \\
- & Reeve & 196 & 105 & 90 & 63 & 52 & 53 & 47 \\
-\bottomrule
-\end{tabular}}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_review_budgets.pdf}
 \caption{\expl{} Simulated reviews needed to close 90\% of the gap between unreviewed and fully reviewed
-downstream scores, legacy OCR (131 records in Butler, 213 in Reeve).}
-\label{tab:review}
-\end{table}
+downstream scores, legacy OCR, for seven review orders. The two ablations of the dynamic queue apply only
+to the two-dimensional goal.}
+\label{fig:review}
+\end{figure}
 
 \section{Optimising: a verifiable reward as a training signal}
 \label{sec:optim}
@@ -348,27 +321,17 @@ lines drawn from a 31,909-line training split of five books. The test protocol w
 line was scored: 500 in-book lines and 500 lines of an unseen French book (Cuvier 1835), two seeds, run
 once. GRPO \citep{shao2024} was run from the base model and after SFT.
 
-\begin{table}[t]
-\centering\small
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Model (seed 1 / seed 2) & Damaged words repaired & Name words (22) & pass@1 in-book & pass@1 Cuvier \\
-\midrule
-Copy the input & 0 & 0 & 0.478 & 0.752 \\
-Base & 0.037 & 0.01 & 0.376 & 0.577 \\
-GRPO from base & 0.006 / 0.034 & 0 / 0 & 0.478 / 0.486 & 0.747 / 0.747 \\
-SFT & 0.399 / 0.410 & 0.44 / 0.36 & 0.561 / 0.554 & 0.703 / 0.710 \\
-SFT then GRPO & 0.394 / 0.406 & 0.42 / 0.33 & 0.567 / 0.562 & 0.718 / 0.726 \\
-\bottomrule
-\end{tabular}}
-\caption{\lck{} Line repair by Qwen3-0.6B on 500 in-book test lines (pass@1 also on 500 lines of an unseen
-French book). A line passes when it is fully correct, so copying a clean line passes.}
-\label{tab:rl}
-\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_reward_training.pdf}
+\caption{\lck{} Line repair by Qwen3-0.6B on 500 test lines per book (filled: seed 1; open: seed 2). A line
+passes when it is fully correct, so copying a clean line passes; the dashed line is the copy-the-input
+baseline. The two right panels are in-book (22 damaged name words).}
+\label{fig:rl}
+\end{figure}
 
 \paragraph{The proxy rose; the target did not.} Judged by pass@1, GRPO from the base model looks like
-progress: 0.38 to 0.48 in-book and 0.58 to 0.75 on the unseen book (Table~\ref{tab:rl}). The zero-action
+progress: 0.38 to 0.48 in-book and 0.58 to 0.75 on the unseen book (Figure~\ref{fig:rl}). The zero-action
 baseline scores nearly the same (0.478 in-book, against 0.478 and 0.486). A clean line copied unchanged passes, and in the last 50 training steps 93\%
 and 85\% of the two seeds' answers were copies of the input. The share of damaged words repaired fell
 below the untrained model in one seed (0.006) and no scientific name was repaired. SFT repaired
@@ -390,7 +353,9 @@ and dash glyphs were scored inconsistently. No trained model was found exploitin
 kind of weakness: not a loophole that an answer triggers, but an incentive under which a conservative
 policy scores well, and it is the one consistent with the GRPO outcome. Under this audit the untrained
 model's confirmed hacking rate was 2.2\% in-book and 3.4\% on the unseen book, above a 2\% reliability
-threshold set in advance. \expl{} A revised reward re-scored the 193,040 saved test answers without
+threshold set in advance.
+
+\paragraph{Re-scoring \expl{}.} A revised reward re-scored the 193,040 saved test answers without
 retraining: no reported conclusion changed, and four of the 30 confirmed violations exposed a sixth hole
 (replacing a damaged word with a different wrong word costs nothing extra). Table~\ref{tab:holes} lists the holes. Statistical screening of
 benchmark items for flaws \citep{truong2025bugs} and human review found different problems here, and the

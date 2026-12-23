@@ -8,8 +8,9 @@ python "$S/ocr_ladder_intervals.py"
 python "$S/cross_representation.py"
 python "$S/review_baselines.py"
 python "$S/fig_ocr_ladder.py"
-# the paper keeps its own copy of the figure
-cp studies/proxy-validity-audit/figures/fig1_ocr_ladder.pdf submissions/aims2027/paper/figures/fig1_ocr_ladder.pdf
+python "$S/fig_audits.py"
+# the paper keeps its own copy of the figures
+cp studies/proxy-validity-audit/figures/fig[1-4]_*.pdf submissions/aims2027/paper/figures/
 python src/freeze.py --verify
 python src/bencao_freeze.py --verify
 python src/level3_score.py verify
