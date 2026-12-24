@@ -15,6 +15,9 @@ python "$S/sensitivity_assisted_label.py"  # the test label discussed with an AI
 python "$S/page_sensitivity.py"            # page subsets, ligature folding, lost taxon-name mentions by class
 python "$S/null_model.py"                  # uniform-error reference for mention survival
 python "$S/reviewer_checks.py"             # checks suggested by independent reviews of the draft
+# exploratory checks of 2026-12-24
+python "$S/fixed_systems.py"               # fixed four systems against re-selected systems; mentions against distinct names
+python "$S/name_resolution.py"             # what a lost taxon-name mention loses (GBIF look-ups read from the saved file)
 # the paper keeps its own copy of the figures
 cp studies/proxy-validity-audit/figures/fig1_ocr_ladder.pdf studies/proxy-validity-audit/figures/fig2_cross_representation.pdf \
    studies/proxy-validity-audit/figures/fig4_reward_training.pdf submissions/aims2027/paper/figures/

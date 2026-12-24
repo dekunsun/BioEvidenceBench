@@ -1,0 +1,117 @@
+subset,left_out,pages,ocr,taxon_mentions,mentions_kept,mention_share_%,distinct_names,names_with_every_mention_kept,names_every_%,names_with_some_mention_kept,names_some_%,mentions_lost,names_with_a_loss,lost_on_two_most_affected_names,lost_on_five_most_affected_names,two_most_affected_names
+all seven pages,0,7,ovis-ocr2,43,23,53.5,29,21,72.4,21,72.4,20,8,12,17,turdidæ; sylviinæ
+all seven pages,0,7,qianfan-ocr,43,26,60.5,29,21,72.4,22,75.9,17,8,9,14,sylviinæ; motacillidæ
+all seven pages,0,7,unlimited-ocr,43,25,58.1,29,21,72.4,22,75.9,18,8,10,15,sylviinæ; turdidæ
+all seven pages,0,7,unlimited-ocr2,43,33,76.7,29,24,82.8,25,86.2,10,5,7,10,sylviinæ; fringillinæ
+without 8992328,1,6,ovis-ocr2,42,22,52.4,28,20,71.4,20,71.4,20,8,12,17,sylviinæ; turdidæ
+without 8992328,1,6,qianfan-ocr,42,25,59.5,28,20,71.4,21,75.0,17,8,9,14,sylviinæ; motacillidæ
+without 8992328,1,6,unlimited-ocr,42,24,57.1,28,20,71.4,21,75.0,18,8,10,15,sylviinæ; turdidæ
+without 8992328,1,6,unlimited-ocr2,42,32,76.2,28,23,82.1,24,85.7,10,5,7,10,sylviinæ; emberizinœ
+without 8992379,1,6,ovis-ocr2,34,14,41.2,20,12,60.0,12,60.0,20,8,12,17,sylviinæ; turdidæ
+without 8992379,1,6,qianfan-ocr,34,17,50.0,20,12,60.0,13,65.0,17,8,9,14,sylviinæ; motacillidæ
+without 8992379,1,6,unlimited-ocr,34,17,50.0,20,13,65.0,14,70.0,17,7,10,15,sylviinæ; turdidæ
+without 8992379,1,6,unlimited-ocr2,34,24,70.6,20,15,75.0,16,80.0,10,5,7,10,sylviinæ; emberizinœ
+without 8992408,1,6,ovis-ocr2,39,20,51.3,26,19,73.1,19,73.1,19,7,12,17,sylviinæ; turdidæ
+without 8992408,1,6,qianfan-ocr,39,23,59.0,26,19,73.1,20,76.9,16,7,9,14,sylviinæ; motacillidæ
+without 8992408,1,6,unlimited-ocr,39,22,56.4,26,19,73.1,20,76.9,17,7,10,15,sylviinæ; turdidæ
+without 8992408,1,6,unlimited-ocr2,39,30,76.9,26,22,84.6,23,88.5,9,4,7,9,sylviinæ; fringillinæ
+without 8992489,1,6,ovis-ocr2,40,22,55.0,26,20,76.9,20,76.9,18,6,12,17,sylviinæ; turdidæ
+without 8992489,1,6,qianfan-ocr,40,23,57.5,26,18,69.2,19,73.1,17,8,9,14,sylviinæ; motacillidæ
+without 8992489,1,6,unlimited-ocr,40,23,57.5,26,19,73.1,20,76.9,17,7,10,15,sylviinæ; turdidæ
+without 8992489,1,6,unlimited-ocr2,40,31,77.5,26,22,84.6,23,88.5,9,4,7,9,sylviinæ; emberizinœ
+without 8992643,1,6,ovis-ocr2,34,20,58.8,26,18,69.2,18,69.2,14,8,6,11,sylviinæ; motacillidæ
+without 8992643,1,6,qianfan-ocr,34,20,58.8,26,18,69.2,18,69.2,14,8,6,11,sylviinæ; motacillidæ
+without 8992643,1,6,unlimited-ocr,34,20,58.8,26,18,69.2,18,69.2,14,8,6,11,sylviinæ; motacillidæ
+without 8992643,1,6,unlimited-ocr2,34,27,79.4,26,21,80.8,22,84.6,7,5,4,7,sylviinæ; fringillinæ
+without 8992644,1,6,ovis-ocr2,34,21,61.8,26,19,73.1,19,73.1,13,7,6,11,sylviinæ; motacillidæ
+without 8992644,1,6,qianfan-ocr,34,26,76.5,26,22,84.6,22,84.6,8,4,6,8,sylviinæ; motacillidæ
+without 8992644,1,6,unlimited-ocr,34,23,67.6,26,19,73.1,20,76.9,11,7,6,9,sylviinæ; motacillidæ
+without 8992644,1,6,unlimited-ocr2,34,27,79.4,26,21,80.8,22,84.6,7,5,4,7,sylviinæ; emberizinœ
+without 8992647,1,6,ovis-ocr2,35,19,54.3,24,18,75.0,18,75.0,16,6,12,15,sylviinæ; turdidæ
+without 8992647,1,6,qianfan-ocr,35,22,62.9,24,18,75.0,19,79.2,13,6,9,12,sylviinæ; turdidæ
+without 8992647,1,6,unlimited-ocr,35,21,60.0,24,18,75.0,19,79.2,14,6,10,13,sylviinæ; turdidæ
+without 8992647,1,6,unlimited-ocr2,35,27,77.1,24,21,87.5,21,87.5,8,3,7,8,sylviinæ; emberizinœ
+without 8992328 8992379,2,5,ovis-ocr2,33,13,39.4,19,11,57.9,11,57.9,20,8,12,17,turdidæ; sylviinæ
+without 8992328 8992379,2,5,qianfan-ocr,33,16,48.5,19,11,57.9,12,63.2,17,8,9,14,sylviinæ; motacillidæ
+without 8992328 8992379,2,5,unlimited-ocr,33,16,48.5,19,12,63.2,13,68.4,17,7,10,15,sylviinæ; turdidæ
+without 8992328 8992379,2,5,unlimited-ocr2,33,23,69.7,19,14,73.7,15,78.9,10,5,7,10,sylviinæ; fringillinæ
+without 8992328 8992408,2,5,ovis-ocr2,38,19,50.0,25,18,72.0,18,72.0,19,7,12,17,turdidæ; sylviinæ
+without 8992328 8992408,2,5,qianfan-ocr,38,22,57.9,25,18,72.0,19,76.0,16,7,9,14,sylviinæ; motacillidæ
+without 8992328 8992408,2,5,unlimited-ocr,38,21,55.3,25,18,72.0,19,76.0,17,7,10,15,sylviinæ; turdidæ
+without 8992328 8992408,2,5,unlimited-ocr2,38,29,76.3,25,21,84.0,22,88.0,9,4,7,9,sylviinæ; motacillidæ
+without 8992328 8992489,2,5,ovis-ocr2,39,21,53.8,25,19,76.0,19,76.0,18,6,12,17,turdidæ; sylviinæ
+without 8992328 8992489,2,5,qianfan-ocr,39,22,56.4,25,17,68.0,18,72.0,17,8,9,14,sylviinæ; motacillidæ
+without 8992328 8992489,2,5,unlimited-ocr,39,22,56.4,25,18,72.0,19,76.0,17,7,10,15,sylviinæ; turdidæ
+without 8992328 8992489,2,5,unlimited-ocr2,39,30,76.9,25,21,84.0,22,88.0,9,4,7,9,sylviinæ; motacilla melanocephala
+without 8992328 8992643,2,5,ovis-ocr2,33,19,57.6,25,17,68.0,17,68.0,14,8,6,11,motacillidæ; sylviinæ
+without 8992328 8992643,2,5,qianfan-ocr,33,19,57.6,25,17,68.0,17,68.0,14,8,6,11,motacillidæ; sylviinæ
+without 8992328 8992643,2,5,unlimited-ocr,33,19,57.6,25,17,68.0,17,68.0,14,8,6,11,motacillidæ; sylviinæ
+without 8992328 8992643,2,5,unlimited-ocr2,33,26,78.8,25,20,80.0,21,84.0,7,5,4,7,sylviinæ; fringillinæ
+without 8992328 8992644,2,5,ovis-ocr2,33,20,60.6,25,18,72.0,18,72.0,13,7,6,11,motacillidæ; sylviinæ
+without 8992328 8992644,2,5,qianfan-ocr,33,25,75.8,25,21,84.0,21,84.0,8,4,6,8,motacillidæ; sylviinæ
+without 8992328 8992644,2,5,unlimited-ocr,33,22,66.7,25,18,72.0,19,76.0,11,7,6,9,motacillidæ; sylviinæ
+without 8992328 8992644,2,5,unlimited-ocr2,33,26,78.8,25,20,80.0,21,84.0,7,5,4,7,sylviinæ; fringillinæ
+without 8992328 8992647,2,5,ovis-ocr2,34,18,52.9,23,17,73.9,17,73.9,16,6,12,15,turdidæ; sylviinæ
+without 8992328 8992647,2,5,qianfan-ocr,34,21,61.8,23,17,73.9,18,78.3,13,6,9,12,sylviinæ; turdidæ
+without 8992328 8992647,2,5,unlimited-ocr,34,20,58.8,23,17,73.9,18,78.3,14,6,10,13,sylviinæ; turdidæ
+without 8992328 8992647,2,5,unlimited-ocr2,34,26,76.5,23,20,87.0,20,87.0,8,3,7,8,sylviinæ; fringillinæ
+without 8992379 8992408,2,5,ovis-ocr2,30,11,36.7,17,10,58.8,10,58.8,19,7,12,17,turdidæ; sylviinæ
+without 8992379 8992408,2,5,qianfan-ocr,30,14,46.7,17,10,58.8,11,64.7,16,7,9,14,sylviinæ; turdidæ
+without 8992379 8992408,2,5,unlimited-ocr,30,14,46.7,17,11,64.7,12,70.6,16,6,10,15,sylviinæ; turdidæ
+without 8992379 8992408,2,5,unlimited-ocr2,30,21,70.0,17,13,76.5,14,82.4,9,4,7,9,sylviinæ; motacilla melanocephala
+without 8992379 8992489,2,5,ovis-ocr2,31,13,41.9,17,11,64.7,11,64.7,18,6,12,17,turdidæ; sylviinæ
+without 8992379 8992489,2,5,qianfan-ocr,31,14,45.2,17,9,52.9,10,58.8,17,8,9,14,sylviinæ; turdidæ
+without 8992379 8992489,2,5,unlimited-ocr,31,15,48.4,17,11,64.7,12,70.6,16,6,10,15,sylviinæ; turdidæ
+without 8992379 8992489,2,5,unlimited-ocr2,31,22,71.0,17,13,76.5,14,82.4,9,4,7,9,sylviinæ; motacilla melanocephala
+without 8992379 8992643,2,5,ovis-ocr2,25,11,44.0,17,9,52.9,9,52.9,14,8,6,11,turdidæ; sylviinæ
+without 8992379 8992643,2,5,qianfan-ocr,25,11,44.0,17,9,52.9,9,52.9,14,8,6,11,turdidæ; sylviinæ
+without 8992379 8992643,2,5,unlimited-ocr,25,12,48.0,17,10,58.8,10,58.8,13,7,6,11,turdidæ; sylviinæ
+without 8992379 8992643,2,5,unlimited-ocr2,25,18,72.0,17,12,70.6,13,76.5,7,5,4,7,sylviinæ; motacillidæ
+without 8992379 8992644,2,5,ovis-ocr2,25,12,48.0,17,10,58.8,10,58.8,13,7,6,11,turdidæ; motacillidæ
+without 8992379 8992644,2,5,qianfan-ocr,25,17,68.0,17,13,76.5,13,76.5,8,4,6,8,sylviinæ; motacillidæ
+without 8992379 8992644,2,5,unlimited-ocr,25,15,60.0,17,11,64.7,12,70.6,10,6,6,9,sylviinæ; motacillidæ
+without 8992379 8992644,2,5,unlimited-ocr2,25,18,72.0,17,12,70.6,13,76.5,7,5,4,7,sylviinæ; emberizinœ
+without 8992379 8992647,2,5,ovis-ocr2,26,10,38.5,15,9,60.0,9,60.0,16,6,12,15,sylviinæ; turdidæ
+without 8992379 8992647,2,5,qianfan-ocr,26,13,50.0,15,9,60.0,10,66.7,13,6,9,12,sylviinæ; turdidæ
+without 8992379 8992647,2,5,unlimited-ocr,26,13,50.0,15,10,66.7,11,73.3,13,5,10,13,sylviinæ; turdidæ
+without 8992379 8992647,2,5,unlimited-ocr2,26,18,69.2,15,12,80.0,12,80.0,8,3,7,8,sylviinæ; fringillinæ
+without 8992408 8992489,2,5,ovis-ocr2,36,19,52.8,23,18,78.3,18,78.3,17,5,12,17,turdidæ; sylviinæ
+without 8992408 8992489,2,5,qianfan-ocr,36,20,55.6,23,16,69.6,17,73.9,16,7,9,14,sylviinæ; motacillidæ
+without 8992408 8992489,2,5,unlimited-ocr,36,20,55.6,23,17,73.9,18,78.3,16,6,10,15,sylviinæ; turdidæ
+without 8992408 8992489,2,5,unlimited-ocr2,36,28,77.8,23,20,87.0,21,91.3,8,3,7,8,sylviinæ; motacillidæ
+without 8992408 8992643,2,5,ovis-ocr2,30,17,56.7,23,16,69.6,16,69.6,13,7,6,11,motacillidæ; sylviinæ
+without 8992408 8992643,2,5,qianfan-ocr,30,17,56.7,23,16,69.6,16,69.6,13,7,6,11,motacillidæ; sylviinæ
+without 8992408 8992643,2,5,unlimited-ocr,30,17,56.7,23,16,69.6,16,69.6,13,7,6,11,motacillidæ; sylviinæ
+without 8992408 8992643,2,5,unlimited-ocr2,30,24,80.0,23,19,82.6,20,87.0,6,4,4,6,sylviinæ; motacilla melanocephala
+without 8992408 8992644,2,5,ovis-ocr2,30,18,60.0,23,17,73.9,17,73.9,12,6,6,11,turdidæ; sylviinæ
+without 8992408 8992644,2,5,qianfan-ocr,30,23,76.7,23,20,87.0,20,87.0,7,3,6,7,motacillidæ; sylviinæ
+without 8992408 8992644,2,5,unlimited-ocr,30,20,66.7,23,17,73.9,18,78.3,10,6,6,9,motacillidæ; sylviinæ
+without 8992408 8992644,2,5,unlimited-ocr2,30,24,80.0,23,19,82.6,20,87.0,6,4,4,6,sylviinæ; motacillidæ
+without 8992408 8992647,2,5,ovis-ocr2,31,16,51.6,21,16,76.2,16,76.2,15,5,12,15,turdidæ; sylviinæ
+without 8992408 8992647,2,5,qianfan-ocr,31,19,61.3,21,16,76.2,17,81.0,12,5,9,12,sylviinæ; turdidæ
+without 8992408 8992647,2,5,unlimited-ocr,31,18,58.1,21,16,76.2,17,81.0,13,5,10,13,sylviinæ; turdidæ
+without 8992408 8992647,2,5,unlimited-ocr2,31,24,77.4,21,19,90.5,19,90.5,7,2,7,7,sylviinæ; fringillinæ
+without 8992489 8992643,2,5,ovis-ocr2,31,19,61.3,23,17,73.9,17,73.9,12,6,6,11,turdidæ; sylviinæ
+without 8992489 8992643,2,5,qianfan-ocr,31,17,54.8,23,15,65.2,15,65.2,14,8,6,11,turdidæ; sylviinæ
+without 8992489 8992643,2,5,unlimited-ocr,31,18,58.1,23,16,69.6,16,69.6,13,7,6,11,turdidæ; sylviinæ
+without 8992489 8992643,2,5,unlimited-ocr2,31,25,80.6,23,19,82.6,20,87.0,6,4,4,6,sylviinæ; motacilla melanocephala
+without 8992489 8992644,2,5,ovis-ocr2,31,20,64.5,23,18,78.3,18,78.3,11,5,6,11,turdidæ; sylviinæ
+without 8992489 8992644,2,5,qianfan-ocr,31,23,74.2,23,19,82.6,19,82.6,8,4,6,8,motacillidæ; sylviinæ
+without 8992489 8992644,2,5,unlimited-ocr,31,21,67.7,23,17,73.9,18,78.3,10,6,6,9,motacillidæ; sylviinæ
+without 8992489 8992644,2,5,unlimited-ocr2,31,25,80.6,23,19,82.6,20,87.0,6,4,4,6,sylviinæ; motacilla melanocephala
+without 8992489 8992647,2,5,ovis-ocr2,32,18,56.2,21,17,81.0,17,81.0,14,4,12,14,turdidæ; sylviinæ
+without 8992489 8992647,2,5,qianfan-ocr,32,19,59.4,21,15,71.4,16,76.2,13,6,9,12,sylviinæ; turdidæ
+without 8992489 8992647,2,5,unlimited-ocr,32,19,59.4,21,16,76.2,17,81.0,13,5,10,13,sylviinæ; turdidæ
+without 8992489 8992647,2,5,unlimited-ocr2,32,25,78.1,21,19,90.5,19,90.5,7,2,7,7,sylviinæ; emberizinœ
+without 8992643 8992644,2,5,ovis-ocr2,25,18,72.0,21,16,76.2,16,76.2,7,5,4,7,motacillidæ; fringillinæ
+without 8992643 8992644,2,5,qianfan-ocr,25,20,80.0,21,18,85.7,18,85.7,5,3,4,5,motacillidæ; motacilla melanocephala
+without 8992643 8992644,2,5,unlimited-ocr,25,18,72.0,21,16,76.2,16,76.2,7,5,4,7,motacillidæ; fringillinæ
+without 8992643 8992644,2,5,unlimited-ocr2,25,21,84.0,21,17,81.0,18,85.7,4,4,2,4,emberizinœ; fringillinæ
+without 8992643 8992647,2,5,ovis-ocr2,26,16,61.5,21,15,71.4,15,71.4,10,6,6,9,turdidæ; sylviinæ
+without 8992643 8992647,2,5,qianfan-ocr,26,16,61.5,21,15,71.4,15,71.4,10,6,6,9,turdidæ; sylviinæ
+without 8992643 8992647,2,5,unlimited-ocr,26,16,61.5,21,15,71.4,15,71.4,10,6,6,9,turdidæ; sylviinæ
+without 8992643 8992647,2,5,unlimited-ocr2,26,21,80.8,21,18,85.7,18,85.7,5,3,4,5,sylviinæ; fringillinæ
+without 8992644 8992647,2,5,ovis-ocr2,26,17,65.4,21,16,76.2,16,76.2,9,5,6,9,turdidæ; sylviinæ
+without 8992644 8992647,2,5,qianfan-ocr,26,22,84.6,21,19,90.5,19,90.5,4,2,4,4,sylviinæ; emberizinœ
+without 8992644 8992647,2,5,unlimited-ocr,26,19,73.1,21,16,76.2,17,81.0,7,5,4,7,sylviinæ; fringillinæ
+without 8992644 8992647,2,5,unlimited-ocr2,26,21,80.8,21,18,85.7,18,85.7,5,3,4,5,sylviinæ; fringillinæ

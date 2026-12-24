@@ -1,0 +1,25 @@
+gold_string,ocr_reading,orthographic_class,version_mention_pairs,distinct_mentions,gold_match,gold_rank,gold_key,gold_gbif_name,reading_match,reading_rank,reading_key,reading_gbif_name,nomenclatural_verdict
+Aedon galactodes,Aedon salactodes,5 letters changed,1,1,EXACT,species,11363027,Aedon galactodes,HIGHERRANK,genus,4850583,"Aëdon Forster, 1817",a different taxon
+Lusciniola schwarzi,Lusciola schwarzi,5 letters changed,1,1,HIGHERRANK,genus,7468026,"Lusciniola Gray, 1841",HIGHERRANK,genus,4575931,"Lusciola Keyserling & Blasius, 1840",a different taxon
+MOTACILLIDÆ,MOTACILLIDA,5 letters changed,3,3,EXACT,family,5257,Motacillidae,NONE,,,,no match for the OCR reading
+TURDIDÆ,TURDIDE,5 letters changed,3,3,EXACT,family,5290,Turdidae,NONE,,,,no match for the OCR reading
+Aedon familiaris,Accon familiaris,5 letters changed,1,1,HIGHERRANK,genus,4850583,"Aëdon Forster, 1817",NONE,,,,no match for the OCR reading
+Aedon galactodes,Accon galactodes,5 letters changed,1,1,EXACT,species,11363027,Aedon galactodes,NONE,,,,no match for the OCR reading
+MOTACILLIDÆ,MOTACILLID.E,5 letters changed,1,1,EXACT,family,5257,Motacillidae,NONE,,,,no match for the OCR reading
+SYLVIINÆ,SYLVINAE,5 letters changed,12,6,NONE,,,,NONE,,,,not testable: the gold string has no match in the backbone
+Emberizinœ,Emberizinae,4 æ and œ interchanged,4,1,NONE,,,,NONE,,,,not testable: the gold string has no match in the backbone
+SYLVIINÆ,SYLVIIINÆ,5 letters changed,4,4,NONE,,,,NONE,,,,not testable: the gold string has no match in the backbone
+FRINGILLINÆ,FRINGILLINE,5 letters changed,3,1,NONE,,,,NONE,,,,not testable: the gold string has no match in the backbone
+SYLVIINÆ,SYLVIINE,5 letters changed,3,3,NONE,,,,NONE,,,,not testable: the gold string has no match in the backbone
+SYLVIINÆ,SYLVIINAE,2 ligature spelled out,2,2,NONE,,,,NONE,,,,not testable: the gold string has no match in the backbone
+M. leucura,M. leucora,5 letters changed,1,1,NONE,,,,NONE,,,,not testable: the gold string has no match in the backbone
+SYLVIINÆ,SYLVIIINE,5 letters changed,1,1,NONE,,,,NONE,,,,not testable: the gold string has no match in the backbone
+SYLVIINÆ,SYLVILINÆ,5 letters changed,1,1,NONE,,,,NONE,,,,not testable: the gold string has no match in the backbone
+SYLVIINÆ,SYLVILNÆ,5 letters changed,1,1,NONE,,,,NONE,,,,not testable: the gold string has no match in the backbone
+TURDIDÆ,TURDIDAE,2 ligature spelled out,10,6,EXACT,family,5290,Turdidae,EXACT,family,5290,Turdidae,same taxon
+MOTACILLIDÆ,MOTACILLIDAE,2 ligature spelled out,6,3,EXACT,family,5257,Motacillidae,EXACT,family,5257,Motacillidae,same taxon
+Motacilla melanocephala,Motacilla melanocophala,5 letters changed,2,1,EXACT,species,9102728,"Motacilla melanocephala J.F.Gmelin, 1789",FUZZY,species,9102728,"Motacilla melanocephala J.F.Gmelin, 1789",same taxon
+FRINGILLIDÆ,FRINGILLIDAE,2 ligature spelled out,1,1,EXACT,family,5242,Fringillidae,EXACT,family,5242,Fringillidae,same taxon
+Lusciniola schwarzi,Lusciniola schwarz,5 letters changed,1,1,HIGHERRANK,genus,7468026,"Lusciniola Gray, 1841",HIGHERRANK,genus,7468026,"Lusciniola Gray, 1841",same taxon
+Motacilla melanocephala,Motacilla melanoccephala,5 letters changed,1,1,EXACT,species,9102728,"Motacilla melanocephala J.F.Gmelin, 1789",FUZZY,species,9102728,"Motacilla melanocephala J.F.Gmelin, 1789",same taxon
+Motacilla melanocephala,Motacilla melanocphala,5 letters changed,1,1,EXACT,species,9102728,"Motacilla melanocephala J.F.Gmelin, 1789",FUZZY,species,9102728,"Motacilla melanocephala J.F.Gmelin, 1789",same taxon

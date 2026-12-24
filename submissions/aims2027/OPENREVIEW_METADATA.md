@@ -21,36 +21,38 @@ AI measurement science, validity, proxy metrics, criterion validity, OCR evaluat
 In one document-to-database pipeline, a character-error threshold, a two-model agreement flag and a verifiable RL reward each failed to justify the decision made from it, and the criterion used to check the first turned out to be a fragile proxy too.
 ```
 
-## Abstract (default, version B; identical to the paper, 254 words)
+## Abstract (default; identical to the paper, 273 words)
+
+Chosen by the author on 2026-12-24: the taxon-name opening, followed at once by its qualification.
 
 ```
-On seven pages of a 1907 bird book (Butler), a 0.5% median character-error threshold rejected 11 of the 12 OCR systems that kept at least 90% of annotated mentions exactly; three of the four it accepted kept fewer, a count that depends on pages and matching. A pre-registered two-model agreement flag accepted 130 of 131 and 211 of 213 legacy-OCR records in two books, so its 50 and 75 errors were nearly all the errors there were. A 0.6B model trained with a verifiable reward (GRPO) matched the pass rate of copying its input while repairing almost nothing. When does a metric that guides development also justify a decision? We audit this distinction between compasses and certificates at three stages of BioEvidenceBench, a pipeline that turns scanned biodiversity books into records. Over 24 OCR versions, page character error rate (CER) was a weak to moderate compass; as a certificate it failed because a median hides the worst pages and string length compounds their errors, as a uniform-error reference shows for the four accepted systems. The criterion itself, exact survival of gold mentions, was a proxy too: the set of passing systems ranged from none to eleven across page subsets, most lost taxon-name mentions were five repeated headings with a ligature, and in the second book (Reeve, 1849) every shortfall vanished once one ligature was normalised. A look-up in modern OCR removed nearly all the errors that a second model removed. All threshold analyses are exploratory, on 16 test pages in two books reported separately.
+Four OCR systems with median page character error rates (CER) below 0.5% preserved 53-77% of the 43 annotated taxon-name mentions on seven pages of a 1907 bird book (Butler). Without two pages of recurring ligature-bearing headings, the removal that helps them most, the same four preserved 72-84% (of 25), and the eight systems then under the threshold 72-96%. A pre-registered two-model agreement flag accepted 130 of 131 and 211 of 213 legacy-OCR records in two books, so its 50 and 75 errors were nearly all the errors there were. A 0.6B model trained with a verifiable reward (GRPO) matched the pass rate of copying its input while repairing almost nothing. When does a metric that guides development also justify a decision? We audit this distinction between compasses and certificates at three stages of BioEvidenceBench, a pipeline that turns scanned biodiversity books into records. Over 24 OCR versions, page CER was a weak to moderate compass. As a certificate it erred both ways: a 0.5% threshold rejected 11 of the 12 systems that kept 90% of all primary mentions, and three of the four it accepted kept fewer on all seven pages, because a median hides the worst pages. The criterion itself, exact survival of gold mentions, was a proxy too: most lost taxon-name mentions were five ligatured headings, a spelled-out ligature resolved to the same taxon (three family names), and in the second book (Reeve, 1849) every shortfall vanished once one ligature was normalised. A look-up in modern OCR removed nearly all the errors that a second model removed. All threshold analyses are exploratory, on 16 test pages in two books reported separately.
 ```
 
-## Alternative abstract (version A; 266 words)
+## Alternative abstract (opens with false rejection and false acceptance; 271 words)
 
-Not in the paper. If it is used, the body must print "23 to 33 of 43 taxon-name mentions (53 to 77%)" again
-(the counts are in `studies/proxy-validity-audit/tables/threshold_per_system.csv`) and the claim matrix needs a
-row for it.
+Not in the paper. Every number in it is already in the paper's body and in the claim matrix (rows M07, N04),
+so using it means replacing the abstract in `paper/main.tex` and recompiling; `scripts/paper_numbers.py`
+then checks it.
 
 ```
-On seven pages of a 1907 bird book (Butler), four OCR systems with median page character error rates (CER) below 0.5% reproduced only 53-77% of annotated taxon-name mentions under exact matching. The finding is sensitive to page composition and to ligature normalisation: across page subsets the number of systems under 0.5% ranged from none to eleven, and most of the lost mentions were five repeated headings with a ligature. A pre-registered two-model agreement flag accepted 130 of 131 and 211 of 213 legacy-OCR records in two books, so its 50 and 75 errors were nearly all the errors there were. A 0.6B model trained with a verifiable reward (GRPO) matched the pass rate of copying its input while repairing almost nothing. When does a metric that guides development also justify a decision? We audit this distinction between compasses and certificates at three stages of BioEvidenceBench, a pipeline that turns scanned biodiversity books into records. Over 24 OCR versions, page CER was a weak to moderate compass; as a certificate it failed because a median hides the worst pages and string length compounds their errors, as a uniform-error reference shows for the four accepted systems. The criterion itself, exact survival of gold mentions, was a proxy too: a 0.5% threshold also rejected 11 of the 12 systems that kept 90% of all mentions, and in the second book (Reeve, 1849) every shortfall vanished once one ligature was normalised. A look-up in modern OCR removed nearly all the errors that a second model removed. All threshold analyses are exploratory, on 16 test pages in two books reported separately.
+On seven pages of a 1907 bird book (Butler), a threshold of 0.5% on median page character error rate (CER) erred both ways: it rejected 11 of the 12 OCR systems that kept 90% of all primary mentions (false rejections), and three of the four it accepted kept fewer (false acceptances). Those four preserved 53-77% of the 43 taxon-name mentions; without two pages of recurring ligature-bearing headings, the removal that helps them most, they preserved 72-84% (of 25), and the eight systems then under the threshold 72-96%. A pre-registered two-model agreement flag accepted 130 of 131 and 211 of 213 legacy-OCR records in two books, so its 50 and 75 errors were nearly all the errors there were. A 0.6B model trained with a verifiable reward (GRPO) matched the pass rate of copying its input while repairing almost nothing. When does a metric that guides development also justify a decision? We audit this distinction between compasses and certificates at three stages of BioEvidenceBench, a pipeline that turns scanned biodiversity books into records. Over 24 OCR versions, page CER was a weak to moderate compass; as a certificate it failed because a median hides the worst pages. The criterion itself, exact survival of gold mentions, was a proxy too: most lost taxon-name mentions were five ligatured headings, a spelled-out ligature resolved to the same taxon (three family names), and in the second book (Reeve, 1849) every shortfall vanished once one ligature was normalised. A look-up in modern OCR removed nearly all the errors that a second model removed. All threshold analyses are exploratory, on 16 test pages in two books reported separately.
 ```
 
-## Why version B is the default
+## The two openings compared
 
-| | Version A | Version B |
+| | Default | Alternative |
 | --- | --- | --- |
-| First sentence | Four systems under 0.5% CER reproduced 53-77% of taxon-name mentions | A 0.5% threshold rejected 11 of the 12 systems that kept 90% of mentions; three of the four accepted kept fewer |
-| Holds across the 63 Butler page subsets | Where any version passes, one under 90% of taxon-name mentions is found in 38 of 40 subsets; but no version passes in 23, and none passes on mean page CER | The rejection half holds in 62 of 63 subsets; the acceptance half is flagged in the sentence itself as depending on pages and matching |
-| With ligatures folded | 53-77% becomes 67-77% (29 to 33 of 43) | 11 of 12 becomes 12 of 15; three of four becomes one of four |
-| What a sceptical reader says | 51 of the 65 lost mentions are five repeated headings; a representation artefact read as loss of names | A two-sided error of a threshold is a decision error, which is the paper's subject |
-| Relation to the logged plan | 0.5% was the logged headline threshold; the taxon reading was added afterwards as a description | 0.5% and the 90% of primary mentions are the rule as logged |
-| Risk | Striking, but the most fragile claim leads | Less striking; needs the reader to hold two directions at once |
+| First sentence | Four systems under 0.5% CER preserved 53-77% of the 43 taxon-name mentions | A 0.5% threshold rejected 11 of the 12 systems that kept 90% of primary mentions; three of the four it accepted kept fewer |
+| Denominator of the first number | 43 taxon-name mentions (25 on five pages) | 137 primary mentions of five fields |
+| Qualification given at once | The same four on five pages (72-84%), named as the removal most favourable to them; the eight systems then qualifying (72-96%) | The taxon-name range and the same five-page qualification, in the second sentence |
+| Across page subsets | The four stay under 90% of taxon-name mentions in all 28 subsets that leave out one or two pages (27 with ligatures folded); they keep 37-85% | False rejections: at least half of the adequate versions rejected in 62 of 63 subsets. False acceptances: none on the five-page subset |
+| With ligatures folded | 53-77% becomes 67-77% | 11 of 12 becomes 12 of 15; three of four becomes one of four |
+| What a sceptical reader says | 51 of the 65 lost mentions are five ligatured headings; where testable, a spelled-out ligature is the same taxon | A two-sided error of a threshold is a decision error; less striking |
+| Relation to the logged plan | 0.5% was the logged threshold; the taxon-name reading is a descriptive addition with its own denominator | 0.5% and 90% of primary mentions are the rule as logged |
 
-Six model reviews of the draft (2026-12-23) agreed that the threshold counts are the weakest numbers of the paper
-and that the two-sided error and the audit of the criterion are its strongest new content. Version B leads with
-the first and states the second; version A leads with the number most exposed to the ligature criticism.
+Both versions state the same facts; they differ in which is read first. Eight model reviews of drafts
+(six on 2026-12-23, two on 2026-12-24) found no numeric error in either; their wording changes are applied to both.
 
 ## Other fields
 

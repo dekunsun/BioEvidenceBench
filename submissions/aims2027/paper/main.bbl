@@ -1,4 +1,4 @@
-\begin{thebibliography}{19}
+\begin{thebibliography}{20}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -25,6 +25,11 @@ Meera Desai, Sang~T. Truong, Hanna Wallach, Alex Chouldechova, A.~Feder Cooper,
 \newblock {BHL} {OCR} leaderboard and datasets \texttt{bhl-impact-gt} ({IMPACT}
   expert transcriptions, {CC BY} 3.0) and \texttt{bhl-metadata} ({CC0}).
 \newblock \url{https://finebooks-readme.static.hf.space/README.md}, 2026.
+
+\bibitem[{GBIF}(2026)]{gbif}
+{GBIF}.
+\newblock Species {API} (v1), \texttt{species/match}.
+\newblock \url{https://techdocs.gbif.org/en/openapi/v1/species}, 2026.
 
 \bibitem[Guerdan et~al.(2025)Guerdan, Barocas, Holstein, Wallach, Wu, and
   Chouldechova]{guerdan2025}

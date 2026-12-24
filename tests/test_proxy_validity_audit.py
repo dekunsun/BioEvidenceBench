@@ -112,3 +112,46 @@ def test_every_number_in_the_paper_is_accounted_for():
     problems = [p for p in problems if "pdftotext not available" not in p]
     assert not problems, problems
     assert (out.status != "UNACCOUNTED").all() and len(out) > 250
+
+
+def test_fixed_four_against_reselected_systems():
+    """Removing pages changes the pages and the set of qualifying systems; the two are kept apart."""
+    f = pd.read_csv(TABLES / "fixed_vs_reselected.csv")
+    assert f.groupby("left_out").subset.nunique().to_dict() == {0: 1, 1: 7, 2: 21}
+    a = f[f.subset == "all seven pages"].set_index("set")
+    # on all pages the two sets are the same four versions
+    assert a.loc["fixed four", "versions"] == a.loc["re-selected", "versions"] == 4
+    assert a.loc["fixed four", "taxon_kept_exact"] == "23-33" and a.loc["fixed four", "taxon_mentions"] == 43
+    b = f[f.subset == "without 8992643 8992644"].set_index("set")
+    assert (b.loc["fixed four", "taxon_kept_exact"], b.loc["re-selected", "taxon_kept_exact"]) == ("18-21", "18-24")
+    assert (b.loc["fixed four", "versions"], b.loc["re-selected", "versions"]) == (4, 8)
+    # two denominators on the same rows: primary mentions and taxon-name mentions
+    assert b.loc["fixed four", "primary_mentions"] == 89 and b.loc["fixed four", "taxon_mentions"] == 25
+    assert b.loc["fixed four", "under_90_primary_exact"] == 0 and b.loc["fixed four", "under_90_taxon_exact"] == 4
+    fixed = f[(f.set == "fixed four") & (f.left_out > 0)]
+    assert len(fixed) == 28 and (fixed.under_90_taxon_exact == 4).all()
+
+
+def test_names_and_mentions_are_counted_separately():
+    n = pd.read_csv(TABLES / "name_level.csv")
+    a = n[n.left_out == 0]
+    assert len(a) == 4 and set(a.taxon_mentions) == {43} and set(a.distinct_names) == {29}
+    assert (a.names_with_every_mention_kept <= a.names_with_some_mention_kept).all()
+    assert (a.mentions_kept + a.mentions_lost == a.taxon_mentions).all()
+    assert (a.lost_on_two_most_affected_names <= a.mentions_lost).all()
+    # by distinct name each version keeps a larger share than by mention
+    assert (a["names_every_%"] > a["mention_share_%"]).all()
+
+
+def test_name_resolution_reads_saved_lookups():
+    """The GBIF look-ups are saved; every pair of the table is in the saved file, so no network is needed."""
+    import json
+    r = pd.read_csv(TABLES / "name_resolution.csv")
+    saved = {json.loads(line)["query"] for line in
+             (ROOT / "studies" / "proxy-validity-audit" / "results" / "gbif_readings" / "gbif_responses.jsonl").read_text(encoding="utf-8").splitlines()}
+    assert r.version_mention_pairs.sum() == 65
+    assert len(saved) >= r.gold_string.nunique()
+    lig = r[r.orthographic_class.str.startswith("2 ")]
+    # where it can be tested, a ligature spelled out resolves to the same taxon
+    assert set(lig[~lig.nomenclatural_verdict.str.startswith("not testable")].nomenclatural_verdict) == {"same taxon"}
+    assert r[r.nomenclatural_verdict.str.startswith("not testable")].gold_key.isna().all()

@@ -1,0 +1,5 @@
+ocr,predictions,gold_mentions,right_exact,value_f1_exact,taxon_values_wrong_exact_but_equal_when_folded,all_values_wrong_exact_but_equal_when_folded,value_f1_if_folded_values_counted
+ovis-ocr2,137,137,113,0.825,10,10,0.898
+qianfan-ocr,137,137,113,0.825,3,3,0.847
+unlimited-ocr,137,137,113,0.825,6,6,0.869
+unlimited-ocr2,134,137,121,0.893,0,0,0.893

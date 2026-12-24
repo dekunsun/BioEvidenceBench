@@ -100,7 +100,7 @@ for the analyses new to this paper; it is not an end-to-end reproduction.
 | | Level 1: result verification | Level 2: analysis reproduction | Level 3: end-to-end reproduction |
 | --- | --- | --- | --- |
 | What it means | Check the committed results, tables and freeze hashes | Re-run the analyses from saved model outputs and prediction records; recompute statistics; redraw figures | Fetch the raw data again, call OCR and the LLMs, retrain the models, produce every result |
-| How far it is implemented | Implemented: three freeze checks, 219 unit tests, and `scripts/claim_matrix.py`, which checks 326 printed values of 39 claims against committed files, `scripts/paper_numbers.py`, which accounts for every number in the LaTeX source, and 8 regression tests | Implemented and run for the new analyses (modules A to C, figures 1 to 4). The scripts of the earlier analyses are in `src/` and `rl/` and read saved outputs, but they were not re-run for this paper | Not implemented as one command and not attempted. The steps exist as separate scripts (fetching, run scripts, training) |
+| How far it is implemented | Implemented: three freeze checks, 222 unit tests, and `scripts/claim_matrix.py`, which checks 373 printed values of 41 claims against committed files, `scripts/paper_numbers.py`, which accounts for every number in the LaTeX source, and 11 regression tests | Implemented and run for the new analyses (modules A to C, figures 1 to 4). The scripts of the earlier analyses are in `src/` and `rl/` and read saved outputs, but they were not re-run for this paper | Not implemented as one command and not attempted. The steps exist as separate scripts (fetching, run scripts, training) |
 | Data needed | The repository | The repository, including saved predictions and raw responses in `results/` | Network sources (BHL, the FineBooks leaderboard, Kanripo), the page images, and the author's gold labels, which are not regenerated |
 | Dependencies | `requirements-lock.txt` | `requirements-lock.txt` | The same, plus the training stack in `rl/training/` and provider SDKs |
 | Network | No | No (run with the network switched off) | Yes |
@@ -155,7 +155,7 @@ switched off (`unshare -n`).
 ## 7. Claim-to-evidence matrix and number checks
 
 [`CLAIM_EVIDENCE_MATRIX.csv`](CLAIM_EVIDENCE_MATRIX.csv) has one row for each claim of the paper
-(abstract, body, figures, tables, captions, discussion): 39 rows after the revision of 2026-12-23. Each
+(abstract, body, figures, tables, captions, discussion): 41 rows after the revisions of 2026-12-23 and 2026-12-24. Each
 row gives the paper section, the figure or table, the printed value, numerator and denominator, the
 data and split, the evidence tier, the freeze manifest that governs it, the source files, the
 analysis script, the output file, the command, how it was verified, a separate entry for the review
@@ -163,11 +163,11 @@ of the whole claim, and its limitations.
 
 Two scripts do the checking, and `reproduce.sh` runs both.
 
-- `scripts/claim_matrix.py` writes the matrix and, for 36 rows, recomputes or reads 324 values from
+- `scripts/claim_matrix.py` writes the matrix and, for 38 rows, recomputes or reads 373 values from
   committed files and compares each with the printed value at the printed precision. It also checks
   that every figure and table of the paper (Figures 1 to 3, Tables 1 to 3) is covered by a row.
 - `scripts/paper_numbers.py` reads the LaTeX source itself. It extracts every numeric token from the
-  abstract, body, tables and captions (330), and requires each to occur in a matrix row (322) or on a
+  abstract, body, tables and captions (395), and requires each to occur in a matrix row (387) or on a
   short allowlist with a stated reason (8: years, model names, design constants). It also checks that
   every number in the abstract occurs in the body, that every number in a row's printed value occurs
   in the paper or in a figure, and that the numeric labels drawn in the figures occur in the tables
@@ -175,7 +175,7 @@ Two scripts do the checking, and `reproduce.sh` runs both.
 
 | Verification status | Rows |
 | --- | --- |
-| Recomputed by script from committed files | 27 |
+| Recomputed by script from committed files | 29 |
 | Read by script from a committed table (output of a paid or GPU run that was not re-run) | 9 |
 | Verified from committed artifacts, not checked by script | 1 |
 | Not a quantitative claim | 2 |
@@ -189,7 +189,7 @@ caption says what the figure shows. That reading is recorded separately in the c
 covered "30" is not tied to one sentence; numbers written as words are not extracted; the printed
 values in the matrix are entered by hand.
 
-Regression tests (`tests/test_proxy_validity_audit.py`, 8 tests) keep the two denominators of the
+Regression tests (`tests/test_proxy_validity_audit.py`, 11 tests) keep the two denominators of the
 threshold audit apart, check that the page subsets are complete, that the interval tables keep four
 decimals and use exact enumeration, that every claim check passes, and that every number in the
 paper is accounted for.
@@ -199,7 +199,7 @@ in the paper that the committed files did not support as printed; no file was ch
 
 | What | Was printed | Now | Why |
 | --- | --- | --- | --- |
-| Taxon-name mentions kept | 54 to 77% | no longer printed as a percentage; counts per version are in `threshold_per_system.csv` | 23 of 43 is 53.5%; the headline moved to the two-sided error |
+| Taxon-name mentions kept | 54 to 77% | 53 to 77% (23 to 33 of 43), always with its denominator and the fixed-four comparison | 23 of 43 is 53.5% |
 | Gap between survival and recall | "recall minus survival, median +0.014" | survival minus recall, 0.025 and 0.010 | sign reversed, books counted together |
 | Reeve CER correlation range | [-0.69, 0.04], then [-0.68, 0.03] | [-0.69, 0.00] | double rounding, then Monte Carlo noise of 2,000 draws; exact enumeration |
 | Butler difference range | [0.35, 0.97], then [0.34, 0.97] | [0.36, 0.97] | the same |
@@ -212,7 +212,7 @@ in the paper that the committed files did not support as printed; no file was ch
 | "Statistical screening ... found different problems here" | printed | "which we did not run" | no statistical screening was done |
 | Review-order risk weights | "set by hand after the test outputs had been seen" | section removed; the weights are undocumented constants | the origin of that code is pending author confirmation |
 | "Three promotions, one pattern" | claimed | withdrawn; Table 3 states what each audit found, including "not tested" | the data do not show one pattern |
-| Abstract's first sentence | 53 to 77% at 0.5%, then "7 of 18 under 2%" | the two-sided error at 0.5% | 0.5% was the threshold named before the subset analysis; leading with 2% was a choice made after it |
+| Abstract's first sentence | 53 to 77% at 0.5%; then "7 of 18 under 2%"; then the two-sided error at 0.5% | 53 to 77% of taxon-name mentions for four systems, followed at once by the five-page result for the same four (72 to 84%) and for the eight then qualifying (72 to 96%) | leading with 2% was a choice made after the subset analysis and was withdrawn; the author chose the taxon-name opening with its qualification on 2026-12-24; the two-sided error opens the alternative abstract |
 
 ## 8. AI assistance and human oversight
 
@@ -339,9 +339,9 @@ New items from this round, also for the author:
     once and confirm that it excludes the ligatures æ and œ from scientific names. [ confirmed / not ]
 12. **Review of the claims.** Every row of the claim matrix says "not yet reviewed by the author".
     The numeric checks do not replace that reading.
-13. **Abstract.** Version B (the two-sided error at 0.5% first) is in the paper; version A (the
-    53 to 77% of taxon-name mentions first, with its qualifiers) is in `OPENREVIEW_METADATA.md`.
-    [ keep B / use A ]
+13. **Abstract.** Decided by the author on 2026-12-24: the taxon-name opening with its page qualification is in
+    the paper; the version that opens with false acceptance and false rejection is the alternative in
+    `OPENREVIEW_METADATA.md`.
 
 **Unavailable, not to be reconstructed.** The wording of the assistant's recommendations for the 23
 disagreements with the second labeller, for each `UNCLEAR` test row, and for the PCAS and Bencao
@@ -495,3 +495,96 @@ Not done, and why: the edit-distance or name-resolution variant of survival (a n
 chosen after seeing results; left as future work); per-system margins in the paper (in
 `threshold_per_system.csv`); related work on OCR and named-entity recognition suggested by a
 reviewer from memory (not verified, so not cited).
+
+## 12. Fixed systems, distinct names and what a lost name loses
+
+Exploratory; logged in `DEVIATIONS.md` on 2026-12-24 before it was run. Scripts `fixed_systems.py` and
+`name_resolution.py`; tables `fixed_vs_reselected.csv`, `name_level.csv`, `name_resolution.csv`,
+`name_resolution_summary.csv`, `name_resolution_extraction.csv`; saved look-ups in
+`results/gbif_readings/`. No model call; frozen gold and scorer unchanged; Butler, 0.5% threshold.
+
+**Two denominators, stated once more.** The 90% target of the threshold audit is on *primary
+mentions*: gold mentions of all five fields (137 on the seven Butler test pages, 89 on five).
+*Taxon-name mentions* are a subset with their own denominator (43 and 25). "Three of four versions
+keep under 90%" is about the first; "23 to 33 of 43" is about the second. The paper now names the
+denominator wherever either appears, and Table 2 has them in separate columns.
+
+**Pages against systems.** Removing pages changes the pages and also which versions are under the
+threshold. Holding the original four versions fixed separates the two.
+
+| Page set | Versions | Taxon-name mentions kept (exact) | The same, ligatures folded | Under 90% of taxon-name mentions | Under 90% of primary mentions |
+| --- | --- | --- | --- | --- | --- |
+| All seven pages | the four under 0.5% | 23 to 33 of 43 (53 to 77%) | 67 to 77% | 4 of 4 | 3 of 4 |
+| Without 8992643 and 8992644 | the same four | 18 to 21 of 25 (72 to 84%) | 72 to 92% | 4 of 4 | 0 of 4 |
+| Without 8992643 and 8992644 | the eight then under 0.5% | 18 to 24 of 25 (72 to 96%) | 72 to 96% | 5 of 8 | 0 of 8 |
+
+So the change of pages moves the range from 53-77% to 72-84% for the same systems; the upper end of
+96% comes from four further versions that qualify once those pages are gone. Over all 28 subsets
+that leave out one or two pages, the fixed four are all under 90% of taxon-name mentions in 28 (27
+with ligatures folded), and at least one is under 90% of primary mentions in 26. The fixed four all
+still pass the CER threshold in 18 of the 28 subsets and none of them passes in 10: the threshold
+itself is unstable, as section 10 says.
+
+**Mentions against distinct names.** 43 mentions are 29 distinct names. Per version, on all seven
+pages:
+
+| Version | Mentions kept | Distinct names with every mention kept | Lost mentions; on the two most affected names |
+| --- | --- | --- | --- |
+| ovis-ocr2 | 23 of 43 (53%) | 21 of 29 (72%) | 20; 12 |
+| qianfan-ocr | 26 of 43 (60%) | 21 of 29 (72%) | 17; 9 |
+| unlimited-ocr | 25 of 43 (58%) | 21 of 29 (72%) | 18; 10 |
+| unlimited-ocr2 | 33 of 43 (77%) | 24 of 29 (83%) | 10; 7 |
+
+Counted by distinct name the four keep 72 to 83% instead of 53 to 77%, and for each version two
+names carry half or more of its lost mentions. The result is dominated by a few repeated headings.
+
+**What a lost mention loses.** The 65 version-by-mention pairs that the four versions lose, read
+three ways.
+
+| Orthographic class | Same taxon by GBIF look-up | A different taxon or no match | Not testable |
+| --- | --- | --- | --- |
+| Ligature spelled out (19) | 17 | 0 | 2 |
+| æ and œ interchanged (4) | 0 | 0 | 4 |
+| Letters changed (42) | 5 | 11 | 26 |
+| All (65) | 22 | 11 | 32 |
+
+- *Orthographic fidelity:* all 65 are losses; that is what exact matching measures.
+- *Taxonomic identity,* by a name-only look-up of the gold string and of the OCR reading in the GBIF
+  backbone: every ligature spelling that can be tested returns the same taxon (TURDIDAE, MOTACILLIDAE,
+  FRINGILLIDAE). Of the changed-letter readings, 5 still resolve to the same taxon by fuzzy match
+  and 11 resolve to another taxon or to nothing (TURDIDE, MOTACILLIDA, "Accon galactodes"). 32 cannot
+  be tested, because a subfamily is not a rank of the backbone (SYLVIINÆ and FRINGILLINÆ in all their
+  readings) or the gold string is an abbreviated genus. A GBIF match is a signal, not proof.
+- *The extraction task:* on these four OCR versions the frozen extraction returned 10, 3, 6 and 0
+  taxon values that are wrong on exact characters and equal to the gold value once ligatures are
+  folded. Counting them as right would move value F1 from 0.825-0.893 to 0.847-0.898. The frozen
+  score is not replaced.
+
+So a difference of glyphs is not in itself a loss of scientific information: where it could be tested,
+a ligature spelled out kept the taxon. Changed letters are a different matter: more of them lost the
+taxon than kept it, and most could not be tested. The paper says this and keeps exact matching as
+the primary analysis.
+
+**Narrowing the author's checklist further.** A second pass over the history (searches of all commits
+for the names of tools and for "external review", "outside read", "her answer") found nothing beyond
+what the checklist of section 8 already lists as established. The nine questions stand as they are.
+
+**Third review round (2026-12-24).** Two further model reviewers read the draft with these analyses in it, one
+on construct validity and overclaiming, one on page selection, repeated observations and AI-assisted labelling.
+Both recomputed the numbers (no mismatch) and both asked for narrower wording. What changed:
+
+| Finding | Change in the paper |
+| --- | --- |
+| The two pages removed in the abstract's second sentence are the removal most favourable to the four systems, and are the two pages the author discussed with an assistant; "all 28 subsets" read as replication | The abstract says "the removal that helps them most"; section 3 points to limitation 8 and gives the range over the 28 overlapping subsets (37 to 85%, always under 90%; all four pass the threshold in 18 subsets, none in 10) |
+| The 65 look-up cases are 24 distinct gold-reading pairs; the 17 ligature cases are three family names; 9 of the 11 failures are "no match" | Counts are given both ways (22 cases = 7 pairs; 11 = 7; 32 = 10, 31 of them subfamily headings); "a spelled-out ligature resolved to the gold taxon (three family names), and changed letters did in 5 of 16 cases" replaces "often did not" |
+| "Usefulness to an extractor" is not measured, only re-scored | "downstream usefulness, a third [construct], we only bound by re-scoring" |
+| "five repeated headings": two of the five occur once | "five ligatured headings"; "(three recur)" |
+| "all annotated mentions" and table headers "all mentions" / "taxon names" leave the denominator to the caption | "primary mentions" and "taxon-name mentions" everywhere, in the abstract, Table 2, Table 3 and the caption; "(of 25)" in the abstract |
+| The false acceptance holds on all seven pages, not on the five-page subset | "kept fewer on all seven pages" |
+| Page sampling was not described; three test pages are close together | Section 2: sampled by stratum; three Butler test pages within five leaves hold 26 of its 43 taxon-name mentions |
+| Limitation 7 cited "labelling records" for what is the author's own account, and omitted the guide history | "By the author's account"; two pages discussed with an AI assistant, one row added, what it saw or proposed not recorded; two guide versions written after model outputs on development pages were read |
+| "only 53-77%" | "only" removed |
+
+Not changed: one reviewer wrote that the build record and the paper disagree on whether model outputs for test
+pages existed when they were labelled. They agree (outputs existed and stayed sealed; section 11 lists the
+earlier wording as corrected).

@@ -44,7 +44,7 @@ Three habits made the steps usable in practice.
 | 3. Proxy | Median page character error rate (CER) under a threshold |
 | 4. Threat | A per-character average is read as a per-record guarantee; a record depends on a few strings set in italics, small capitals and ligatures |
 | 5. Criterion and baseline | The share of gold mentions on the test pages whose characters survive OCR, for 24 OCR versions run through the frozen extraction condition; a uniform-error reference, (1 - CER) to the power of the mention length, as the baseline that says what the proxy alone implies |
-| 6. Uncertainty and sensitivity | Exact enumeration of page resamples; every leave-one, leave-two and leave-three-pages-out subset; mean in place of median page CER; ligatures folded; span-overlap F1 in place of value F1; mentions and distinct names counted separately |
+| 6. Uncertainty and sensitivity | Exact enumeration of page resamples; every leave-one, leave-two and leave-three-pages-out subset; mean in place of median page CER; ligatures folded; span-overlap F1 in place of value F1; mentions and distinct names counted separately; the original passing systems held fixed beside the systems re-selected on each subset; a name-only look-up of gold string and OCR reading |
 | 7. Limits | 7 and 9 test pages; 24 versions that share those pages; overlapping subsets; thresholds and the 90% target chosen after outputs were seen; only orthographic fidelity is measured; two gold strings that no OCR version reproduces have not been checked against the scans |
 
 **What the audit found (exploratory).**
@@ -55,19 +55,32 @@ Three habits made the steps usable in practice.
   the systems almost exactly (0.96 and 1.00), largely by construction: value F1 and survival share
   the exact-character rule. Span-overlap F1 followed CER, not survival.
 - *As a certificate.* At 0.5% in Butler the threshold erred both ways: three of the four passing
-  versions keep under 90% of mentions, and 11 of the 12 versions that keep 90% are rejected. The
+  versions keep under 90% of the 137 primary mentions, and 11 of the 12 versions that keep 90% are rejected. The
   uniform-error reference predicts 0.86 to 0.92 for those four, and they keep 0.85 to 0.92: the
-  shortfall on all mentions is what a per-character rate implies for 11-character strings.
+  shortfall on primary mentions is what a per-character rate implies for 11-character strings.
   Taxon-name mentions fall 13 to 29 points below the reference.
 - *The criterion is a proxy too.* Across 63 page subsets the number of versions under 0.5% ranges
   from none to eleven. With ligatures folded, Reeve's shortfall at 2% disappears in every subset
   (it is "Linnæus" read as "Linnaeus"). Of 65 taxon-name mentions lost by the four Butler versions,
-  51 are five capitalised headings printed with a ligature and repeated before each entry.
+  51 are five capitalised headings printed with a ligature, three of them repeated before each entry.
+- *Taxon names, a second denominator.* The 90% target is on primary mentions (137). Taxon-name
+  mentions are a subset (43, or 29 distinct names). The four versions keep 53 to 77% of them; with
+  the same four held fixed and the two pages richest in ligatured headings removed, 72 to 84% of 25
+  (the removal most favourable to them; 37 to 85% over the 28 subsets that leave out one or two
+  pages), and the eight versions then under the threshold keep 72 to 96%. Counted by distinct name
+  each version keeps every mention of 72 to 83% of the names.
+- *What a lost mention loses.* Three constructs are kept apart: orthographic fidelity (all 65 lost),
+  taxonomic identity (a GBIF name-only look-up returns the same taxon in 22 cases, a different one
+  or none in 11, and cannot test 32; these are 24 distinct string pairs, and the ligature cases are
+  three family names), and the extraction score (value F1 0.83-0.89 would be 0.85-0.90 with a
+  spelled-out ligature counted as correct). A difference of glyphs is not treated as a loss of
+  scientific information unless the look-up shows one.
 
 Tables: `tables/ocr_ladder_intervals.csv`, `ocr_ladder_leave_one_page_out.csv`,
 `cer_threshold_audit.csv`, `threshold_per_system.csv`, `page_subsets.csv`,
 `page_subsets_summary.csv`, `null_model_survival.csv`, `taxon_loss_classes.csv`,
-`reviewer_checks.csv`.
+`reviewer_checks.csv`, `fixed_vs_reselected.csv`, `name_level.csv`, `name_resolution.csv`,
+`name_resolution_summary.csv`, `name_resolution_extraction.csv`.
 
 ## Case 2. Deciding: agreement between two models as a reason to skip review
 

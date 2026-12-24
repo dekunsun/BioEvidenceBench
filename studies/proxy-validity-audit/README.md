@@ -28,7 +28,7 @@ Every quantitative claim of the paper with its source, denominator, tier and che
 Sensitivity of the Butler results to the test label that was discussed with an AI assistant: BUILD_RECORD.md, section 9
 (`scripts/sensitivity_assisted_label.py`, `tables/sensitivity_assisted_label.csv`).
 Page composition, ligature folding and the uniform-error reference, both books: BUILD_RECORD.md, section 10
-(`scripts/page_sensitivity.py`, `null_model.py`, `reviewer_checks.py`). Every number in the paper's LaTeX source is
+(`scripts/page_sensitivity.py`, `null_model.py`, `reviewer_checks.py`, `fixed_systems.py`, `name_resolution.py`). Every number in the paper's LaTeX source is
 extracted and accounted for by `scripts/paper_numbers.py`; regression tests are in `tests/test_proxy_validity_audit.py`.
 The review-order replay (module C) stays here but left the paper on 2026-12-23.
 

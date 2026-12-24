@@ -211,6 +211,24 @@ def ns(book):
     return csv_(T + "null_model_survival.csv").query("book == @book")
 
 
+def fx(subset, which):
+    return row(csv_(T + "fixed_vs_reselected.csv"), subset=subset, set=which)
+
+
+def fxs():
+    d = csv_(T + "fixed_vs_reselected.csv")
+    return d[(d.set == "fixed four") & (d.left_out > 0)]
+
+
+def nl():
+    return csv_(T + "name_level.csv").query("left_out == 0")
+
+
+def nr(verdict):
+    d = csv_(T + "name_resolution.csv")
+    return int(d[d.nomenclatural_verdict.str.startswith(verdict)].version_mention_pairs.sum())
+
+
 def classes(book, klass, col="version_mention_pairs"):
     d = csv_(T + "taxon_loss_classes.csv")
     return d[(d.book == book) & (d.scope == "versions passing the headline threshold") & d["class"].str.startswith(klass)].iloc[0][col]
@@ -314,7 +332,7 @@ CLAIMS = [
          num="3 passing versions under 90%; 11 adequate versions rejected", den="4 passing versions; 12 versions that keep 90%; 137 primary gold mentions", data="Butler, 7 test pages, 24 OCR versions",
          tier=EXP, freeze=F_NONE.format("2026-12-22"), src="results/ocr_ladder/pages.csv; results/ocr_ladder/mentions.csv", script=S + "ocr_ladder_intervals.py",
          out=T + "cer_threshold_audit.csv", cmd=REPRO,
-         limits="0.5% was named as the Butler headline threshold in the page-sensitivity plan (DEVIATIONS.md 2026-12-23) before the subset results; a draft that led with 2% instead was withdrawn. Thresholds and the 90% target were chosen after outputs had been seen. The 90% line is crossed by a few mentions (117 to 119 kept against 124 needed). 'Four pass' is a property of the median over seven pages: see N02.",
+         limits="The 90% target is on PRIMARY mentions (137, all five fields); the taxon-name counts of N04 have another denominator. 0.5% was named as the Butler headline threshold in the page-sensitivity plan (DEVIATIONS.md 2026-12-23) before the subset results; a draft that led with 2% instead was withdrawn. Thresholds and the 90% target were chosen after outputs had been seen. The 90% line is crossed by a few mentions (117 to 119 kept against 124 needed). 'Four pass' is a property of the median over seven pages: see N02.",
          checks=[("pass", lambda: thr("Butler", 0.005).passing, 4, 0), ("under 90", lambda: thr("Butler", 0.005).passing_below_90, 3, 0),
                  ("rejected", lambda: thr("Butler", 0.005).meeting_90_rejected, 11, 0), ("adequate", lambda: thr("Butler", 0.005).meeting_90_total, 12, 0),
                  ("0.25% none", lambda: thr("Butler", 0.0025).passing + thr("Reeve", 0.0025).passing, 0, 0)]),
@@ -372,20 +390,65 @@ CLAIMS = [
          limits="Reeve has 17 mentions printed with a ligature: Linnæus 12 times, Linnæan in an institution 4 times, and one taxon name. The nomenclatural argument for folding applies to taxon names only; whether 'Linnaeus' for 'Linnæus' is a loss is a question about person names, not settled by the zoological code.",
          checks=[("all pages", lambda: sub("Reeve", 0.02).passing_under_90_primary_folded, 0, 0), ("subsets", lambda: len(sub("Reeve", 0.02, 1)), 45, 0),
                  ("folded holds", lambda: (sub("Reeve", 0.02, 1).K1f == True).sum(), 0, 0), ("exact", lambda: sub("Reeve", 0.02).passing_under_90_primary, 4, 0)]),
-    dict(id="N04", sec="Abstract; 3 Describing", fig="", claim="What the four Butler versions under 0.5% lose among taxon-name mentions: mostly five ligatured headings.",
-         reported="18 of the 43 taxon-name mentions (6 of 29 distinct names) are printed with a ligature, 17 of them five capitalised headings; of 65 lost mentions (of 172), 51 are those headings; 19 only spell out the ligature, four swap æ and œ, 42 change letters; per version 4 to 8 of the 29 distinct names have no intact mention; on the 119 mentions without a ligature the four keep 96 to 98%",
-         num="lost version-by-mention pairs by class: 19, 4, 42; 51 on the five headings", den="172 = 4 versions x 43 taxon-name mentions; 29 distinct names; 119 primary mentions without a ligature",
-         data="Butler, 7 test pages; the 4 versions under 0.5% median page CER", tier=EXP, freeze=D23, src="results/ocr_ladder/mentions.csv", script=S + "page_sensitivity.py; " + S + "reviewer_checks.py",
-         out=T + "taxon_loss_classes.csv; " + T + "reviewer_checks.csv", cmd=REPRO,
-         limits="Mentions, version-by-mention pairs and distinct names are three different counts and are labelled as such. The headings are family and subfamily headings repeated before each entry, legitimately labelled, so the same string is counted up to six times. 'Letters changed' includes misreadings of the ligature itself (TURDIDE, TURDID.E) that a name matcher might recover; edit-distance matching was not run. Only orthographic fidelity is measured.",
+    dict(id="N04", sec="Abstract; 3 Describing", fig="", claim="Taxon-name mentions kept by the four Butler versions under 0.5%: a subset with its own denominator; the effect of pages separated from the effect of which systems qualify.",
+         reported="23 to 33 of 43 taxon-name mentions (53-77%); without the two pages richest in ligatured headings the same four keep 18 to 21 of 25 (72-84%), and the eight versions then under the threshold keep 18 to 24 (72-96%); no other removal lifts the four's minimum as far: over the 28 overlapping subsets that leave out one or two pages they keep 37-85%, always under 90%, and all four pass the threshold in 18 subsets, none in the other 10; three Butler test pages within five leaves hold 26 of the 43 taxon-name mentions",
+         num="taxon-name mentions intact on exact characters, lowest to highest version", den="TAXON-NAME mentions only: 43 on seven pages, 25 on five. Not the 137 / 89 primary mentions on which the 90% target of the audit is defined",
+         data="Butler test pages; the 4 versions under 0.5% median page CER on all seven pages, held fixed, beside the versions under 0.5% on each subset", tier=EXP, freeze=F_NONE.format("2026-12-23 and 2026-12-24"),
+         src="results/ocr_ladder/mentions.csv; results/ocr_ladder/pages.csv", script=S + "fixed_systems.py; " + S + "page_sensitivity.py", out=T + "fixed_vs_reselected.csv; " + T + "threshold_per_system.csv", cmd=REPRO,
+         limits="TWO DENOMINATORS, never to be read against each other: the 90% target of the threshold audit is on primary mentions of all five fields; this row counts taxon-name mentions only, and reading '90% of taxon names' is a descriptive addition. Removing pages changes the pages and the set of qualifying systems; the two are reported separately. With ligatures folded the four are under 90% of taxon-name mentions in 27 of the 28 subsets. Subsets overlap and are not independent. The two pages removed (8992643, 8992644) are the two the author discussed with an AI assistant (row S02) and are consecutive leaves; their removal is the one most favourable to the four by their minimum, and is reported as such.",
+         checks=[("range", lambda: int(fx("all seven pages", "fixed four").taxon_kept_exact == "23-33"), 1, 0), ("den", lambda: fx("all seven pages", "fixed four").taxon_mentions, 43, 0),
+                 ("pct", lambda: int(fx("all seven pages", "fixed four")["taxon_kept_exact_%"] == "53-77"), 1, 0), ("low", lambda: 100 * 23 / 43, 53, 0), ("high", lambda: 100 * 33 / 43, 77, 0),
+                 ("five pages fixed", lambda: int(fx("without 8992643 8992644", "fixed four").taxon_kept_exact == "18-21"), 1, 0), ("den5", lambda: fx("without 8992643 8992644", "fixed four").taxon_mentions, 25, 0),
+                 ("fixed pct", lambda: int(fx("without 8992643 8992644", "fixed four")["taxon_kept_exact_%"] == "72-84"), 1, 0),
+                 ("five pages reselected", lambda: int(fx("without 8992643 8992644", "re-selected").taxon_kept_exact == "18-24"), 1, 0),
+                 ("reselected n", lambda: fx("without 8992643 8992644", "re-selected").versions, 8, 0), ("reselected pct", lambda: int(fx("without 8992643 8992644", "re-selected")["taxon_kept_exact_%"] == "72-96"), 1, 0),
+                 ("subsets", lambda: len(fxs()), 28, 0), ("all four under 90 taxon", lambda: (fxs().under_90_taxon_exact == 4).sum(), 28, 0),
+                 ("folded", lambda: (fxs().under_90_taxon_folded == 4).sum(), 27, 0),
+                 ("range low", lambda: fxs()["taxon_kept_exact_%"].str.split("-").str[0].astype(int).min(), 37, 0),
+                 ("range high", lambda: fxs()["taxon_kept_exact_%"].str.split("-").str[1].astype(int).max(), 85, 0),
+                 ("best minimum is that pair", lambda: int(fxs().assign(lo=fxs()["taxon_kept_exact_%"].str.split("-").str[0].astype(int)).sort_values("lo").iloc[-1].subset == "without 8992643 8992644"), 1, 0),
+                 ("all four pass", lambda: (fxs().of_the_fixed_four_still_passing == 4).sum(), 18, 0), ("none passes", lambda: (fxs().of_the_fixed_four_still_passing == 0).sum(), 10, 0),
+                 ("three pages", lambda: sum(43 - fx("without " + p, "fixed four").taxon_mentions for p in ("8992643", "8992644", "8992647")), 26, 0),
+                 ("leaves", lambda: int(csv_("data/sample_split.csv").query("PageID in [8992643, 8992644, 8992647]").SequenceOrder.max() - csv_("data/sample_split.csv").query("PageID in [8992643, 8992644, 8992647]").SequenceOrder.min() + 1), 5, 0)]),
+    dict(id="N07", sec="Abstract; 3 Describing", fig="", claim="Repetition: most lost taxon-name mentions are five ligatured headings, three of which recur; counted by distinct name the four versions keep more.",
+         reported="18 of the 43 taxon-name mentions (6 of 29 distinct names) carry a ligature, 17 of them five capitalised headings (three recur); of the 65 mentions the four versions lose (of 172), 51 are those headings; each version keeps every mention of 21 to 24 of the 29 names (72-83%); two names account for 7 to 12 of its 10 to 20 lost mentions; on the 119 primary mentions without a ligature the four keep 96 to 98%",
+         num="lost version-by-mention pairs on the five headings: 51; distinct names with every mention kept: 21 to 24", den="172 = 4 versions x 43 taxon-name mentions; 29 distinct names; 119 primary mentions without a ligature",
+         data="Butler, 7 test pages; the 4 versions under 0.5% median page CER", tier=EXP, freeze=F_NONE.format("2026-12-23 and 2026-12-24"), src="results/ocr_ladder/mentions.csv",
+         script=S + "fixed_systems.py; " + S + "page_sensitivity.py; " + S + "reviewer_checks.py", out=T + "name_level.csv; " + T + "taxon_loss_classes.csv; " + T + "reviewer_checks.csv", cmd=REPRO,
+         limits="Mentions, version-by-mention pairs and distinct names are three different counts and are labelled as such. The headings are family and subfamily headings repeated before each entry, legitimately labelled, so one string is counted up to six times. A name counts as kept here only if every one of its mentions is intact; with 'at least one mention intact' the shares are 72 to 86%.",
          checks=[("lig mentions", lambda: pair(rc("Butler", "b ", "by field").value, 0), 18, 0), ("lig names", lambda: len(str(rc("Butler", "b ", "distinct strings").value).split(";")), 6, 0),
                  ("names", lambda: butler_taxa()[1], 29, 0), ("mentions", lambda: butler_taxa()[0], 43, 0), ("headings", lambda: headings()[0], 17, 0), ("heading strings", lambda: headings()[1], 5, 0),
-                 ("lost", lambda: classes("Butler", "all lost"), 65, 0), ("lost on headings", lambda: headings()[2], 51, 0), ("spell out", lambda: classes("Butler", "2 "), 19, 0),
-                 ("swap", lambda: classes("Butler", "4 "), 4, 0), ("letters", lambda: classes("Butler", "5 "), 42, 0),
-                 ("names min", lambda: pair(rc("Butler", "g ", "no mention intact").value, 0), 4, 0), ("names max", lambda: pair(rc("Butler", "g ", "no mention intact").value, 1), 8, 0),
+                 ("lost", lambda: classes("Butler", "all lost"), 65, 0), ("lost on headings", lambda: headings()[2], 51, 0),
+                 ("names kept min", lambda: nl().names_with_every_mention_kept.min(), 21, 0), ("names kept max", lambda: nl().names_with_every_mention_kept.max(), 24, 0),
+                 ("names % min", lambda: nl()["names_every_%"].min(), 72, 0), ("names % max", lambda: nl()["names_every_%"].max(), 83, 0), ("names den", lambda: nl().distinct_names.max(), 29, 0),
+                 ("two names min", lambda: nl().lost_on_two_most_affected_names.min(), 7, 0), ("two names max", lambda: nl().lost_on_two_most_affected_names.max(), 12, 0),
+                 ("lost min", lambda: nl().mentions_lost.min(), 10, 0), ("lost max", lambda: nl().mentions_lost.max(), 20, 0),
                  ("no-lig n", lambda: int(str(rc("Butler", "b ", "median under 0.5%: passing").note).split()[-1]), 119, 0),
                  ("no-lig low", lambda: float(str(rc("Butler", "b ", "median under 0.5%: passing").note).split()[2].split("-")[0]), 96, 0),
                  ("no-lig high", lambda: float(str(rc("Butler", "b ", "median under 0.5%: passing").note).split()[2].split("-")[1].rstrip("%")), 98, 0)]),
+    dict(id="N08", sec="Abstract; 3 Describing", fig="", claim="What a lost taxon-name mention loses, read three ways: orthographic class, the taxon a name-only look-up returns, and the effect on the extraction score.",
+         reported="of the 65 lost mentions, 19 only spell out the ligature, four swap æ and œ, 42 change letters; a GBIF name-only look-up returns the same taxon for gold string and OCR reading in 22 (7 of 24 distinct gold-reading pairs), among them all 17 ligature spellings it can test, which are three family names, a different taxon or none in 11 (7 pairs; 9 cases are no match), and cannot test 32 (10 pairs), 31 of them subfamily headings; changed letters resolved to the gold taxon in 5 of 16 testable cases; counting a ligature spelled out as correct would raise value F1 on the four versions from 0.83-0.89 to 0.85-0.90",
+         num="version-by-mention pairs: 22 same taxon; 11 different or no match; 32 not testable", den="65 lost version-by-mention pairs of the four versions",
+         data="Butler, 7 test pages; the 4 versions under 0.5% median page CER; GBIF backbone as looked up on 2026-12-24", tier=EXP, freeze=F_NONE.format("2026-12-24"),
+         src="results/ocr_ladder/mentions.csv; results/review_signals/predictions.csv; studies/proxy-validity-audit/results/gbif_readings/gbif_responses.jsonl (saved look-ups)",
+         script=S + "name_resolution.py; " + S + "page_sensitivity.py", out=T + "name_resolution.csv; " + T + "name_resolution_summary.csv; " + T + "name_resolution_extraction.csv", cmd=REPRO,
+         limits="A GBIF match is a signal, not proof of identity, and the backbone changes over time; the responses are saved with their date. 'Not testable' is 32 of 65 because subfamily names are not a rank of the backbone and an abbreviated genus does not resolve by name alone, so the split 22 against 11 covers half of the losses. The 65 pairs are 24 distinct gold-reading strings, so the counts repeat a few strings: the 17 ligature cases are three family names, for which a matcher that spells out ligatures returns the same taxon almost by construction; 4 of the 5 changed-letter matches are one species matched fuzzily and one gold string resolves only to its genus; 9 of the 11 are 'no match', which shows that a name-only look-up failed, not that the taxon changed. Downstream usefulness is only bounded by re-scoring; no linking or record-creation task was run. The F1 figures re-count the frozen run's predictions under a folded rule for description; no result of the frozen scorer is replaced. A difference of glyphs is not treated as a loss of scientific information unless the look-up shows one.",
+         checks=[("spell out", lambda: classes("Butler", "2 "), 19, 0), ("swap", lambda: classes("Butler", "4 "), 4, 0), ("letters", lambda: classes("Butler", "5 "), 42, 0),
+                 ("same", lambda: nr("same taxon"), 22, 0), ("different or none", lambda: nr("a different taxon") + nr("no match for the OCR reading"), 11, 0), ("not testable", lambda: nr("not testable"), 32, 0),
+                 ("ligature same", lambda: csv_(T + "name_resolution.csv").query("orthographic_class.str.startswith('2 ') and nomenclatural_verdict == 'same taxon'").version_mention_pairs.sum(), 17, 0),
+                 ("ligature not same", lambda: csv_(T + "name_resolution.csv").query("orthographic_class.str.startswith('2 ') and nomenclatural_verdict.str.startswith('a different') | orthographic_class.str.startswith('2 ') and nomenclatural_verdict.str.startswith('no match')").version_mention_pairs.sum(), 0, 0),
+                 ("total", lambda: csv_(T + "name_resolution.csv").version_mention_pairs.sum(), 65, 0),
+                 ("distinct pairs", lambda: len(csv_(T + "name_resolution.csv")), 24, 0), ("same pairs", lambda: (csv_(T + "name_resolution.csv").nomenclatural_verdict == "same taxon").sum(), 7, 0),
+                 ("different or none pairs", lambda: csv_(T + "name_resolution.csv").nomenclatural_verdict.str.startswith(("a different", "no match")).sum(), 7, 0),
+                 ("not testable pairs", lambda: csv_(T + "name_resolution.csv").nomenclatural_verdict.str.startswith("not testable").sum(), 10, 0),
+                 ("no match cases", lambda: nr("no match for the OCR reading"), 9, 0),
+                 ("family names", lambda: csv_(T + "name_resolution.csv").query("orthographic_class.str.startswith('2 ') and nomenclatural_verdict == 'same taxon'").gold_string.nunique(), 3, 0),
+                 ("subfamily not testable", lambda: csv_(T + "name_resolution.csv").query("nomenclatural_verdict.str.startswith('not testable') and gold_string.str.upper().str.contains('IN[ÆŒ]$')").version_mention_pairs.sum(), 31, 0),
+                 ("letters same", lambda: csv_(T + "name_resolution.csv").query("orthographic_class.str.startswith('5 ') and nomenclatural_verdict == 'same taxon'").version_mention_pairs.sum(), 5, 0),
+                 ("letters testable", lambda: csv_(T + "name_resolution.csv").query("orthographic_class.str.startswith('5 ') and not nomenclatural_verdict.str.startswith('not testable')").version_mention_pairs.sum(), 16, 0),
+                 ("f1 exact min", lambda: csv_(T + "name_resolution_extraction.csv").value_f1_exact.min(), 0.83, 2), ("f1 exact max", lambda: csv_(T + "name_resolution_extraction.csv").value_f1_exact.max(), 0.89, 2),
+                 ("f1 folded min", lambda: csv_(T + "name_resolution_extraction.csv").value_f1_if_folded_values_counted.min(), 0.85, 2),
+                 ("f1 folded max", lambda: csv_(T + "name_resolution_extraction.csv").value_f1_if_folded_values_counted.max(), 0.90, 2)]),
     dict(id="N05", sec="3 Describing", fig="", claim="The extractor nearly always found the place; span-overlap F1 followed CER, not survival.",
          reported="span-overlap F1 0.93 to 1.00 for every version; correlation with CER -0.51 and -0.62, with survival 0.00 and 0.40", num="Spearman rho over 24 versions", den="24 versions per book",
          data="test pages, per book", tier=EXP_REV, freeze=D23, src="results/ocr_ladder/downstream.csv (column lenient_F1)", script=S + "reviewer_checks.py", out=T + "reviewer_checks.csv", cmd=REPRO,
@@ -571,7 +634,7 @@ CLAIMS = [
                  ("gold", lambda: sens("frozen extraction", "legacy", "gold mentions (tp + fn)")[V1], 136, 0),
                  ("flag errors same", lambda: int(sens(ACC, "2 pre-registered flag", "errors in accepted set")[V1] == sens(ACC, "2 pre-registered flag", "errors in accepted set")[V0]), 1, 0)]),
     dict(id="S02", sec="6 Limitations (8)", fig="", claim="Sensitivity: removing the two Butler test pages that the author discussed with an AI assistant.",
-         reported="no version under 0.5% CER keeps under 90% of all mentions; five of eight keep under 90% of taxon-name mentions (four with ligatures folded); flagged-set errors 27 of 87",
+         reported="no version under 0.5% CER keeps under 90% of the 89 primary mentions there; five of eight keep under 90% of the 25 taxon-name mentions there (four with ligatures folded); flagged-set errors 27 of 87",
          num="passing versions under 90% of primary mentions: 0 of 8; under 90% of taxon-name mentions: 5 of 8", den="5 Butler test pages; 89 primary gold mentions; 25 taxon-name mentions; 24 OCR versions",
          data="Butler test pages without 8992643 and 8992644", tier=EXP, freeze=D23, src=T + "ocr_ladder_per_page.csv; results/ocr_ladder/mentions.csv; results/analysis_test_main/rq4_flags.csv",
          script=S + "sensitivity_assisted_label.py", out=T + "sensitivity_assisted_label.csv; " + T + "threshold_per_system.csv", cmd=REPRO,
