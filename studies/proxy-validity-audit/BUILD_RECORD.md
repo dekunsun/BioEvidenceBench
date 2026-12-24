@@ -100,7 +100,7 @@ for the analyses new to this paper; it is not an end-to-end reproduction.
 | | Level 1: result verification | Level 2: analysis reproduction | Level 3: end-to-end reproduction |
 | --- | --- | --- | --- |
 | What it means | Check the committed results, tables and freeze hashes | Re-run the analyses from saved model outputs and prediction records; recompute statistics; redraw figures | Fetch the raw data again, call OCR and the LLMs, retrain the models, produce every result |
-| How far it is implemented | Implemented: three freeze checks, 222 unit tests, and `scripts/claim_matrix.py`, which checks 373 printed values of 41 claims against committed files, `scripts/paper_numbers.py`, which accounts for every number in the LaTeX source, and 11 regression tests | Implemented and run for the new analyses (modules A to C, figures 1 to 4). The scripts of the earlier analyses are in `src/` and `rl/` and read saved outputs, but they were not re-run for this paper | Not implemented as one command and not attempted. The steps exist as separate scripts (fetching, run scripts, training) |
+| How far it is implemented | Implemented: three freeze checks, 222 unit tests, and `scripts/claim_matrix.py`, which checks 374 printed values of 41 claims against committed files, `scripts/paper_numbers.py`, which accounts for every number in the LaTeX source, and 11 regression tests | Implemented and run for the new analyses (modules A to C, figures 1 to 4). The scripts of the earlier analyses are in `src/` and `rl/` and read saved outputs, but they were not re-run for this paper | Not implemented as one command and not attempted. The steps exist as separate scripts (fetching, run scripts, training) |
 | Data needed | The repository | The repository, including saved predictions and raw responses in `results/` | Network sources (BHL, the FineBooks leaderboard, Kanripo), the page images, and the author's gold labels, which are not regenerated |
 | Dependencies | `requirements-lock.txt` | `requirements-lock.txt` | The same, plus the training stack in `rl/training/` and provider SDKs |
 | Network | No | No (run with the network switched off) | Yes |
@@ -163,11 +163,11 @@ of the whole claim, and its limitations.
 
 Two scripts do the checking, and `reproduce.sh` runs both.
 
-- `scripts/claim_matrix.py` writes the matrix and, for 38 rows, recomputes or reads 373 values from
+- `scripts/claim_matrix.py` writes the matrix and, for 38 rows, recomputes or reads 374 values from
   committed files and compares each with the printed value at the printed precision. It also checks
   that every figure and table of the paper (Figures 1 to 3, Tables 1 to 3) is covered by a row.
 - `scripts/paper_numbers.py` reads the LaTeX source itself. It extracts every numeric token from the
-  abstract, body, tables and captions (395), and requires each to occur in a matrix row (387) or on a
+  abstract, body, tables and captions (396), and requires each to occur in a matrix row (388) or on a
   short allowlist with a stated reason (8: years, model names, design constants). It also checks that
   every number in the abstract occurs in the body, that every number in a row's printed value occurs
   in the paper or in a figure, and that the numeric labels drawn in the figures occur in the tables
@@ -588,3 +588,70 @@ Both recomputed the numbers (no mismatch) and both asked for narrower wording. W
 Not changed: one reviewer wrote that the build record and the paper disagree on whether model outputs for test
 pages existed when they were labelled. They agree (outputs existed and stayed sealed; section 11 lists the
 earlier wording as corrected).
+
+## 13. Closing review before submission (2026-12-24)
+
+Closing work: compression and checking, no new experiment.
+
+**Abstract.** Shortened from 273 to 249 words at the author's request. The second sentence no longer lists four
+systems, eight systems and three ranges; it gives the result over the 28 one- and two-page subsets instead. Both
+statements were checked against the tables before they were written:
+
+| Statement | Definition | Checked in |
+| --- | --- | --- |
+| None of the four systems reached 90% in any of the 28 subsets | The four versions under 0.5% median page CER on all seven pages, held fixed; exact-character survival of taxon-name mentions (25 to 42 per subset); under 90% for all four in 28 of 28 (they keep 37 to 85%). With ligatures folded one version reaches 92% in one subset. The four remain under the threshold in 18 of the 28 | `tables/fixed_vs_reselected.csv`; matrix row N04 |
+| The threshold rejected at least half of qualifying versions in each subset | On each subset, of the versions that keep 90% of primary mentions there (9 to 19), at least half have a median page CER of 0.5% or more there (minimum 9 of 17). Both sets are re-selected on each subset. True in all 28; false in one of the 35 three-page subsets | `tables/page_subsets.csv`, column K3; matrix row N02 |
+
+The 28 subsets share pages: 7 leave out one page and 21 leave out two. The paper calls them "overlapping" and
+limitation 1 says subsets are descriptions, not replications. The body keeps the full analysis: the most favourable
+removal, repeated headings, fixed against re-selected systems.
+
+**Final review.** Two fresh model reviewers, neither shown earlier reviews. One read only the PDF, the claim matrix
+and the audit protocol and reviewed by conference criteria (novelty, measurement validity, statistical rigour,
+design, reproducibility, AI transparency, clarity, fit): weak accept, confidence 3 of 5. The other went through every
+sentence against the tables for ten distinctions (four constructs; 65 instances and 24 string pairs; 22, 11 and 32;
+primary mentions and the taxon-name subset; fixed and re-selected systems; evidence tiers; development and test
+pages; author's account and repository record; correlation and causation; overlapping subsets).
+
+| Question | Answer of the conference-style reviewer |
+| --- | --- |
+| Strongest reason to reject | Only one of the three audits is new, and its headline rests on five ligatured heading strings (17 mentions) on a few pages of one book, under a matching rule the paper itself says is not the construct, with thresholds chosen after outputs were seen |
+| Strongest reason to accept | The paper audits its own criterion and reports against its own headline (page subsets, ligature folding, distinct names, name look-up); evidence tiers and AI involvement are disclosed at a level rare for the field |
+| Most important remaining revision | Make the abstract's first sentence qualify itself: say that it is exact-string survival and that the losses are mostly five ligatured headings |
+
+Changes made in response (none lengthens the paper):
+
+| Finding | Change |
+| --- | --- |
+| The first sentence reads as a loss of science | "kept only 53-77% ... intact character for character ...; most of the losses were five ligatured headings" |
+| The name look-up read wider than three family names; the 32 untestable cases unmentioned in the abstract | "where a name look-up could test it, a spelled-out ligature was the same taxon (three family names)" |
+| Re-scoring presented as bounding usefulness | "downstream usefulness, a third [construct], is not measured here" |
+| "not in itself a loss of scientific information" rests on an identity look-up | "not in itself a change of taxon identity" |
+| "Before running it, we wrote down a threshold audit" reads as pre-specified | "We logged a threshold audit as a deviation before running it, after outputs had been seen" |
+| "A uniform-error reference shows why" is causal | "is consistent with this"; Table 3: "consistent with a median hiding the worst pages" |
+| Table 3 lists "noise in the reference" as a finding | removed |
+| "65 mentions" are version-by-mention instances | "65 version-by-mention losses" |
+| Development pages first appear in the limitations | section 2: "22 pages (16 test, 6 development)" |
+| "did what a second model did"; "the first thing a curator needs to know"; "CER predicts whether a mention is found" | "did nearly what"; "dominates extraction F1 here"; "span finding tracked CER; exact F1 tracked survival" |
+| Limitation 8 switches to eight versions without saying they are re-selected | "five of the eight versions then under 0.5%" |
+| An exploratory count inside the pre-registered paragraph; a training-log diagnostic inside the locked-test paragraph | both labelled |
+| The look-up's match mode was not stated | "(fuzzy matches allowed)" |
+| "All threshold analyses are exploratory" was too narrow | "All OCR-version analyses are exploratory" |
+
+Left as they are, by judgment: the three results stay before the question in the abstract (the author's choice); the
+agreement and training audits are re-readings of earlier results and the paper says so; Table 2's header is small.
+
+**Two reference strings.** At the author's request the scans were fetched and review sheets made
+(`results/gold_string_check/`, script `scripts/gold_string_check.py`): whole page, context, the word enlarged,
+comparison words in the same typeface, every OCR reading. The strings are the expert transcription's reading (a gold
+label is a span of it), both words are italic, and in italic the shape alone does not separate the two ligatures;
+the transcription writes `œ` in Latin words that are spelled with `æ`. The assistant's preliminary reading is that
+both are transcription errors for `-æ`. The author decides. A hypothetical recomputation outside the repository
+shows that the paper's numbers would be unchanged except a few that move by one unit (listed in the README there).
+No gold file was changed.
+
+**Counts after this round.** 41 claims; 374 printed values checked; 396 numeric tokens in the paper (388 in a matrix
+row, 8 on the allowlist); 222 tests pass; abstract 249 words; paper 9 pages, body ends on page 8.
+
+**For the author.** One list of thirteen tick-box questions: `submissions/aims2027/SUBMISSION_CHECKLIST.md`
+(Chinese: `SUBMISSION_CHECKLIST_zh.md`). It replaces the list of section 8 as the place to answer.

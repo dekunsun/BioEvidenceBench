@@ -30,22 +30,21 @@ California Academy of Sciences, Scientific Computing (Research Collaborator)\\
 \maketitle
 
 \begin{abstract}
-Four OCR systems with median page character error rates (CER) below 0.5\% preserved 53--77\% of the 43 annotated
-taxon-name mentions on seven pages of a 1907 bird book (Butler). Without two pages of recurring ligature-bearing
-headings, the removal that helps them most, the same four preserved 72--84\% (of 25), and the eight systems then under the threshold 72--96\%. A
+Four OCR systems with median page character error rates (CER) below 0.5\% kept only 53--77\% of
+the 43 taxon-name mentions on seven pages of a 1907 bird book (Butler) intact character for character, and none reached 90\% in
+any of the 28 overlapping subsets that omit one or two pages; most of the losses were five ligatured headings. A
 pre-registered two-model agreement flag accepted 130 of 131 and 211 of 213 legacy-OCR records in two books, so
-its 50 and 75 errors were nearly all the errors there were. A 0.6B model trained with a verifiable reward (GRPO)
+its 50 and 75 errors were nearly all the errors present. A 0.6B model trained with a verifiable reward (GRPO)
 matched the pass rate of copying its input while repairing almost nothing.
 When does a metric that guides development also justify a decision? We audit this distinction between
 \emph{compasses} and \emph{certificates} at three stages of BioEvidenceBench, a pipeline that turns scanned
-biodiversity books into records. Over 24 OCR versions, page CER was a weak to moderate compass. As a
-certificate it erred both ways: a 0.5\% threshold rejected 11 of the 12 systems that kept 90\% of all primary
-mentions, and three of the four it accepted kept fewer on all seven pages, because a median hides the worst pages. The criterion
-itself, exact survival of gold mentions, was a proxy too: most lost taxon-name mentions were five ligatured
-headings, a spelled-out ligature resolved to the same taxon (three family names), and in the second book (Reeve, 1849) every
-shortfall vanished once one ligature was normalised. A look-up in modern OCR removed nearly all the errors that
-a second model removed. All threshold analyses are exploratory, on 16 test pages in two books reported
-separately.
+biodiversity books into records. Across 24 OCR versions page CER was a weak to moderate compass; as a
+certificate it erred both ways: three of the four systems it accepted kept under 90\% of primary
+mentions, and it rejected 11 of the 12 that kept 90\% (at least half of such
+systems when re-selected on each subset). The criterion, exact survival of gold mentions, was a proxy too: where a name
+look-up could test it, a spelled-out ligature was the same taxon (three family names), and in the second book
+(Reeve, 1849) the shortfalls vanished once ligatures were normalised. All OCR-version analyses are
+exploratory, on 16 test pages in two books.
 \end{abstract}
 
 \section{Introduction}
@@ -85,7 +84,7 @@ London; the technical report, data and code are public \citep{bioevidencebench}.
 Biodiversity Heritage Library with expert transcriptions \citep{finebooks}: Butler 1907 (birds) and Reeve
 1849 (shells). Each page exists as the library's legacy OCR, as modern OCR, and as the expert
 transcription, so the page is held constant while the text varies. The author labelled
-607 mentions on 22 pages (taxon, person, locality, institution, date), sampled by stratum of legacy-OCR error and
+607 mentions on 22 pages (16 test, 6 development; taxon, person, locality, institution, date), sampled by stratum of legacy-OCR error and
 name density (three Butler test pages within five leaves hold 26 of its 43 taxon-name mentions); test pages were labelled while earlier model outputs on them stayed sealed, before the frozen run. The 16
 test pages hold 137 primary mentions in Butler (7 pages) and 213 in Reeve (9 pages). A second labeller
 marked 5 test pages separately (over the five pages together, agreement 0.90 on exact spans, 0.95 on
@@ -138,7 +137,7 @@ structure is an empirical summary of this pipeline, not a validated general proc
 \paragraph{Baseline \pre{}.} With Claude Opus 5.5, value F1 was 0.60 (Butler) and 0.64 (Reeve) on legacy
 OCR, 0.95 and 0.98 on modern OCR, and 0.98 for both on the expert text. For Reeve, the pre-registered
 book, legacy to modern gained $+0.34$ $[0.25, 0.46]$ and modern to expert $+0.005$ $[-0.015, 0.03]$, both
-meeting thresholds set in advance. OCR quality is therefore the first thing a curator needs to know, and
+meeting thresholds set in advance. OCR quality therefore dominates extraction F1 here, and
 page CER is how OCR systems are usually compared.
 
 \begin{figure}[t]
@@ -165,19 +164,19 @@ this is by construction: values are sliced verbatim and scored on exact characte
 OCR cannot be scored correct, and survival needs gold labels. Two things are not by construction. Extraction
 added almost no further loss (survival minus recall: median $0.025$ in Butler, $0.010$ in Reeve). And the
 extractor nearly always found the place: span-overlap F1 was 0.93 to 1.00 for every version, and it followed
-CER ($-0.51$ and $-0.62$), not survival ($0.00$ and $0.40$). CER predicts whether a mention is found;
-survival, whether its string is intact.
+CER ($-0.51$ and $-0.62$), not survival ($0.00$ and $0.40$). Across versions, span finding tracked CER;
+exact F1 tracked survival.
 
-\paragraph{As a certificate \expl{}.} An acceptance decision is about a level. Before running it, we wrote
-down a threshold audit: a version passes when its median page CER is below a threshold, and we count the
+\paragraph{As a certificate \expl{}.} An acceptance decision is about a level. We logged a threshold audit as a deviation before
+running it, after outputs had been seen: a version passes when its median page CER is below a threshold, and we count the
 passing versions that keep fewer than 90\% of primary gold mentions (Table~\ref{tab:threshold}). Thresholds
 and target are illustrative; the logged grid also had a 0.25\% threshold, which no version passes, and
-95\% and 99\% targets, which are in the repository. At 0.5\%, the threshold we named as the headline before the page analysis below, the test errs both ways in
+95\% and 99\% targets, which are in the repository. At 0.5\%, the threshold logged as the headline before the page analysis below, the test errs both ways in
 Butler: three of the four passing versions keep under 90\% of the 137 primary mentions (a false acceptance), and 11
 of the 12 versions that keep 90\% are rejected (a false rejection). In Reeve no version is under 1\%, although 13
 keep 90\%.
 
-A uniform-error reference shows why. If errors fell independently at each page's CER, a mention of $L$
+A uniform-error reference is consistent with this. If errors fell independently at each page's CER, a mention of $L$
 characters would survive with probability $(1-\mathrm{CER})^L$. With a mean length of 11 characters this
 predicts a survival of 0.86 to 0.92 for the four Butler versions, and they keep 0.85 to 0.92. For these four, the shortfall on primary mentions is what the page error rates already imply. The median is not what
 implies it: at a uniform 0.5\% an 11-character string survives with probability 0.95. The median hides the worst
@@ -215,7 +214,7 @@ two or three of the seven Butler pages (63 subsets, which overlap and are not in
 versions under 0.5\% ranges from none to eleven, and none passes in 23. With the mean instead of the median
 of page CERs no version is under 0.5\% at all (lowest 0.76\%). ``Four systems under 0.5\%'' describes a
 median over these seven pages. The false rejections are stable: at least half of the adequate versions are
-rejected in 62 of the 63 subsets. \emph{Matching.} With the two ligatures spelled out, Reeve's shortfall at
+rejected in 62 of the 63 subsets, among them all 28 that leave out one or two pages. \emph{Matching.} With the two ligatures spelled out, Reeve's shortfall at
 2\% disappears, in all pages and in all 45 page subsets: it is \emph{Linn\ae{}us} read as \emph{Linnaeus}.
 
 
@@ -226,21 +225,21 @@ Without the two pages richest in ligatured headings (those of limitation 8), the
 eight versions are then under the threshold, and they keep 18 to 24 (72--96\%). No other removal lifts the four's minimum as far: over the 28 overlapping subsets that leave out one or two
 pages they keep 37--85\%, always under 90\%, and all four pass the threshold in 18 subsets, none in the other 10. \emph{Repetition.} 18 of the 43 mentions (6 of 29 distinct
 names) carry a ligature; 17 are five capitalised family and subfamily headings (three recur), and 51 of the 65
-mentions that the four versions lose (of 172) are those headings. Counted by distinct name, each version keeps
+version-by-mention losses of the four versions (of 172) are those headings. Counted by distinct name, each version keeps
 every mention of 21 to 24 of the 29 names (72--83\%), and two names account for 7 to 12 of its 10 to 20 lost
 mentions. On the 119 primary mentions without a ligature the four keep 96 to 98\%. \emph{What is lost.} Of the
 65, 19 only spell out the ligature, four swap \ae{} and \oe{}, and 42 change letters (\textsc{sylviin\ae{}}
-read as \textsc{sylvinae}). A name-only look-up of the gold string and of the OCR reading in the GBIF backbone
+read as \textsc{sylvinae}). A name-only look-up of the gold string and of the OCR reading in the GBIF backbone (fuzzy matches allowed)
 \citep{gbif} returns the same taxon in 22 cases (7 of 24 distinct gold--reading pairs), among them all 17 ligature spellings it can test, which are three family names; a different
 taxon or none in 11 (7 pairs; 9 cases are no match); and cannot test 32 (10 pairs), 31 of them subfamily headings, a rank absent from that backbone. For the extractor,
-counting a ligature spelled out as correct would raise value F1 on these four versions from 0.83--0.89 to
+counting a ligature spelled out as correct would move value F1 on these four versions from 0.83--0.89 to
 0.85--0.90. \emph{Gold.} No version reproduces the transcription's \emph{Emberizin\oe{}} or
 \emph{Turritell\oe{}}, and the commonest reading ends in \emph{-ae} or \emph{-\ae{}}; the reference may be at
 fault, which we have not checked against the scans.
 
 Exact matching measures orthographic fidelity to a diplomatic transcription, and evaluation tools differ on
 whether a ligature spelled out is an error \citep{neudecker2021}. The zoological code admits no ligature in
-a name \citep{iczn1999}, and name parsers spell it out \citep{mozzherin2017}, so \textsc{turdid\ae{}} and \textsc{turdidae} are one taxon: identity is a second construct; downstream usefulness, a third, we only bound by re-scoring. A difference of glyphs is thus not in itself a loss of scientific information: where it
+a name \citep{iczn1999}, and name parsers spell it out \citep{mozzherin2017}, so \textsc{turdid\ae{}} and \textsc{turdidae} are one taxon: identity is a second construct; downstream usefulness, a third, is not measured here. A difference of glyphs is thus not in itself a change of taxon identity: where it
 could be tested, a spelled-out ligature resolved to the gold taxon (three family names), and changed letters did in 5 of 16 cases. The primary analysis
 stays on exact matching because the frozen scorer uses it. Survival is
 a good compass; at a fixed 90\% it certifies what its matching rule defines, on the pages sampled.
@@ -261,7 +260,7 @@ text version for a comparative verdict; one and two remained, so the verdict is 
 the hypothesis was not confirmed. A flag that accepts nearly everything cannot discriminate: the errors
 inside it, 50 of 130 (38.5\%) and 75 of 211 (35.5\%), are the base error rate of extraction from legacy OCR
 (51 of 131 and 77 of 213). The frozen plan named a falsifier, that most flagged errors be shared by both
-models; 46 of the 50 and all 75 were. And 46 of the 50 and 59 of the 75 sit on a gold mention that is not
+models; 46 of the 50 and all 75 were. And (exploratory) 46 of the 50 and 59 of the 75 sit on a gold mention that is not
 intact in the legacy OCR: on one Butler page the printed \emph{M.\ minuta} is \emph{M.\ mituita} there, and
 both models returned \emph{M.\ mituita}. Under verbatim extraction this follows from the design. Neither
 model may correct the text, so their agreement measures the text, a property the pre-registered rule
@@ -288,7 +287,7 @@ and 15: it removed 41 of the 44 errors that the second model removed in Butler a
 errors are kept out of the accepted set, not repaired. When extraction starts from modern OCR, where the
 error rate is already 4.4\% and 2.8\%, a second model reading the page image changes it by $-1.4$ points
 $[-3.4, 0.0]$ and $-0.9$ $[-2.8, 0.0]$, ranges whose upper ends are at zero. On these pages a deterministic
-look-up did what a second model did.
+look-up did nearly what a second model did.
 
 \section{Optimising: a verifiable reward as a training signal}
 \label{sec:optim}
@@ -315,7 +314,7 @@ name words).}
 \paragraph{The proxy rose; the target did not.} Judged by pass@1, GRPO from the base model looks like
 progress: 0.38 to 0.48 in-book and 0.58 to 0.75 on the unseen book (Figure~\ref{fig:rl}). Copying the input
 scores the same (0.478 in-book, against 0.478 and 0.486): a clean line copied unchanged passes, and in the
-last 50 training steps 93\% and 85\% of the two seeds' sampled answers were copies. The share of damaged
+last 50 training steps (a training-log diagnostic) 93\% and 85\% of the two seeds' sampled answers were copies. The share of damaged
 words repaired was 0.0056 and 0.0335, against 0.0365 for the untrained model (a difference distinguishable
 from zero in the first seed only), and no scientific name was repaired. SFT repaired 40--41\% of damaged
 words in-book and 21\% on the French book; GRPO after SFT added no repair (difference $-0.004$, ranges
@@ -345,8 +344,8 @@ not run.
 \toprule
 Proxy & As a compass (orders options) & As a certificate (justifies a level or a decision) \\
 \midrule
-Median page CER & Weak in Butler, moderate but unstable in Reeve; depends on how pages are aggregated & Errs both ways at 0.5\%; a median hides the worst pages, and string length compounds their errors \\
-Exact mention survival & Orders systems almost exactly, largely by construction & A 90\% level of primary mentions moves with the pages sampled, ligature folding and noise in the reference \\
+Median page CER & Weak in Butler, moderate but unstable in Reeve; depends on how pages are aggregated & Errs both ways at 0.5\%; consistent with a median hiding the worst pages \\
+Exact mention survival & Orders systems almost exactly, largely by construction & A 90\% level of primary mentions moves with the pages sampled, and ligature folding \\
 Two-model agreement flag & Not tested & Did not discriminate: its error rate is the base rate \\
 Verifiable reward, pass@1 & Failed: pass@1 rose while repair did not & Equal to copying the input \\
 \bottomrule
@@ -390,7 +389,7 @@ test labels (their wording was not kept); an assistant from another provider cri
 proposed three of the analyses, reviewed drafts and recomputed one check. The author is responsible for the labels, the decisions and the claims. By the author's account, gold labels were made by the
 author and not pre-filled by an assistant; two Butler test pages were discussed with an AI assistant before delivery, which added one row, and what it saw or proposed is not recorded. Two guide versions were written after model outputs on development pages were read. (8) Removing that row
 moves Butler recall by at most 0.008 and F1 by at most 0.004. Without the two discussed pages,
-which confounds page composition with any effect of the discussion, no version under 0.5\% CER keeps under 90\% of the 89 primary mentions there, five of eight keep under 90\% of the 25 taxon-name mentions there (four with ligatures folded), and flagged-set errors are 27 of
+which confounds page composition with any effect of the discussion, no version under 0.5\% CER keeps under 90\% of the 89 primary mentions there, five of the eight versions then under 0.5\% keep under 90\% of the 25 taxon-name mentions there (four with ligatures folded), and flagged-set errors are 27 of
 87. We make no claim about other languages, layouts or handwriting, or about developer and evaluator
 incentives \citep{truong2026strategic}.
 

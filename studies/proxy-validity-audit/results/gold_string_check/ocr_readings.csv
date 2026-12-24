@@ -1,0 +1,18 @@
+page_id,reference_string,reading,versions,which
+8992408,Emberizinœ,Emberizinae,10,deepseek-ocr; deepseek-ocr2; glm-ocr; lighton-ocr3-4b; olmocr2; ovis-ocr2; ovis-ocr3; qianfan-ocr; unlimited-ocr; unlimited-ocr2
+8992408,Emberizinœ,Emberizinae*,6,chandra-ocr2; dots-ocr; lighton-ocr2; lighton-ocr3-0.8b; mistral-ocr (OpenRouter); surya-ocr25
+8992408,Emberizinœ,Emberizina,3,legacy (BHL); minicpm-ocr; paddleocr-vl-16
+8992408,Emberizinœ,Emberizine,2,indra-ocr; nemotron-parse-35
+8992408,Emberizinœ,EAméerizine,1,tesseract
+8992408,Emberizinœ,Emberizina*,1,falcon-ocr
+8992408,Emberizinœ,Emberizina ,1,smoldocling
+8992408,Emberizinœ,Emberizinæ,1,kraken-ppocrv6
+8992408,Emberizinœ,Emberizinæ*,1,dots-mocr
+8992408,Emberizinœ,Emberizæ,1,qwen35-9b
+8967281,Turritellœ,Turritella,7,deepseek-ocr; glm-ocr; legacy (BHL); paddleocr-vl-16; qianfan-ocr; smoldocling; unlimited-ocr
+8967281,Turritellœ,Turritellæ,7,kraken-ppocrv6; lighton-ocr2; minicpm-ocr; ovis-ocr2; ovis-ocr3; qwen35-9b; unlimited-ocr2
+8967281,Turritellœ,Turritellæ*,6,chandra-ocr2; dots-mocr; dots-ocr; falcon-ocr; lighton-ocr3-0.8b; surya-ocr25
+8967281,Turritellœ,Turritelle,3,deepseek-ocr2; nemotron-parse-35; tesseract
+8967281,Turritellœ,Turritellae,2,lighton-ocr3-4b; olmocr2
+8967281,Turritellœ,Turritella*,1,mistral-ocr (OpenRouter)
+8967281,Turritellœ,considerable,1,indra-ocr

@@ -21,38 +21,55 @@ AI measurement science, validity, proxy metrics, criterion validity, OCR evaluat
 In one document-to-database pipeline, a character-error threshold, a two-model agreement flag and a verifiable RL reward each failed to justify the decision made from it, and the criterion used to check the first turned out to be a fragile proxy too.
 ```
 
-## Abstract (default; identical to the paper, 273 words)
+## Abstract (default; identical to the paper, 249 words)
 
-Chosen by the author on 2026-12-24: the taxon-name opening, followed at once by its qualification.
-
-```
-Four OCR systems with median page character error rates (CER) below 0.5% preserved 53-77% of the 43 annotated taxon-name mentions on seven pages of a 1907 bird book (Butler). Without two pages of recurring ligature-bearing headings, the removal that helps them most, the same four preserved 72-84% (of 25), and the eight systems then under the threshold 72-96%. A pre-registered two-model agreement flag accepted 130 of 131 and 211 of 213 legacy-OCR records in two books, so its 50 and 75 errors were nearly all the errors there were. A 0.6B model trained with a verifiable reward (GRPO) matched the pass rate of copying its input while repairing almost nothing. When does a metric that guides development also justify a decision? We audit this distinction between compasses and certificates at three stages of BioEvidenceBench, a pipeline that turns scanned biodiversity books into records. Over 24 OCR versions, page CER was a weak to moderate compass. As a certificate it erred both ways: a 0.5% threshold rejected 11 of the 12 systems that kept 90% of all primary mentions, and three of the four it accepted kept fewer on all seven pages, because a median hides the worst pages. The criterion itself, exact survival of gold mentions, was a proxy too: most lost taxon-name mentions were five ligatured headings, a spelled-out ligature resolved to the same taxon (three family names), and in the second book (Reeve, 1849) every shortfall vanished once one ligature was normalised. A look-up in modern OCR removed nearly all the errors that a second model removed. All threshold analyses are exploratory, on 16 test pages in two books reported separately.
-```
-
-## Alternative abstract (opens with false rejection and false acceptance; 271 words)
-
-Not in the paper. Every number in it is already in the paper's body and in the claim matrix (rows M07, N04),
-so using it means replacing the abstract in `paper/main.tex` and recompiling; `scripts/paper_numbers.py`
-then checks it.
+The opening was chosen by the author on 2026-12-24 (the taxon-name result first), and shortened the same day at
+the author's request: the page qualification is now the statement over the 28 one- and two-page subsets.
 
 ```
-On seven pages of a 1907 bird book (Butler), a threshold of 0.5% on median page character error rate (CER) erred both ways: it rejected 11 of the 12 OCR systems that kept 90% of all primary mentions (false rejections), and three of the four it accepted kept fewer (false acceptances). Those four preserved 53-77% of the 43 taxon-name mentions; without two pages of recurring ligature-bearing headings, the removal that helps them most, they preserved 72-84% (of 25), and the eight systems then under the threshold 72-96%. A pre-registered two-model agreement flag accepted 130 of 131 and 211 of 213 legacy-OCR records in two books, so its 50 and 75 errors were nearly all the errors there were. A 0.6B model trained with a verifiable reward (GRPO) matched the pass rate of copying its input while repairing almost nothing. When does a metric that guides development also justify a decision? We audit this distinction between compasses and certificates at three stages of BioEvidenceBench, a pipeline that turns scanned biodiversity books into records. Over 24 OCR versions, page CER was a weak to moderate compass; as a certificate it failed because a median hides the worst pages. The criterion itself, exact survival of gold mentions, was a proxy too: most lost taxon-name mentions were five ligatured headings, a spelled-out ligature resolved to the same taxon (three family names), and in the second book (Reeve, 1849) every shortfall vanished once one ligature was normalised. A look-up in modern OCR removed nearly all the errors that a second model removed. All threshold analyses are exploratory, on 16 test pages in two books reported separately.
+Four OCR systems with median page character error rates (CER) below 0.5% kept only 53-77% of the 43 taxon-name mentions on seven pages of a 1907 bird book (Butler) intact character for character, and none reached 90% in any of the 28 overlapping subsets that omit one or two pages; most of the losses were five ligatured headings. A pre-registered two-model agreement flag accepted 130 of 131 and 211 of 213 legacy-OCR records in two books, so its 50 and 75 errors were nearly all the errors present. A 0.6B model trained with a verifiable reward (GRPO) matched the pass rate of copying its input while repairing almost nothing. When does a metric that guides development also justify a decision? We audit this distinction between compasses and certificates at three stages of BioEvidenceBench, a pipeline that turns scanned biodiversity books into records. Across 24 OCR versions page CER was a weak to moderate compass; as a certificate it erred both ways: three of the four systems it accepted kept under 90% of primary mentions, and it rejected 11 of the 12 that kept 90% (at least half of such systems when re-selected on each subset). The criterion, exact survival of gold mentions, was a proxy too: where a name look-up could test it, a spelled-out ligature was the same taxon (three family names), and in the second book (Reeve, 1849) the shortfalls vanished once ligatures were normalised. All OCR-version analyses are exploratory, on 16 test pages in two books.
 ```
 
-## The two openings compared
+What each number in the first sentence means:
 
-| | Default | Alternative |
-| --- | --- | --- |
-| First sentence | Four systems under 0.5% CER preserved 53-77% of the 43 taxon-name mentions | A 0.5% threshold rejected 11 of the 12 systems that kept 90% of primary mentions; three of the four it accepted kept fewer |
-| Denominator of the first number | 43 taxon-name mentions (25 on five pages) | 137 primary mentions of five fields |
-| Qualification given at once | The same four on five pages (72-84%), named as the removal most favourable to them; the eight systems then qualifying (72-96%) | The taxon-name range and the same five-page qualification, in the second sentence |
-| Across page subsets | The four stay under 90% of taxon-name mentions in all 28 subsets that leave out one or two pages (27 with ligatures folded); they keep 37-85% | False rejections: at least half of the adequate versions rejected in 62 of 63 subsets. False acceptances: none on the five-page subset |
-| With ligatures folded | 53-77% becomes 67-77% | 11 of 12 becomes 12 of 15; three of four becomes one of four |
-| What a sceptical reader says | 51 of the 65 lost mentions are five ligatured headings; where testable, a spelled-out ligature is the same taxon | A two-sided error of a threshold is a decision error; less striking |
-| Relation to the logged plan | 0.5% was the logged threshold; the taxon-name reading is a descriptive addition with its own denominator | 0.5% and 90% of primary mentions are the rule as logged |
+- "53-77% of the 43 taxon-name mentions": exact-character survival, a subset of the 137 primary mentions.
+- "none reached 90% in any of the 28 overlapping subsets": the same four systems, held fixed; 7 subsets leave out one
+  page and 21 leave out two; they share pages and are not 28 experiments. With ligatures spelled out before
+  matching, one of the four reaches 92% in one subset. The four remain under the 0.5% threshold in 18 of the 28.
+- "at least half of such systems when re-selected on each subset": on each of the 28 subsets, of the versions that
+  keep 90% of primary mentions there (9 to 19 versions), at least half (minimum 9 of 17) have a median page CER of
+  0.5% or more there.
 
-Both versions state the same facts; they differ in which is read first. Eight model reviews of drafts
-(six on 2026-12-23, two on 2026-12-24) found no numeric error in either; their wording changes are applied to both.
+## Alternative abstract (opens with false acceptance and false rejection; 254 words)
+
+Not in the paper. Every number in it is in the paper's body and the claim matrix (rows M07, N02, N04); using it
+means replacing the abstract in `paper/main.tex` and recompiling, after which `scripts/paper_numbers.py` checks it.
+
+```
+On seven pages of a 1907 bird book (Butler), a threshold of 0.5% on median page character error rate (CER) erred both ways: three of the four OCR systems it accepted kept under 90% of primary mentions (false acceptances), and it rejected 11 of the 12 that kept 90% (false rejections; at least half of such systems when re-selected on each of 28 overlapping subsets that omit one or two pages). The four accepted systems kept only 53-77% of the 43 taxon-name mentions intact character for character, and none reached 90% in any of those subsets; most of the losses were five ligatured headings. A pre-registered two-model agreement flag accepted 130 of 131 and 211 of 213 legacy-OCR records in two books, so its 50 and 75 errors were nearly all the errors present. A 0.6B model trained with a verifiable reward (GRPO) matched the pass rate of copying its input while repairing almost nothing. When does a metric that guides development also justify a decision? We audit this distinction between compasses and certificates at three stages of BioEvidenceBench, a pipeline that turns scanned biodiversity books into records. Across 24 OCR versions page CER was a weak to moderate compass. The criterion, exact survival of gold mentions, was a proxy too: where a name look-up could test it, a spelled-out ligature was the same taxon (three family names), and in the second book (Reeve, 1849) the shortfalls vanished once ligatures were normalised. All OCR-version analyses are exploratory, on 16 test pages in two books.
+```
+
+## Contribution statement
+
+```
+Single author. The author made the gold labels (by the author's account), took the labelling, adjudication and design decisions recorded in the repository, and is responsible for the claims. Engineering, analysis scripts, figures and text drafting were done with AI assistants as disclosed in the paper (Limitations, item 7). A second labeller marked five test pages.
+```
+
+A draft for the author to edit: it is limited to what the repository records and states responsibility, not that the
+author reviewed the code, the references or each claim. What the author conceived, chose or wrote personally is for the
+author to add (see `SUBMISSION_CHECKLIST.md`).
+
+## Reproducibility statement
+
+```
+Code, gold labels, freeze manifests, prompts and raw model outputs are public (Sun, 2026). One script rebuilds every table and figure of this paper from committed files without calling a model or the network, runs the three freeze checks, and compares every number printed in the paper with the committed files. The analyses new to this paper were re-run in this way; the earlier model runs were not re-run. Responses of the one external look-up (GBIF, 2026-12-24) are saved in the repository.
+```
+
+## AI disclosure (as in the paper, Limitations item 7)
+
+```
+Several AI assistants were used throughout. An assistant from one of the evaluated model families wrote most of the pipeline, analyses and figures, drafted text, read the test labels to score them, and recommended resolutions for disputed test labels (their wording was not kept); an assistant from another provider criticised the design, proposed three of the analyses, reviewed drafts and recomputed one check. The author is responsible for the labels, the decisions and the claims. By the author's account, gold labels were made by the author and not pre-filled by an assistant; two Butler test pages were discussed with an AI assistant before delivery, which added one row, and what it saw or proposed is not recorded. Two guide versions were written after model outputs on development pages were read.
+```
 
 ## Other fields
 
