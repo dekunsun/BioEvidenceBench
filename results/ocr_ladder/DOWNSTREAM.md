@@ -7,7 +7,7 @@ Opus G1 value F1 (ALL_PRIMARY) on each OCR text, against the OCR's median page C
 | Butler | -0.11 (p=0.609) | 0.95 (p=0.000) | 0.97 (p=0.000) |
 | Reeve | -0.61 (p=0.001) | 1.00 (p=0.000) | 1.00 (p=0.000) |
 
-Recall minus preservation, across OCR versions: median +0.014, range -0.007 to +0.044 (negative = the extractor gets fewer right than survive the OCR).
+Preservation minus recall, across OCR versions: median +0.014, range -0.007 to +0.044 (positive = the extractor gets fewer right than survive the OCR).
 
 | book   | ocr                      |   median_page_cer |   preserved |   preserved_folded |   value_R |   value_F1 |   value_F1_lo |   value_F1_hi |
 |:-------|:-------------------------|------------------:|------------:|-------------------:|----------:|-----------:|--------------:|--------------:|

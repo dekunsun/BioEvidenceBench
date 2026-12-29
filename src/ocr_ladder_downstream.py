@@ -71,8 +71,8 @@ def main() -> None:
         lines.append(f"| {book} | {r1.statistic:.2f} (p={r1.pvalue:.3f}) | {r2.statistic:.2f} (p={r2.pvalue:.3f}) "
                      f"| {r3.statistic:.2f} (p={r3.pvalue:.3f}) |")
     gap = (ocr_only.preserved - ocr_only.value_R)
-    lines += ["", f"Recall minus preservation, across OCR versions: median {gap.median():+.3f}, "
-                  f"range {gap.min():+.3f} to {gap.max():+.3f} (negative = the extractor gets fewer right "
+    lines += ["", f"Preservation minus recall, across OCR versions: median {gap.median():+.3f}, "
+                  f"range {gap.min():+.3f} to {gap.max():+.3f} (positive = the extractor gets fewer right "
                   "than survive the OCR).", "",
               d[["book", "ocr", "median_page_cer", "preserved", "preserved_folded", "value_R", "value_F1",
                  "value_F1_lo", "value_F1_hi"]].round(3).to_markdown(index=False), ""]
