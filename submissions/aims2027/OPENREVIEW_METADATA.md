@@ -1,6 +1,6 @@
 # OpenReview form text (AIMS 2027)
 
-Paste each block into the matching field. The paper is `paper/aims2027_paper.pdf` (COLM template,
+Paste each block into the matching field. The paper is `submissions/aims2027/paper/aims2027_paper.pdf` (COLM template,
 preprint mode, single blind). Submission is done by the author.
 
 ## Title

@@ -7,9 +7,9 @@ submitted. Chinese version: [SUBMISSION_CHECKLIST_zh.md](SUBMISSION_CHECKLIST_zh
 
 | Item | Where | State |
 | --- | --- | --- |
-| Final PDF | `paper/aims2027_paper.pdf` | 9 pages; body ends on page 8 (limit 8, references unlimited); COLM template, fonts embedded, no overfull lines |
-| Title, keywords, TL;DR, abstract (249 words) and an alternative abstract | `OPENREVIEW_METADATA.md` | abstract identical to the PDF |
-| Contribution statement (draft), reproducibility statement, AI disclosure | `OPENREVIEW_METADATA.md` | contribution statement awaits the author's edits |
+| Final PDF | `submissions/aims2027/paper/aims2027_paper.pdf` | 9 pages; body ends on page 8 (limit 8, references unlimited); COLM template, fonts embedded, no overfull lines |
+| Title, keywords, TL;DR, abstract (249 words) and an alternative abstract | `submissions/aims2027/OPENREVIEW_METADATA.md` | abstract identical to the PDF |
+| Contribution statement (draft), reproducibility statement, AI disclosure | `submissions/aims2027/OPENREVIEW_METADATA.md` | contribution statement awaits the author's edits |
 | Claim-to-evidence matrix | `studies/proxy-validity-audit/CLAIM_EVIDENCE_MATRIX.csv` | 41 claims; 374 printed values recomputed or read from committed files, all match; every number in the LaTeX source accounted for |
 | Rebuild | `bash studies/proxy-validity-audit/reproduce.sh` | runs offline, no model call; three freeze checks pass |
 | Tests | `pytest -q` | 222 passed, 1 expected failure |

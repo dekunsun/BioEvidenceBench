@@ -103,7 +103,8 @@ def test_claim_matrix_checks_pass():
     assert list(committed.claim_id) == ids
     # a numeric check is not a review: the two are recorded in separate columns
     assert {"verification_status", "full_claim_review"} <= set(committed.columns)
-    assert committed.full_claim_review.str.contains("not yet reviewed by the author").all()
+    # the column holds what the author stated about the claims, not an inference from the numeric check
+    assert committed.full_claim_review.str.contains("the author stated on 2026-12-31").all()
 
 
 def test_every_number_in_the_paper_is_accounted_for():

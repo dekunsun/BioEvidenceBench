@@ -7,9 +7,9 @@
 
 | 项目 | 位置 | 状态 |
 | --- | --- | --- |
-| 最终 PDF | `paper/aims2027_paper.pdf` | 9 页；正文止于第 8 页（上限 8 页，参考文献不限）；COLM 模板，字体已嵌入，无溢出行 |
-| 标题、关键词、TL;DR、摘要（249 词）和备选摘要 | `OPENREVIEW_METADATA.md` | 摘要与 PDF 一致 |
-| 贡献声明（草稿）、可复现性声明、AI 披露 | `OPENREVIEW_METADATA.md` | 贡献声明等作者修改 |
+| 最终 PDF | `submissions/aims2027/paper/aims2027_paper.pdf` | 9 页；正文止于第 8 页（上限 8 页，参考文献不限）；COLM 模板，字体已嵌入，无溢出行 |
+| 标题、关键词、TL;DR、摘要（249 词）和备选摘要 | `submissions/aims2027/OPENREVIEW_METADATA.md` | 摘要与 PDF 一致 |
+| 贡献声明（草稿）、可复现性声明、AI 披露 | `submissions/aims2027/OPENREVIEW_METADATA.md` | 贡献声明等作者修改 |
 | 论断与证据对应表 | `studies/proxy-validity-audit/CLAIM_EVIDENCE_MATRIX.csv` | 41 条论断；374 个印出来的数值从已提交文件重算或读取，全部一致；LaTeX 源文件里每个数字都有出处 |
 | 重建 | `bash studies/proxy-validity-audit/reproduce.sh` | 离线运行，不调用模型；三项冻结校验通过 |
 | 测试 | `pytest -q` | 222 通过，1 个预期失败 |
