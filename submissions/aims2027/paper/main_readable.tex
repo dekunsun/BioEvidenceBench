@@ -30,23 +30,27 @@ California Academy of Sciences, Scientific Computing (Research Collaborator)\\
 \maketitle
 
 \begin{abstract}
-Four OCR systems with median page character error rates (CER) below 0.5\% reproduced only 53--77\% of the
-taxon-name mentions on the test pages of a 1907 bird book (Butler) character for character. A
-pre-registered two-model agreement flag accepted 130 of 131 and 211 of 213 legacy-OCR records in two books, so
-its 50 and 75 errors were nearly all the errors present. A 0.6B model trained with a verifiable reward (GRPO)
-matched the pass rate of copying its input while repairing almost nothing.
-When does a metric that guides development also justify a decision? We audit this distinction between
-\emph{compasses} and \emph{certificates} at three stages of BioEvidenceBench, a pipeline that turns scanned
-biodiversity books into records. Across 24 OCR versions page CER was a weak to moderate compass, and as a
-certificate a 0.5\% threshold erred both ways: it accepted three systems that kept under 90\% of primary
-mentions and rejected 11 of the 12 that kept 90\%. None of the four accepted systems reached 90\% of taxon
-names when any one or two pages were left out. Auditing the criterion in turn showed that exact survival is
-itself a proxy: most lost names were five ligatured headings, and where a name look-up could test it a
-spelled-out ligature was still the same taxon. The OCR-version analyses are exploratory, on 16 test pages
-in two books.
+When can a score used to compare AI systems also justify a decision to trust their output? We audit
+this distinction between \emph{compasses} and \emph{certificates} at three decisions in BioEvidenceBench, a
+pipeline that extracts records from historical biodiversity books. In an exploratory comparison of 24
+optical character recognition (OCR) versions, four achieved a median page character error rate (CER) below
+0.5\% on seven pages of a bird book, yet preserved only 53--77\% of its 43 taxon-name mentions exactly; the
+same threshold rejected 11 of the 12 versions that kept 90\% of all primary mentions. Five headings with
+ligatures accounted for most of the lost names, and a spelled-out ligature still resolved to the same
+taxon where a name look-up could test it: the criterion is itself a proxy. A pre-registered agreement rule
+flagged over 99\% of records for automatic acceptance in each of two books; 38.5\% and 35.5\% of those
+records contained errors, because both models read the same damaged text. In a separate locked test,
+reinforcement learning raised a 0.6B model's line-level pass rate to roughly that of copying the input
+while repairing few damaged words. Each audit pairs a decision with a direct check: inspect names against
+the page, verify records against a second text, or compare repairs with copying.
 \end{abstract}
 
 \section{Introduction}
+
+A bird book printed \emph{M.\ minuta}. The library's OCR rendered it as \emph{M.\ mituita}. Two models
+asked to quote the text returned the same incorrect spelling. A rule designed to spare human review
+flagged the record for acceptance. What did agreement establish? Both models could locate the same string.
+The decision required knowing whether that string matched the page.
 
 \citet{scriven1967} separated formative evaluation, which guides work in progress, from summative
 evaluation, which supports a verdict. \citet{koyejo2026compass} restates the distinction for AI
@@ -58,25 +62,16 @@ work in AI evaluation asks which claims a given body of measurement evidence can
 \citep{desai2026}. The same score may therefore justify one use while providing insufficient evidence for
 another. We carry this perspective to operational decisions inside a multi-stage scientific workflow.
 
-We test this distinction empirically in a setting where it can be checked step by step. Libraries are
-turning scanned biodiversity literature into records of species names, people, places and dates. The
-pipeline has several stages (reading the page, extracting mentions, checking them, linking names,
-reviewing). The original scans provide a common reference for auditing intermediate outputs, while expert
-annotations and external taxonomic records support stage-specific validation. We use this
-pipeline as a model organism for a general question: \emph{when a proxy reading that is useful inside a
-project is promoted to a decision rule, under what conditions does it stop supporting the decision?}
-
-We examine three promotions, one for each role a metric can play
-(Table~\ref{tab:protocol}): describing a system (page error rate as an acceptance test for OCR), gating a
-decision (agreement between models as a reason to skip review), and driving optimisation (a verifiable
-reward as a training signal). Our contribution is an audit protocol: a common five-step
-structure applied at three stages, with pre-registered, locked-test and exploratory evidence kept apart,
-and with a simple counterfactual baseline at each stage.
+We study three decisions in a pipeline that turns scanned books into records of names, places and dates:
+which OCR system to use, which records to send for review, and whether a trained model repairs damaged
+text. For each decision we identify the target, examine how the proxy can diverge from it, and compare the
+result with a simple baseline (Figure~\ref{fig:overview}). We check the score against the outcome required
+by the decision. The scans also let us check the reference text itself (Figure~\ref{fig:scans}).
 
 An earlier version of the BioEvidenceBench testbed was presented as a poster at Deep Matters 2026 in
 London; the technical report, data and code are public \citep{bioevidencebench}.
 
-\section{Testbed, evidence tiers and audit protocol}
+\section{Testbed and evidence tiers}
 \label{sec:testbed}
 
 \paragraph{Testbed.} BioEvidenceBench \citep{bioevidencebench} uses two English books from the
@@ -96,38 +91,29 @@ manuscript (\emph{Bencao gangmu}) and a line-repair training study.
 \paragraph{Evidence tiers.} \pre{}: the plan, gold set, prompt and scorer were hashed before the test
 pages were processed, test outputs were sealed on arrival, and the unsealing script refuses to run unless
 every hash matches. \lck{}: a later component with its own frozen plan, run once. \expl{}: designed after the test outputs were seen and logged as a deviation; this includes every
-analysis new to this paper. The models under test include Claude models, and several AI assistants, one of them from that family, were used to
-build the pipeline and write this paper; \S\ref{sec:discussion} states their roles.
+analysis new to this paper. Claude models are among those under test and were also used to build the pipeline and write this paper; \S\ref{sec:discussion} states the roles.
 
-\paragraph{What is new here.} New here are the audit frame (Table~\ref{tab:protocol}) and four \expl{}
-analyses: page-resampling ranges for the OCR rankings, a threshold acceptance audit with a uniform-error
-reference, an audit of the criterion itself (\S\ref{sec:measure}), and cross-representation verification with
-a deterministic look-up baseline (\S\ref{sec:decision}). The \pre{} and \lck{} results they build on were
-reported in the public technical report and repository.
+\paragraph{What is new here.} New here are the audit of three decisions (Figure~\ref{fig:overview}) and
+four \expl{} analyses: page-resampling ranges for the OCR rankings, a threshold audit with a uniform-error
+reference, an audit of the criterion itself (\S\ref{sec:measure}), and cross-representation verification
+(\S\ref{sec:decision}). The \pre{} and \lck{} results they build on were reported earlier \citep{bioevidencebench}.
 
-\begin{table}[t]
-\centering\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.55cm}LLLL@{}}
-\toprule
-Role of the metric & Target and decision & Proxy reading & Threat to validity & Criterion check and simple baseline \\
-\midrule
-\emph{Describing} (\S\ref{sec:measure}) & Names intact enough to enter a database; accept an OCR system
-& Page-level character error rate & A per-character average is read as a per-record guarantee
-& Gold mentions on test pages; a uniform-error reference; the criterion itself varied \\
-\emph{Deciding} (\S\ref{sec:decision}) & Record is correct; skip human review
-& Agreement of two models & Both models read the same damaged text
-& Gold outcome per record; look-up in a better OCR text \\
-\emph{Optimising} (\S\ref{sec:optim}) & Damaged text repaired without breaking correct words
-& Verifiable line reward; pass@1 & Copying is never penalised; scorer tokenisation
-& Locked test, probes and blind human review; copy-the-input and supervised fine-tuning \\
-\bottomrule
-\end{tabularx}
-\caption{The audit applied at each stage: state the target and the decision, name the proxy, name the
-structural threat, check against an independent criterion, and compare with a simple baseline. The
-structure is derived from this pipeline.}
-\label{tab:protocol}
-\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig0_overview.pdf}
+\caption{Three decision checks. A counts exact spellings, including repeated headings. B uses legacy
+OCR. C compares whole-line success on the same 500 lines of an unseen book.}
+\label{fig:overview}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_scans.pdf}
+\caption{Butler scans (BHL via IMPACT, CC BY 3.0, cropped). A: both models quoted the same legacy OCR
+error and the flag passed. B: the expert transcription misspells the printed name; the gold records both
+readings and the scorer accepts either.}
+\label{fig:scans}
+\end{figure}
 
 \section{Describing: page error rate as an acceptance test}
 \label{sec:measure}
@@ -261,7 +247,7 @@ Mean instead of median of page CERs & No version is under 0.5\% (lowest 0.76\%) 
 \addlinespace[2pt]
 The same four versions on the 28 one- and two-page subsets & They keep 37--85\% of taxon-name mentions, always under 90\%; all four still pass the threshold in 18 subsets, none in the other 10 \\
 \addlinespace[2pt]
-The removal most favourable to the four: the two pages richest in ligatured headings (those of limitation 8) & The four keep 18 to 21 of 25 taxon-name mentions (72--84\%); the eight versions then under the threshold keep 18 to 24 (72--96\%) \\
+The removal most favourable to the four: the two pages richest in ligatured headings (the two discussed during annotation) & The four keep 18 to 21 of 25 taxon-name mentions (72--84\%); the eight versions then under the threshold keep 18 to 24 (72--96\%) \\
 \addlinespace[2pt]
 Ligatures \ae{} and \oe{} spelled out before matching & Butler at 0.5\%: 1 of 4 false acceptances and 12 of 15 false rejections. Reeve at 2\%: no false acceptance, on all pages and in all 45 page subsets (\emph{Linn\ae{}us} read as \emph{Linnaeus}) \\
 \addlinespace[2pt]
@@ -271,6 +257,14 @@ The reference itself & No version reproduces the transcription's \emph{Emberizin
 \caption{\expl{} Robustness of the Butler result at 0.5\% and of the Reeve result at 2\%.}
 \label{tab:robust}
 \end{table}
+
+\paragraph{Sensitivity to annotation history \expl{}.} Two Butler pages were discussed with an AI
+assistant before label delivery (\S\ref{sec:discussion}). Removing the added row changes Butler recall by at
+most 0.008 and F1 by at most 0.004. Excluding both pages changes the threshold result: all eight versions
+below 0.5\% CER then preserve at least 90\% of the remaining 89 primary mentions, and five fall short on the
+25 taxon-name mentions alone. The flagged set in \S\ref{sec:decision} still contains 27 errors in 87
+records. Removing these pages also changes the mix of headings, so we cannot attribute the shift to the
+discussion.
 
 \paragraph{A second script \lck{}.} A frozen plan for a classical Chinese manuscript (8 half-leaves, 183
 mentions, three OCR systems) predicted that ordering the systems by names intact equals ordering them by
@@ -382,40 +376,38 @@ Verifiable reward, pass@1 & Failed: pass@1 rose while repair did not & Equal to 
 \label{tab:summary}
 \end{table}
 
-\paragraph{What the audits share.} In each case the reading was computed on something other
-than what the decision depends on (a median of character rates instead of strings; a second reading of the same damaged
-text; lines passed instead of words repaired), and a cheap check exposed it: a uniform-error reference and
-a sample of gold mentions, a look-up in another representation, a copy baseline with a small blind review.
-The proxies failed in different ways (Table~\ref{tab:summary}): CER was a middling compass, agreement was
-never tested as one, and the reward failed as both.
-The criterion needed the same treatment as the proxy it was meant to check, which is the argument that
-validity belongs to a use of a measurement, not to the measurement \citep{cronbach1955,salaudeen2025}.
+\paragraph{What the audits share.} The unit of evaluation matters (Table~\ref{tab:summary}). Page averages
+hide errors concentrated in names. Agreement on a shared text can preserve a transcription error.
+Whole-line success credits clean lines even when damaged words go unrepaired. Each comparison becomes more
+informative when we measure the outcome that drives the decision. The scans in Figure~\ref{fig:scans} and
+the ligature analysis show why the reference also needs scrutiny. Validity depends on the intended use of
+a measurement \citep{cronbach1955,salaudeen2025}.
 
 \paragraph{Practical reading.} Before a proxy is used as a certificate, (i) state the decision and the
 quantity it depends on, convert the proxy to that scale (page error rates to a string survival), and check
 it on a labelled sample of the same material; (ii) ask whether the checker shares its input or its scoring
 rule with the thing checked, and try a deterministic baseline before adding a model; (iii) put the
 do-nothing baseline next to any reward-derived metric and have a person read high-scoring outputs; (iv) vary
-the criterion's own choices (sample, matching rule) before trusting its level. These echo the general
-argument that evidence must match the claim \citep{desai2026,truong2026roadmap,truong2026book}; our
-contribution is a worked case in which each step could be checked against the page.
+the criterion's own choices (sample, matching rule) before trusting its level. These steps follow the
+argument that evidence must match the claim \citep{desai2026,truong2026roadmap,truong2026book}; here each could be checked against the page.
 
-\paragraph{Limitations.} (1) A small pilot: 16 English test pages from two books and 8 Chinese half-leaves;
-the 24 OCR versions share those pages, and page subsets overlap, so counts over versions or subsets are
-descriptions, not independent replications. (2) Every analysis new to this paper is exploratory; thresholds
-and the 90\% target were chosen after outputs had been seen, several checks were suggested by reviewers of
-a draft, and no correction for multiple comparisons is applied. (3) One main labeller, with a second on 5
-pages. (4) The cross-representation check changes input quality as well as representation and is coupled
-to a string-matching scorer. (5) The training study used one 0.6B model, one reward family and two seeds.
-(6) The books are public and may be in the models' training data; a memorisation probe (no restoration of
-29 fluent name substitutions) is limited evidence against verbatim recall. (7) Several AI assistants were
-used throughout. An assistant from one of the evaluated model families wrote most of the pipeline, analyses and figures, drafted
-text, read the test labels to score them, and recommended resolutions for disputed
-test labels (their wording was not kept); an assistant from another provider criticised the design,
-proposed three of the analyses, reviewed drafts and recomputed one check. The author is responsible for the labels, the decisions and the claims. By the author's account, gold labels were made by the
-author and not pre-filled by an assistant; two Butler test pages were discussed with an AI assistant before delivery, which added one row, and what it saw or proposed is not recorded. Two guide versions were written after model outputs on development pages were read. (8) Removing that row
-moves Butler recall by at most 0.008 and F1 by at most 0.004. Without the two discussed pages, a removal that also changes page composition, no version under 0.5\% CER keeps under 90\% of the 89 primary mentions there, five of the eight then under 0.5\% keep under 90\% of the 25 taxon-name mentions, and flagged-set errors are 27 of 87. We make no claim about other languages, layouts or handwriting, or about developer and evaluator
-incentives \citep{truong2026strategic}.
+\paragraph{Scope and limitations.} The English extraction study covers 16 test pages in two books, with
+one primary labeller and a second on five pages. The Chinese comparison covers eight half-leaves. The 24 OCR
+versions share pages and subsets overlap, so these are descriptive comparisons. All new analyses are
+exploratory: we chose thresholds and the 90\% target after seeing outputs, added checks suggested by draft
+reviewers and applied no multiple-comparison correction. Training covered one 0.6B model, one reward
+family and two seeds. Public books could occur in pretraining; a probe found no restoration of 29 fluent
+name substitutions, limited evidence against verbatim recall.
+
+\paragraph{AI assistance and annotation.} Several AI assistants were used throughout. An assistant from
+one of the evaluated model families wrote most of the pipeline, analyses and figures, drafted text, read
+the test labels to score them, and recommended resolutions for disputed test labels (their wording was not
+kept); an assistant from another provider criticised the design, proposed three of the analyses, reviewed
+drafts and recomputed one check. The author is responsible for the labels, the decisions and the claims.
+By the author's account, gold labels were made by the author and not pre-filled by an assistant; two Butler
+test pages were discussed with an AI assistant before delivery, which added one row, and what it saw or
+proposed is not recorded. Two guide versions were written after model outputs on development pages were
+read.
 
 \paragraph{Reproducibility and acknowledgements.} Code, gold labels, freeze manifests, prompts and raw
 outputs are in the repository \citep{bioevidencebench}, with a script that checks every printed number

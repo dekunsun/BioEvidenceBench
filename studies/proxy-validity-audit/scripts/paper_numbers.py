@@ -49,7 +49,7 @@ ALLOW = {
     "2%": "CER threshold of the audit; pre-set reliability threshold of the reward audit (design constants)",
     "95%": "alternative target of the logged audit grid (not shown)", "99%": "alternative target of the logged audit grid (not shown)",
     "0.25%": "lowest threshold of the logged audit grid (no version passes)", "2,000": "bootstrap draws, module A (design constant)",
-    "0": "axis origin or zero count",
+    "0": "axis origin or zero count", "3.0": "licence version in CC BY 3.0",
 }
 
 
