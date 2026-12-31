@@ -459,7 +459,7 @@ CLAIMS = [
     dict(id="N06", sec="3 Describing", fig="", claim="Two gold strings are reproduced by no OCR version; the reference may be at fault.",
          reported="Emberizinœ and Turritellœ: no version reproduces them; the commonest readings end in -ae or -æ", num="versions reproducing the gold string exactly: 0", den="24 versions",
          data="one Butler and one Reeve test mention", tier=EXP_REV, freeze=D23, src="results/ocr_ladder/mentions.csv", script=S + "reviewer_checks.py", out=T + "reviewer_checks.csv", cmd=REPRO,
-         limits="A fact about the texts, not a judgement on a label: whether the print, the expert transcription or the OCR is right was not checked against the scans, and no gold row was changed. For the author to check.",
+         limits="A fact about the texts, not a judgement on a label: whether the print, the expert transcription or the OCR is right is not settled by the scans: the author looked at them on 2026-12-31 and could not tell the two italic ligatures apart; no gold row was changed.",
          checks=[("Butler rows", lambda: len(csv_(T + "reviewer_checks.csv").query("book == 'Butler' and check.str.startswith('f ')")), 1, 0),
                  ("Reeve rows", lambda: len(csv_(T + "reviewer_checks.csv").query("book == 'Reeve' and check.str.startswith('f ')")), 1, 0)]),
     dict(id="M13", sec="3 Describing", fig="", claim="Classical Chinese manuscript: ordering three OCR systems by names intact equals ordering them by F1; three of five frozen hypotheses falsified.",
@@ -663,7 +663,7 @@ COLUMNS = ["claim_id", "paper_section", "figure_or_table", "scientific_claim", "
 # script. The second (is the denominator the one the sentence implies, is the comparison the one the
 # data support, does the caption say what the figure shows) was done by reading, and is recorded as such.
 REVIEW = ("wording, denominator, comparison and caption read against the source data by an AI assistant on 2026-12-23; "
-          "not yet reviewed by the author")
+          "the author stated on 2026-12-31 having read the final PDF and accepting its claims, and that changes may still follow")
 
 
 def captions_covered() -> list[str]:

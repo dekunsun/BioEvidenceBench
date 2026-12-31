@@ -45,7 +45,7 @@ Three habits made the steps usable in practice.
 | 4. Threat | A per-character average is read as a per-record guarantee; a record depends on a few strings set in italics, small capitals and ligatures |
 | 5. Criterion and baseline | The share of gold mentions on the test pages whose characters survive OCR, for 24 OCR versions run through the frozen extraction condition; a uniform-error reference, (1 - CER) to the power of the mention length, as the baseline that says what the proxy alone implies |
 | 6. Uncertainty and sensitivity | Exact enumeration of page resamples; every leave-one, leave-two and leave-three-pages-out subset; mean in place of median page CER; ligatures folded; span-overlap F1 in place of value F1; mentions and distinct names counted separately; the original passing systems held fixed beside the systems re-selected on each subset; a name-only look-up of gold string and OCR reading |
-| 7. Limits | 7 and 9 test pages; 24 versions that share those pages; overlapping subsets; thresholds and the 90% target chosen after outputs were seen; only orthographic fidelity is measured; two gold strings that no OCR version reproduces have not been checked against the scans |
+| 7. Limits | 7 and 9 test pages; 24 versions that share those pages; overlapping subsets; thresholds and the 90% target chosen after outputs were seen; only orthographic fidelity is measured; two gold strings that no OCR version reproduces are not settled by the scans (the italic ligatures look alike) |
 
 **What the audit found (exploratory).**
 

@@ -55,7 +55,7 @@ On seven pages of a 1907 bird book (Butler), a threshold of 0.5% on median page 
 Single author. The author made the gold labels (by the author's account), took the labelling, adjudication and design decisions recorded in the repository, and is responsible for the claims. Engineering, analysis scripts, figures and text drafting were done with AI assistants as disclosed in the paper (Limitations, item 7). A second labeller marked five test pages.
 ```
 
-A draft for the author to edit: it is limited to what the repository records and states responsibility, not that the
+A draft; the author will edit it (2026-12-31): it is limited to what the repository records and states responsibility, not that the
 author reviewed the code, the references or each claim. What the author conceived, chose or wrote personally is for the
 author to add (see `SUBMISSION_CHECKLIST.md`).
 
@@ -75,4 +75,4 @@ Several AI assistants were used throughout. An assistant from one of the evaluat
 
 - Email Sharing: confirm.
 - Data Release: confirm.
-- License: the author's choice (CC BY 4.0 is compatible with the CC BY 3.0 transcriptions, with attribution).
+- License: CC BY 4.0 (the author's choice, 2026-12-31; compatible with the CC BY 3.0 transcriptions, with attribution).

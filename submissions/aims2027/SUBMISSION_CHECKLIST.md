@@ -23,7 +23,7 @@ submitted. Chinese version: [SUBMISSION_CHECKLIST_zh.md](SUBMISSION_CHECKLIST_zh
    what is recorded and is true under any of the answers offered; an answer may let a sentence be made more exact.
 3. The author decides the two reference strings (question 7). The paper is correct either way.
 
-## C. Questions for the author (about 15 minutes; tick one per line)
+## C. Questions for the author (answered on 2026-12-31; the answers are in `studies/proxy-validity-audit/BUILD_RECORD.md`, section 14; open: 9 and any changes under 13)
 
 **AI use (answers go into the build record; the paper changes only where noted)**
 

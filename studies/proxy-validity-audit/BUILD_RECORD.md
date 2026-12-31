@@ -185,7 +185,7 @@ in files and that no printed number is without a row. They do not show that a se
 that its denominator is the one it implies, that its comparison is the one the data support, that a
 caption says what the figure shows. That reading is recorded separately in the column
 `full_claim_review`, which for every row says: read against the source data by an AI assistant on
-2026-12-23, not yet reviewed by the author. Limits of the automatic part: matching is by token, so a
+2026-12-23; since 2026-12-31 it also records the author's statement of having read the final PDF and accepting its claims, with changes possibly to follow (section 14). Limits of the automatic part: matching is by token, so a
 covered "30" is not tied to one sentence; numbers written as words are not extracted; the printed
 values in the matrix are entered by hand.
 
@@ -655,3 +655,30 @@ row, 8 on the allowlist); 222 tests pass; abstract 249 words; paper 9 pages, bod
 
 **For the author.** One list of thirteen tick-box questions: `submissions/aims2027/SUBMISSION_CHECKLIST.md`
 (Chinese: `SUBMISSION_CHECKLIST_zh.md`). It replaces the list of section 8 as the place to answer.
+
+## 14. The author's answers (2026-12-31)
+
+Given by the author in reply to the thirteen questions of `submissions/aims2027/SUBMISSION_CHECKLIST.md`. They are
+the author's statements, recorded as given; none was inferred.
+
+| # | Question | Answer | Effect |
+| --- | --- | --- | --- |
+| 1 | Which assistant the two test pages 8992643 and 8992644 were discussed with before delivery | Does not remember | Limitation 7 keeps "an AI assistant"; the paper does not say whether it was from an evaluated family |
+| 2 | Any AI tool open on the page while labelling alone | No | Consistent with limitation 7 ("by the author's account ... not pre-filled"); no change |
+| 3 | Whether the second labeller said she used no AI assistant | She said so | Recorded here; the paper keeps "separately" |
+| 4 | Whether the author read the analysis code | Read the scoring and analysis scripts | Recorded here; the paper makes no claim about code review |
+| 5 | Whether anything from Antigravity (commit of 2026-12-08) is still used in the paper | No | Consistent with the review replay having left the paper |
+| 6 | Who first generated the build specifications V3 and V3.1 | Mixed | Recorded here |
+| 7 | `Emberizinœ` (Butler 8992408) and `Turritellœ` (Reeve 8967281) against the scans | Cannot tell, for both; leave as they are | No gold change. The paper's sentence now reads "the scans do not settle it, as the two italic ligatures look alike" |
+| 8 | Abstract | The default (taxon-name result first) | No change |
+| 9 | Contribution statement | The author will edit it | Open: text awaited |
+| 10 | Guide versions written after development-page outputs were read | Confirmed on 2026-12-24 | In limitation 7 |
+| 11 | ICZN Article 27 citation | Keep the citation | Kept. The author did not say whether the wording was opened at code.iczn.org; the build record still notes it was seen only as a search extract |
+| 12 | Licence on OpenReview | CC BY 4.0 | In `OPENREVIEW_METADATA.md` |
+| 13 | Read the final PDF and accept its claims | Yes, and changes may still follow; not yet decided | Recorded in the matrix column `full_claim_review` in those words |
+
+Still open on the author's side: the contribution statement (9), any last changes to the paper (13), and the
+submission itself.
+
+Also on 2026-12-29: a reversed label in `results/ocr_ladder/DOWNSTREAM.md` and its script was corrected
+("Preservation minus recall"; numbers unchanged; logged in `DEVIATIONS.md`). The paper never used that pooled figure.
