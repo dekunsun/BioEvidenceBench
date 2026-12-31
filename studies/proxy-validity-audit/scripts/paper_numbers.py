@@ -22,6 +22,8 @@ number is recorded separately in the matrix column `full_claim_review`.
 """
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -30,7 +32,7 @@ import pandas as pd
 
 from common_aims import FIGS, ROOT, STUDY, TABLES
 
-TEX = ROOT / "submissions" / "aims2027" / "paper" / "main.tex"
+TEX = Path(os.environ.get("PAPER_TEX", ROOT / "submissions" / "aims2027" / "paper" / "main.tex"))  # PAPER_TEX: check another draft
 MATRIX = STUDY / "CLAIM_EVIDENCE_MATRIX.csv"
 NUM = re.compile(r"(?<![\w.])[-−]?\d+(?:,\d{3})*(?:\.\d+)?%?")
 
