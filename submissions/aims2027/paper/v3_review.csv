@@ -1,0 +1,13 @@
+book,strategy,accepted,errors_accepted,referred
+Butler,direct,131,51,0
+Butler,rq4_flag,130,50,1
+Butler,second_same,126,46,5
+Butler,lookup_modern,85,5,46
+Butler,second_modern,82,2,49
+Butler,second_image,82,2,49
+Reeve,direct,213,77,0
+Reeve,rq4_flag,211,75,2
+Reeve,second_same,211,75,2
+Reeve,lookup_modern,151,15,62
+Reeve,second_modern,150,14,63
+Reeve,second_image,149,13,64
