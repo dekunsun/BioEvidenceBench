@@ -1,4 +1,5 @@
-"""Rebuild plot inputs from frozen score records and locked answer archives. Run from paper/."""
+"""Rebuild the inputs of the redrawn figures (tables/figure_*.csv, figure_cases.json) from frozen score records
+and locked answer archives. Run from anywhere: python studies/proxy-validity-audit/scripts/figures_data.py"""
 import sys, gzip, json
 from collections import Counter
 from pathlib import Path
@@ -6,6 +7,7 @@ import pandas as pd
 import numpy as np
 R=Path(__file__).resolve().parents[3]
 S=R/'studies/proxy-validity-audit'
+T=S/'tables'
 sys.path[:0]=[str(S/'scripts'),str(R/'src'),str(R/'rl/training')]
 import ocr_ladder_intervals as ladder
 import score
@@ -27,7 +29,7 @@ def ocr():
     out['survival']=m.groupby(keys).preserved.mean()
     out[['intact','total']]=m[m.field=='taxon'].groupby(keys).preserved.agg(['sum','size'])
     assert not out.isna().any().any()
-    out.to_csv('v3_ocr.csv')
+    out.to_csv(T/'figure_ocr.csv')
 def match(p,s):
     pool=Counter((r.page_id,r.field,score.norm_value(str(r.value))) for r in s.dropna(subset=['value']).itertuples())
     for r in p.fillna({'value':''}).itertuples():
@@ -51,13 +53,13 @@ def review():
         for key,mask in choices.items():
             a=p[(p.book==b)&mask]
             rows.append([b,key,len(a),(a.outcome!='tp_value').sum(),(p.book==b).sum()-len(a)])
-    pd.DataFrame(rows,columns=['book','strategy','accepted','errors_accepted','referred']).to_csv('v3_review.csv',index=False)
+    pd.DataFrame(rows,columns=['book','strategy','accepted','errors_accepted','referred']).to_csv(T/'figure_review.csv',index=False)
     a=p.query("page_id==8992379 and gold_text=='M. minuta'").iloc[0]
     assert a.flagged and a.outcome=='fp_value_wrong' and a.value in set(s.query("page_id==8992379 and field=='taxon' and version=='legacy'").value)
     gold=read('gold/gold_mentions_gloria_test.csv')
     b=gold.query("page_id==8992489 and field=='taxon' and start==81").iloc[0]
     assert b.scan_text in score.page_text('modern_dots-mocr',8992489)
-    Path('v3_cases.json').write_text(json.dumps([[8992379,a.gold_text,a.value],[8992489,b.scan_text,b.text]],indent=2))
+    (T/'figure_cases.json').write_text(json.dumps([[8992379,a.gold_text,a.value],[8992489,b.scan_text,b.text]],indent=2))
 def training():
     out=[]
     for st in ['p0_test_inbook','p0_test_cuvier']:
@@ -72,7 +74,7 @@ def training():
             assert len(tab)==500
             v=rl.metrics(tab)
             out.append([st,model,v['pass1'],v['repair_rate'],v['name_recovery']])
-    pd.DataFrame(out,columns=['set','model','pass1','repair_rate','name_recovery']).to_csv('v3_training.csv',index=False)
+    pd.DataFrame(out,columns=['set','model','pass1','repair_rate','name_recovery']).to_csv(T/'figure_training.csv',index=False)
 if __name__=='__main__':
     ocr()
     review()

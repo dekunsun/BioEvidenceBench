@@ -48,8 +48,9 @@ ALLOW = {
     "0.5%": "CER threshold of the audit (design constant)", "1%": "CER threshold of the audit (design constant)",
     "2%": "CER threshold of the audit; pre-set reliability threshold of the reward audit (design constants)",
     "95%": "alternative target of the logged audit grid (not shown)", "99%": "alternative target of the logged audit grid (not shown)",
-    "0.25%": "lowest threshold of the logged audit grid (no version passes)", "2,000": "bootstrap draws, module A (design constant)",
+    "0.25%": "lowest threshold of the logged audit grid (no version passes)", "2,000": "bootstrap resamples of the frozen training test protocol (TEST_PROTOCOL.md)",
     "0": "axis origin or zero count", "3.0": "licence version in CC BY 3.0",
+    "1,000": "page bootstrap draws of the pre-registered analysis (PREREGISTRATION.md)", "1.0": "maximum of the frozen reward (REWARD_DESIGN.md)",
 }
 
 
@@ -171,8 +172,16 @@ def check() -> tuple[pd.DataFrame, list[str]]:
 
 
 def main() -> None:
+    if not TEX.exists():
+        # Public repository: the source files of the submitted version are not included, so there is no
+        # LaTeX to read. Every reported number is still checked against the committed files by
+        # claim_matrix.py. Set PAPER_TEX to a manuscript source to run this check.
+        print("paper numbers: not applicable here (no manuscript source at", TEX.relative_to(ROOT) if TEX.is_relative_to(ROOT) else TEX, "); "
+              "claim_matrix.py checks every reported number against the committed files")
+        return
     out, problems = check()
-    out.to_csv(TABLES / "paper_numbers.csv", index=False)
+    # the token list quotes the manuscript, so it is written beside the source, not into the public tables
+    out.to_csv(TEX.with_name("paper_numbers.csv"), index=False)
     by = out.status.value_counts().to_dict()
     print(f"{len(out)} numeric tokens in the paper: {by}")
     if problems:

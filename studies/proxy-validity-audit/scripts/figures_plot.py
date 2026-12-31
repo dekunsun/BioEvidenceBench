@@ -1,4 +1,6 @@
-"""Build vector figures from v3_data outputs. Only the two scan excerpts are raster."""
+"""Draw figures/paper_*.pdf from the tables written by figures_data.py. Only the two scan excerpts are raster.
+Run from anywhere: python studies/proxy-validity-audit/scripts/figures_plot.py (the scan figure needs the two
+page scans; see FIGURES.md)."""
 import os, hashlib,json,subprocess
 from pathlib import Path
 import pandas as pd, numpy as np
@@ -9,14 +11,15 @@ from PIL import Image
 from scipy.stats import spearmanr
 from decimal import Decimal,ROUND_HALF_UP
 mpl.rcParams.update({'font.size':10,'pdf.fonttype':42,'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#83929f','axes.labelcolor':'#223745','text.color':'#152938','xtick.color':'#344858','ytick.color':'#344858','axes.axisbelow':True})
+HERE=Path(__file__).resolve().parents[1];T=HERE/'tables';ROOT=HERE.parents[1]
 B='#00669b';O='#b24810';K='#192e3b';G='#617583'
 def save(n):
-    plt.savefig('figures/v3_'+n+'.pdf',metadata={'CreationDate':None})
+    plt.savefig(HERE/'figures'/('paper_'+n+'.pdf'),metadata={'CreationDate':None})
     plt.close()
 def pct(x): return str(Decimal(str(x*100)).quantize(Decimal('.1'),rounding=ROUND_HALF_UP))+'%'
-d=pd.read_csv('v3_ocr.csv')
-r=pd.read_csv('v3_review.csv')
-t=pd.read_csv('v3_training.csv',float_precision='round_trip').set_index(['set','model'])
+d=pd.read_csv(T/'figure_ocr.csv')
+r=pd.read_csv(T/'figure_review.csv')
+t=pd.read_csv(T/'figure_training.csv',float_precision='round_trip').set_index(['set','model'])
 books=['Butler','Reeve']
 q=d.query("book=='Butler' and cer<0.005")
 s=r.query("strategy=='rq4_flag'")
@@ -32,9 +35,9 @@ for i,lines in enumerate([
     f.add_artist(plt.Line2D([x,x+.308],[.626]*2,color='#a5b6bf',lw=.7))
 save('overview')
 f=plt.figure(figsize=(7.4,1.65))
-manifest=pd.read_csv('../../../data/level3/pages.csv').set_index('PageID')
+manifest=pd.read_csv(ROOT/'data/level3/pages.csv').set_index('PageID')
 cache=Path(os.environ.get('SCAN_CACHE','/tmp/scan_cache'));cache.mkdir(exist_ok=True)
-for i,(pid,correct,wrong) in enumerate(json.load(open('v3_cases.json'))):
+for i,(pid,correct,wrong) in enumerate(json.load(open(T/'figure_cases.json'))):
     p=cache/f'{pid}.webp';row=manifest.loc[pid]
     if not p.exists():subprocess.run(['curl','-fsSL','https://huggingface.co/datasets/finebooks/bhl-impact-gt/resolve/main/'+row.file_name,'-o',str(p)],check=True)
     assert hashlib.sha256(p.read_bytes()).hexdigest()==row.webp_sha256

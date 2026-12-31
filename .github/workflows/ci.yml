@@ -4,6 +4,7 @@
 #      本草綱目 test set was prepared (data/bencao/FREEZE_bencao.json) and before the image-grounding routes
 #      ran (data/level3/FREEZE_level3.json) must still have its recorded SHA-256.
 # A failing freeze check means a frozen file was edited; changes after a freeze belong in DEVIATIONS.md.
+#   3. the analysis reproduction of the proxy-validity audit (studies/proxy-validity-audit/reproduce.sh).
 # Dependencies come from requirements-lock.txt (exact versions), so a run is reproducible.
 name: Freeze verified & tests
 
@@ -28,6 +29,8 @@ jobs:
           cache-dependency-path: requirements-lock.txt
       - name: Install pinned dependencies
         run: pip install -r requirements-lock.txt
+      - name: Install poppler-utils (pdftotext, used to read the numeric labels drawn in figure PDFs)
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Unit tests
         run: python -m pytest -q
       - name: Freeze check (main evaluation)
@@ -37,3 +40,8 @@ jobs:
       - name: Freeze check (image-level grounding)
         # the scorer is itself frozen and its `verify` only prints, so the exit code is set here
         run: python -c "import sys; sys.path.insert(0, 'src'); import level3_score as L; sys.exit(0 if L.verify() else 1)"
+      - name: Proxy-validity audit, analysis reproduction (tables, figures, reported numbers, freeze checks)
+        # Rebuilds every table and figure of studies/proxy-validity-audit from committed files and checks every
+        # reported number against them. The check of a manuscript's LaTeX source is not applicable here: the
+        # source files of the submitted paper are not in this repository (the script reports this and passes).
+        run: bash studies/proxy-validity-audit/reproduce.sh

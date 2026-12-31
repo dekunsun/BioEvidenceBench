@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Rebuild every table and figure of the proxy-validity audit from committed files, check the paper's
-# numbers against them, then check that nothing frozen has changed. This is level 1 and level 2 of
-# BUILD_RECORD.md section 6: no model, OCR or training is re-run. Run from the repository root:
+# Rebuild every table and figure of the proxy-validity audit from committed files, check every reported
+# number against them, then check that nothing frozen has changed. This is level 1 and level 2 of
+# STUDY_RECORD.md section 2: no model, OCR or training is re-run. Run from the repository root:
 #     bash studies/proxy-validity-audit/reproduce.sh
 set -euo pipefail
 S=studies/proxy-validity-audit/scripts
@@ -18,12 +18,15 @@ python "$S/reviewer_checks.py"             # checks suggested by independent rev
 # exploratory checks of 2026-12-24
 python "$S/fixed_systems.py"               # fixed four systems against re-selected systems; mentions against distinct names
 python "$S/name_resolution.py"             # what a lost taxon-name mention loses (GBIF look-ups read from the saved file)
-# the paper keeps its own copy of the figures
-cp studies/proxy-validity-audit/figures/fig1_ocr_ladder.pdf studies/proxy-validity-audit/figures/fig2_cross_representation.pdf \
-   studies/proxy-validity-audit/figures/fig4_reward_training.pdf submissions/aims2027/paper/figures/
-# every number printed in the paper against the committed files (writes CLAIM_EVIDENCE_MATRIX.csv),
-# then every number extracted from the LaTeX source against the matrix
+python "$S/fig_taxon_names.py"             # taxon names kept under three readings (figures/fig5_taxon_names.pdf)
+# The redrawn figures (figures/paper_*.pdf) are committed. figures_data.py rebuilds their inputs from the
+# archived records and figures_plot.py draws them (FIGURES.md; the scan figure needs two page scans from the
+# network, so neither runs here). Their plotted values are checked against the committed tables:
+python "$S/figures_check.py"
+# every reported number against the committed files (writes CLAIM_EVIDENCE_MATRIX.csv)
 python "$S/claim_matrix.py"
+# every number in the manuscript source against the matrix: not applicable in the public repository, where the
+# source files of the submitted version are not included (the script says so and exits successfully)
 python "$S/paper_numbers.py"
 python src/freeze.py --verify
 python src/bencao_freeze.py --verify

@@ -1,43 +1,20 @@
-# Build record and reproducibility guide: the proxy-validity audit and the AIMS 2027 paper
+# Study record and reproducibility guide: the proxy-validity audit
 
-What was actually built for the paper "Compasses Are Not Certificates: Auditing Proxy Metrics in
-Scientific AI Pipelines", in the order it was done, and where it departs from the build plans the
-author supplied (called V3 and V3.1 below). Chinese version: [BUILD_RECORD_zh.md](BUILD_RECORD_zh.md).
+A follow-up study of BioEvidenceBench: how OCR quality metrics, agreement between models and a training reward
+relate to the quality of the records they are used to judge. This file records the results, how to reproduce
+them, the decisions and corrections that affect them, and how AI assistants were used. Chinese version:
+[STUDY_RECORD_zh.md](STUDY_RECORD_zh.md).
 
-## 1. Fixed constraints
+**What is public here and what is not.** Public: the testbed's code, gold labels, freeze manifests, prompts and raw
+outputs; the analysis scripts of this study, the tables and figures they write, the saved responses of the one
+external look-up, the claim-to-evidence matrix and this record. Not yet public: the source files of the submitted
+paper. The procedure of the audit is in [AUDIT_PROTOCOL.md](AUDIT_PROTOCOL.md); every analysis decided after the
+freeze is logged in [`DEVIATIONS.md`](../../DEVIATIONS.md) before it was run; how the figures are rebuilt is in
+[FIGURES.md](FIGURES.md).
 
-| Item | Value | Source |
-| --- | --- | --- |
-| Venue | Conference on AI Measurement Science, Stanford, 26 January 2027 | conference page |
-| Deadline | 4 January 2027, 11:59 PM PST | conference page |
-| Format | 4 to 8 pages, COLM template, single blind, unlimited references, non-archival | conference page |
-| Template mode | `preprint` (shows the author); the default header is kept | conference page; the author, 2026-12-22 |
-| New model calls | none (US$0) | every script reads committed files |
-| Frozen files | unchanged; the three freeze checks pass | `reproduce.sh` |
+Section numbers of the paper cited in the matrix (column `paper_section`) refer to the submitted version.
 
-## 2. What was done, in order
-
-1. **Snapshots.** Tags `deep-matters-2026` (`2ccad6f`) and `pre-aims-2027` (`c10bf94`) mark the
-   repository as presented at Deep Matters 2026 and before this study. They are historical markers,
-   not research freezes.
-2. **Branch** `study/proxy-validity-audit`, started from `c10bf94`. `main` is untouched.
-3. **Deviation entries first.** Each new analysis was written into `DEVIATIONS.md` before it was run
-   (three entries dated 2026-12-22).
-4. **Module A** (`scripts/ocr_ladder_intervals.py`): per-page value counts for 24 OCR versions, checked
-   against the committed table; page-bootstrap intervals; leave-one-page-out; CER threshold audit.
-5. **Module B** (`scripts/cross_representation.py`): accepted-set errors by source of the second
-   reading, a look-up baseline with no second model, and a matched review budget.
-6. **Module C** (`scripts/review_baselines.py`): field-first baselines and two ablations for the review
-   replay; a position-free scoring rule as a mechanical sensitivity check.
-7. **Paper** (`submissions/aims2027/paper/`): 9 pages, references from page 8; three figures, three tables (after the revision of 2026-12-23).
-8. **Form text** (`submissions/aims2027/OPENREVIEW_METADATA.md`) and the **ledger of what was shown
-   when** (`docs/RESEARCH_EVOLUTION.md`).
-9. **Claim matrix, three reproduction levels and AI disclosure** (sections 6 to 8 below), added on 2026-12-23 at the author's request.
-10. **Sensitivity analyses, independent reviews and the rewrite of the paper** (sections 9 to 11 below), 2026-12-23: exploratory analyses of the AI-discussed label, page composition, ligature folding and a uniform-error reference; six model reviews and a second-round check; section 3 of the paper rewritten, the review-order replay and other material moved out of the paper; automatic extraction and checking of every number in the LaTeX source; regression tests.
-11. **Checks.** `bash studies/proxy-validity-audit/reproduce.sh` rebuilds every table and the figure
-   and runs the three freeze checks; `pytest -q` passes (211 tests).
-
-## 3. Main results (all exploratory unless marked; books never pooled)
+## 1. Main results (all exploratory unless marked; books never pooled)
 
 As revised on 2026-12-23 after the page-sensitivity analysis and six independent reviews (sections 10
 and 11). Ranges in square brackets are page-resampling ranges from exact enumeration, not calibrated
@@ -66,31 +43,11 @@ returned its input unchanged in 85 to 93% of late training answers and nearly ma
 baseline's pass rate (0.478 and 0.486 for the two seeds, against 0.478 for copying); supervised
 fine-tuning repaired 40 to 41% of damaged words.
 
-Dropped from the paper on 2026-12-23 and kept in the repository: the review-order replay and its
+Not reported in the paper and kept in the repository: the review-order replay and its
 figure, the fixed-budget comparison, the linking paragraph, the image-grounding sentence, the
 botany sentence, and the table of reward holes.
 
-## 4. Where the build departs from the plans
-
-| Plan said | What was done | Why |
-| --- | --- | --- |
-| Override the page header | Template default kept | the author's decision |
-| Tag `pre-aims-v3-integration` | Existing tag `pre-aims-2027` kept | same commit, already public |
-| "Lose 21 to 43% of species names" | Test pages only: 10 to 20 of 43 taxon-name mentions lost | the plan's figure included development pages |
-| Second model on the image changes the error rate by -0.70 / -0.43 points | -1.40 / -0.88 points | the plan's figures belong to another row |
-| "CER shows no reliable association" | CER orders systems weakly in Butler and moderately in Reeve | -0.61 is not no association |
-| Variance inequality and equilibrium terms | Left out | no such model was fitted |
-| Re-judge 10 or 11 Reeve predictions | Mechanical position-free rule only | the author's decision; no item was checked against the scans |
-| Blind reproduction | Not blind | the plan's values had been seen; first-run outputs are archived in `results/phase1_raw/` |
-
-## 5. Open items
-
-- The exploratory results rest on the same 16 test pages and need a fresh test set.
-- The conference page states no policy on previously presented work; the paper discloses the earlier
-  poster and the public technical report, data and code in its first section.
-- Submission on OpenReview is done by the author; the tag `aims-2027-submission` is set afterwards.
-
-## 6. Reproducibility guide
+## 2. Reproducibility guide
 
 ### Three levels of reproduction
 
@@ -100,7 +57,7 @@ for the analyses new to this paper; it is not an end-to-end reproduction.
 | | Level 1: result verification | Level 2: analysis reproduction | Level 3: end-to-end reproduction |
 | --- | --- | --- | --- |
 | What it means | Check the committed results, tables and freeze hashes | Re-run the analyses from saved model outputs and prediction records; recompute statistics; redraw figures | Fetch the raw data again, call OCR and the LLMs, retrain the models, produce every result |
-| How far it is implemented | Implemented: three freeze checks, 222 unit tests, and `scripts/claim_matrix.py`, which checks 374 printed values of 41 claims against committed files, `scripts/paper_numbers.py`, which accounts for every number in the LaTeX source, and 11 regression tests | Implemented and run for the new analyses (modules A to C, figures 1 to 4). The scripts of the earlier analyses are in `src/` and `rl/` and read saved outputs, but they were not re-run for this paper | Not implemented as one command and not attempted. The steps exist as separate scripts (fetching, run scripts, training) |
+| How far it is implemented | Implemented: three freeze checks, the unit tests, `scripts/claim_matrix.py`, which checks 376 reported values of 42 claims against committed files, `scripts/figures_check.py`, which checks the values plotted in the redrawn figures against the archived records, and the regression tests | Implemented and run for the new analyses (modules A to C, figures 1 to 4). The scripts of the earlier analyses are in `src/` and `rl/` and read saved outputs, but they were not re-run for this paper | Not implemented as one command and not attempted. The steps exist as separate scripts (fetching, run scripts, training) |
 | Data needed | The repository | The repository, including saved predictions and raw responses in `results/` | Network sources (BHL, the FineBooks leaderboard, Kanripo), the page images, and the author's gold labels, which are not regenerated |
 | Dependencies | `requirements-lock.txt` | `requirements-lock.txt` | The same, plus the training stack in `rl/training/` and provider SDKs |
 | Network | No | No (run with the network switched off) | Yes |
@@ -152,10 +109,10 @@ switched off (`unshare -n`).
 - The 22 public OCR outputs come from the FineBooks leaderboard and the legacy OCR from BHL. Fetching
   them again needs the network but no payment; the tables derived from them are committed.
 
-## 7. Claim-to-evidence matrix and number checks
+## 3. Claim-to-evidence matrix and number checks
 
 [`CLAIM_EVIDENCE_MATRIX.csv`](CLAIM_EVIDENCE_MATRIX.csv) has one row for each claim of the paper
-(abstract, body, figures, tables, captions, discussion): 41 rows after the revisions of 2026-12-23 and 2026-12-24. Each
+(abstract, body, figures, tables, captions, discussion): 42 rows. Each
 row gives the paper section, the figure or table, the printed value, numerator and denominator, the
 data and split, the evidence tier, the freeze manifest that governs it, the source files, the
 analysis script, the output file, the command, how it was verified, a separate entry for the review
@@ -163,20 +120,18 @@ of the whole claim, and its limitations.
 
 Two scripts do the checking, and `reproduce.sh` runs both.
 
-- `scripts/claim_matrix.py` writes the matrix and, for 38 rows, recomputes or reads 374 values from
+- `scripts/claim_matrix.py` writes the matrix and, for 39 rows, recomputes or reads 376 values from
   committed files and compares each with the printed value at the printed precision. It also checks
-  that every figure and table of the paper (Figures 1 to 3, Tables 1 to 3) is covered by a row.
-- `scripts/paper_numbers.py` reads the LaTeX source itself. It extracts every numeric token from the
-  abstract, body, tables and captions (396), and requires each to occur in a matrix row (388) or on a
-  short allowlist with a stated reason (8: years, model names, design constants). It also checks that
-  every number in the abstract occurs in the body, that every number in a row's printed value occurs
-  in the paper or in a figure, and that the numeric labels drawn in the figures occur in the tables
-  the figures are drawn from.
+  that every figure and table of the paper (Figures 1 to 6, Tables 1 to 3 of the submitted version; this check also needs the source) is covered by a row.
+- `scripts/paper_numbers.py` reads a manuscript's LaTeX source, extracts every numeric token and requires each to
+  occur in a matrix row or on a short allowlist with reasons. It was run on the submitted version before
+  submission. The source files of that version are not in this repository, so here the script reports
+  "not applicable" and its test is skipped; point `PAPER_TEX` at a source file to run it.
 
 | Verification status | Rows |
 | --- | --- |
 | Recomputed by script from committed files | 29 |
-| Read by script from a committed table (output of a paid or GPU run that was not re-run) | 9 |
+| Read by script from a committed table (output of a paid or GPU run that was not re-run) | 10 |
 | Verified from committed artifacts, not checked by script | 1 |
 | Not a quantitative claim | 2 |
 
@@ -185,36 +140,16 @@ in files and that no printed number is without a row. They do not show that a se
 that its denominator is the one it implies, that its comparison is the one the data support, that a
 caption says what the figure shows. That reading is recorded separately in the column
 `full_claim_review`, which for every row says: read against the source data by an AI assistant on
-2026-12-23; since 2026-12-31 it also records the author's statement of having read the final PDF and accepting its claims, with changes possibly to follow (section 14). Limits of the automatic part: matching is by token, so a
+2026-12-23; since 2026-12-31 it also records the author's statement of having read the final PDF and accepting its claims, with changes possibly to follow (section 4). Limits of the automatic part: matching is by token, so a
 covered "30" is not tied to one sentence; numbers written as words are not extracted; the printed
 values in the matrix are entered by hand.
 
-Regression tests (`tests/test_proxy_validity_audit.py`, 11 tests) keep the two denominators of the
+Regression tests (`tests/test_proxy_validity_audit.py`) keep the two denominators of the
 threshold audit apart, check that the page subsets are complete, that the interval tables keep four
-decimals and use exact enumeration, that every claim check passes, and that every number in the
-paper is accounted for.
+decimals and use exact enumeration, that every claim check passes, and that the values plotted in the
+redrawn figures equal the archived records.
 
-**Corrections that came out of building and reviewing the matrix** (2026-12-23). Each was a statement
-in the paper that the committed files did not support as printed; no file was changed to fit.
-
-| What | Was printed | Now | Why |
-| --- | --- | --- | --- |
-| Taxon-name mentions kept | 54 to 77% | 53 to 77% (23 to 33 of 43), always with its denominator and the fixed-four comparison | 23 of 43 is 53.5% |
-| Gap between survival and recall | "recall minus survival, median +0.014" | survival minus recall, 0.025 and 0.010 | sign reversed, books counted together |
-| Reeve CER correlation range | [-0.69, 0.04], then [-0.68, 0.03] | [-0.69, 0.00] | double rounding, then Monte Carlo noise of 2,000 draws; exact enumeration |
-| Butler difference range | [0.35, 0.97], then [0.34, 0.97] | [0.36, 0.97] | the same |
-| "We cannot say that CER orders systems in either book" | stated | removed; "weak to moderate, depends on aggregation" | the Reeve range ends at zero under exact enumeration |
-| Image grounding | 96% against 40% | removed from the paper | counted across both books; off the paper's question |
-| Reward audit | "confirmed hacking rate" | "rate of such candidates" | 30 candidates were reviewed by a person |
-| Figure caption, training study | "500 test lines per book" | 500 in-book lines (100 from each of five books) and 500 of an unseen book | found by the author |
-| Repair by the reward-trained model | "below the untrained model in one seed" | 0.0056 and 0.0335 against 0.0365; distinguishable in one seed | found by the author |
-| "About 8%" of repaired values wrong | printed | removed | no committed table holds the count |
-| "Statistical screening ... found different problems here" | printed | "which we did not run" | no statistical screening was done |
-| Review-order risk weights | "set by hand after the test outputs had been seen" | section removed; the weights are undocumented constants | the origin of that code is pending author confirmation |
-| "Three promotions, one pattern" | claimed | withdrawn; Table 3 states what each audit found, including "not tested" | the data do not show one pattern |
-| Abstract's first sentence | 53 to 77% at 0.5%; then "7 of 18 under 2%"; then the two-sided error at 0.5% | 53 to 77% of taxon-name mentions for four systems, followed at once by the five-page result for the same four (72 to 84%) and for the eight then qualifying (72 to 96%) | leading with 2% was a choice made after the subset analysis and was withdrawn; the author chose the taxon-name opening with its qualification on 2026-12-24; the two-sided error opens the alternative abstract |
-
-## 8. AI assistance and human oversight
+## 4. AI assistance and human oversight
 
 This section records what AI systems did in this project and what the author did. It is separate
 from the question of `Co-Authored-By` lines in commit messages, which is a repository convention
@@ -239,7 +174,7 @@ neither source settles is marked **pending author confirmation** and nothing is 
   `gold/received/README.md`). Which one: pending author confirmation.
 - **Antigravity**: its scope of work is pending author confirmation. The repository's traces are a
   User-Agent string in `skills/gbif-taxonomy-check/scripts/gbif_triage.py` and the facts about the commit
-  of 2026-12-08 listed in the checklist below; they do not show which tool wrote it.
+  of 2026-12-08 of that commit; they do not show which tool wrote it.
 
 **Roles.** Five are distinguished: **AI proposed** (an assistant suggested or drafted it),
 **author approved** (the author decided on the proposal, in recorded words where a file is
@@ -263,7 +198,7 @@ independently**, and **author's final responsibility**.
 | Figure generation | Claude Code wrote the figure scripts, which read committed tables. ChatGPT reviewed the PDF and the figures (A). | The author directed the form of the figures. The tool that made the README header illustration is not recorded. | `scripts/fig_*.py`; `README.md`; A |
 | Literature review | Claude Code wrote the notes and the reference list and marked what it could not check against a source. ChatGPT did part of the literature checking (A). | Whether the author checked the references herself is pending. | `docs/notes/nhm_*.md`; `adept_repro/NOTES.md`; A |
 | Manuscript drafting and editing | Claude Code drafted the technical report, the memo and this paper. ChatGPT took part in several rounds of abstract revision and gave mock peer reviews (A). | The author directed the argument, chose wording at several points and approved the text. Which sentences she wrote herself is not recorded. | `rl/LOG.md`; this branch's history; A |
-| Research auditing | Automated probes by Claude Code found reward holes H1 to H3, and its re-score exposed H6. The claim-to-evidence matrix (section 7) was built and checked by Claude Code. | The author's blind review of 30 high-scoring RL answers and her line-by-line reading found H4 and H5. Her review of the scorer-attack set and the source of an external review of the RL metrics are pending author confirmation. | `rl/REWARD_AUDIT.md`; `rl/LOG.md` |
+| Research auditing | Automated probes by Claude Code found reward holes H1 to H3, and its re-score exposed H6. The claim-to-evidence matrix (section 3) was built and checked by Claude Code. | The author's blind review of 30 high-scoring RL answers and her line-by-line reading found H4 and H5. Her review of the scorer-attack set and the source of an external review of the RL metrics are pending author confirmation. | `rl/REWARD_AUDIT.md`; `rl/LOG.md` |
 | Final scientific decisions | Many decisions were adoptions of an assistant's recommendation, as noted above; some engineering and analysis choices in the RL log are attributed to the assistant and confirmed by the author afterwards. | Freezes, unsealing, adjudications, what to claim and what to submit are the author's responsibility. | `rl/LOG.md`, "Decided by" column |
 
 **Pre-registered and exploratory work differ here.** For the frozen runs the assistant could not
@@ -279,75 +214,23 @@ gold labels were not created or pre-filled by an assistant; assistants proposed 
 recommended resolutions; the author decided (no rejection of a recommendation is on record) and is
 responsible for the result.
 
-**Disclosure text now in the paper** (limitation 7):
-
-> Several AI assistants were used throughout. An assistant from one of the evaluated model families
-> wrote most of the pipeline, analyses and figures, drafted text, read the test labels to score
-> them, and recommended resolutions for disputed test labels (their wording was not kept); an
-> assistant from another provider criticised the design, proposed three of the analyses, reviewed
-> drafts and recomputed one check. The author is responsible for the labels, the decisions and the
-> claims. By the labelling records, gold labels were made by the author, not created or pre-filled
-> by an assistant; one test row was added after the author discussed a page with an AI assistant,
-> and some details of AI use during labelling are not recorded.
-
-**Pending author confirmation: a checklist.** Narrowed on 2026-12-23 by what the repository does
-establish (listed under each item). Nothing in this record or in the paper assumes an answer.
-
-1. **Antigravity.** *Established:* the commit of 2026-12-08 (`c9371c9`: review-replay script, its
-   test, its results, the GBIF skill and its own `DEVIATIONS.md` row; 12 files) is the only
-   non-merge commit before 2026-12-22 with no assistant trailer; it reached this history through
-   the only pull-merge, so it was pushed from another clone; its skill file says it follows the
-   `google-deepmind/science-skills` format; none of its code files was changed afterwards.
-   *Open:* was that commit produced in Antigravity? [ all of it / only the skill folder / no /
-   another tool: ___ ]. Did Antigravity do anything else in this project? [ no / yes: ___ ]
-2. **Build plans V3 and V3.1.** *Established:* no copy is in the repository. *Open:* first
-   generated by [ ChatGPT / Claude chat / Antigravity / you / mixed ].
-3. **Risk weights of the review replay.** *Established:* literal constants with one comment
-   ("calibrated from empirical signal hierarchy"), no derivation; the section left the paper.
-   *Open:* who chose them? [ the tool proposed, you accepted / you set them / don't know ]. Were they
-   tuned by looking at replay results on test pages? [ yes / no / don't know ]
-4. **Labelling.** *Established:* by your recorded answers the dev pages were labelled first and
-   then compared with "an AI assistant", and test pages 8992643 and 8992644 were discussed with one
-   before sending; the session log says which assistant and what it saw are "not known".
-   *Open:* that assistant was [ ChatGPT / Claude chat / Claude Code / Gemini / other ]. You gave it
-   [ page text / scan / your label rows ]. Did it propose labels itself? [ yes / no ]. While
-   labelling alone, was any AI tool or model output open? [ no / yes: ___ ]
-5. **Code review.** *Established:* no review of code is recorded; your recorded checks are of
-   outputs. *Open:* did you read any code yourself? [ none / skimmed / specific files: ___ ]
-6. **Second labeller.** *Established:* the instruction not to use an AI assistant; no statement of
-   compliance. *Open:* did she tell you she used none? [ yes / I did not ask / she used one ]
-7. **Reward audit.** *Established:* the log says the expected values of the 68 scorer-attack cases
-   "await the author's review"; no later record. Two external reviews (2026-11-20, 2026-11-21) are
-   unnamed. *Open:* did you review those expected values? [ all / partly / no ]. The two reviews were
-   written by [ ChatGPT / another AI: ___ / a person ].
-8. **Your own writing.** *Established:* the README lede and drafts and the release notes are yours;
-   for other texts the history cannot tell. *Open:* did you write or hand-edit sentences in the
-   AIMS paper [ y / n ], the technical report [ y / n ], the memo [ y / n ], the poster [ y / n ]?
-   Did you open the cited references yourself? [ all / some / none ]
-9. **First plan and sample.** *Established:* the first brief points to a project plan outside the
-   repository; the 22-page sample was proposed "awaiting approval" and the split was committed seven
-   minutes later; the approval column of the proposal is empty; the freeze you approved contains the
-   split. *Open:* that plan was drafted by [ you / Claude chat / ChatGPT / jointly ]. Did you approve
-   the sample before the split? [ yes, in chat / accepted it at the freeze / don't remember ]
-
-New items from this round, also for the author:
-
-10. **Two gold strings against the scans.** Does the print read æ or œ in "Emberizinœ" (Butler page
-    8992408) and "Turritellœ" (Reeve page 8967281)? [ æ / œ / unclear ]. No label was changed.
-11. **One citation.** The wording of Article 27 of the zoological code was seen only as a search
-    extract, because the code's site refuses automated access. Open `code.iczn.org`, Article 27,
-    once and confirm that it excludes the ligatures æ and œ from scientific names. [ confirmed / not ]
-12. **Review of the claims.** Every row of the claim matrix says "not yet reviewed by the author".
-    The numeric checks do not replace that reading.
-13. **Abstract.** Decided by the author on 2026-12-24: the taxon-name opening with its page qualification is in
-    the paper; the version that opens with false acceptance and false rejection is the alternative in
-    `OPENREVIEW_METADATA.md`.
-
 **Unavailable, not to be reconstructed.** The wording of the assistant's recommendations for the 23
 disagreements with the second labeller, for each `UNCLEAR` test row, and for the PCAS and Bencao
 adjudications was not kept. Only the outcomes and the author's approvals are logged.
 
-## 9. Sensitivity to the label discussed with an AI assistant
+**The author's statements of 2026-12-31.** Given in reply to written questions and recorded as given; none was
+inferred from the repository.
+
+| Question | The author's answer |
+| --- | --- |
+| Which assistant the two test pages 8992643 and 8992644 were discussed with before delivery | Does not remember |
+| Any AI tool open on the page while labelling alone | No |
+| Whether the second labeller said she used no AI assistant | She said so |
+| Whether the author read the analysis code | Read the scoring and analysis scripts |
+| Whether anything produced with Antigravity (commit of 2026-12-08) is still used in the paper | No |
+| Who first generated the build specifications of the study | Mixed (the author and more than one assistant) |
+
+## 5. Sensitivity to the label discussed with an AI assistant
 
 Exploratory; logged in `DEVIATIONS.md` (two entries of 2026-12-23) before the results were written.
 Script `scripts/sensitivity_assisted_label.py`, table `tables/sensitivity_assisted_label.csv`,
@@ -380,16 +263,14 @@ What this shows.
   effect of the discussion; by the labelling records the taxon labels on them were the author's own.
   Most results keep their direction. On five pages no version under 0.5% CER keeps under 90% of
   primary mentions, while five of the eight keep under 90% of taxon-name mentions: two statements
-  with two denominators (section 10). The threshold still rejects 11 of 19 adequate versions. Section
-  10 shows that these two pages are not special: page 8992647 has the same influence.
+  with two denominators (section 6). The threshold still rejects 11 of 19 adequate versions. Section
+  6 shows that these two pages are not special: page 8992647 has the same influence.
 - **Why.** The taxon-name mentions that the passing versions lose are mostly family and subfamily
   headings printed with a ligature and repeated down those two pages (TURDIDÆ read as TURDIDAE).
   With ligatures folded, the four versions keep 29 to 33 of 43 instead of 23 to 33.
-- **Not covered.** The review-order replay was not recomputed (it has since left the paper). The
-  abstract now says that the count depends on pages and matching; limitation 8 of the paper gives
-  the two-page result.
+- **Not covered.** The review-order replay was not recomputed (it is not reported in the paper).
 
-## 10. Page composition, matching rule and the uniform-error reference
+## 6. Page composition, matching rule and the uniform-error reference
 
 Exploratory; each analysis was logged in `DEVIATIONS.md` on 2026-12-23 before it was run (five entries).
 Scripts `page_sensitivity.py`, `null_model.py`, `reviewer_checks.py`; tables `page_subsets.csv`,
@@ -461,42 +342,7 @@ sensitivity, not replications, and support no significance statement.
   "turritellæ". Whether the print, the transcription or the OCR is right was not checked, and no
   label was changed. For the author to check against the scans.
 
-## 11. Independent reviews of the draft
-
-On 2026-12-23, at the author's request, six AI reviewers each read the draft from one angle
-(measurement science, statistics, OCR and digitisation, information extraction, AI-assistance
-transparency, a sceptical conference reviewer), and a seventh read the revision. They are model
-reviews, not peer review, and their reports are not in the repository. Their recommendations
-ranged from weak reject (two) through borderline to weak accept (three), before the revision.
-
-The five concerns raised most often or most seriously, and what was done:
-
-1. **No null model.** A shortfall under 90% at a CER threshold may be arithmetic. Done: the
-   uniform-error reference. The second-round reviewer then corrected the mechanism the draft drew
-   from it (string length alone does not explain it; the median hides the worst pages).
-2. **Artefact read as information loss; pseudo-replication.** Ligatures, repeated headings, 24
-   versions on the same pages, overlapping subsets. Done: ligature folding, classes of lost
-   mentions, distinct-name counts, "exact survival" throughout, subsets described as overlapping.
-3. **Headline chosen after the fact.** A draft led with the 2% threshold after 0.5% proved fragile.
-   Done: 0.5% restored as the headline it was logged as; the grid that was computed is stated.
-4. **Statistics over-read at 7 and 9 pages.** Monte Carlo noise in two range ends; ranges read as
-   intervals. Done: exact enumeration, "page-resampling ranges", mean-CER variant, leave-one-out
-   ranges beside each value; one statement about Reeve reversed.
-5. **Three studies, one claim?** The agreement flag is the base rate by design; the training study
-   and the review-order replay sit apart. Done: the base-rate equivalence and the frozen falsifier
-   are stated; the review-order replay, the linking paragraph and the reward-hole table left the
-   paper; "one pattern" was withdrawn and replaced by a table of what each audit found.
-
-Also done at reviewers' suggestion: statements about AI assistance narrowed to the records;
-"labelled before any output existed" corrected (earlier outputs on test pages existed, sealed);
-"independently" changed to "separately" for the second labeller; the 93% and 98% removed.
-
-Not done, and why: the edit-distance or name-resolution variant of survival (a new matching rule
-chosen after seeing results; left as future work); per-system margins in the paper (in
-`threshold_per_system.csv`); related work on OCR and named-entity recognition suggested by a
-reviewer from memory (not verified, so not cited).
-
-## 12. Fixed systems, distinct names and what a lost name loses
+## 7. Fixed systems, distinct names and what a lost name loses
 
 Exploratory; logged in `DEVIATIONS.md` on 2026-12-24 before it was run. Scripts `fixed_systems.py` and
 `name_resolution.py`; tables `fixed_vs_reselected.csv`, `name_level.csv`, `name_resolution.csv`,
@@ -523,7 +369,7 @@ So the change of pages moves the range from 53-77% to 72-84% for the same system
 that leave out one or two pages, the fixed four are all under 90% of taxon-name mentions in 28 (27
 with ligatures folded), and at least one is under 90% of primary mentions in 26. The fixed four all
 still pass the CER threshold in 18 of the 28 subsets and none of them passes in 10: the threshold
-itself is unstable, as section 10 says.
+itself is unstable, as section 6 says.
 
 **Mentions against distinct names.** 43 mentions are 29 distinct names. Per version, on all seven
 pages:
@@ -565,120 +411,32 @@ a ligature spelled out kept the taxon. Changed letters are a different matter: m
 taxon than kept it, and most could not be tested. The paper says this and keeps exact matching as
 the primary analysis.
 
-**Narrowing the author's checklist further.** A second pass over the history (searches of all commits
-for the names of tools and for "external review", "outside read", "her answer") found nothing beyond
-what the checklist of section 8 already lists as established. The nine questions stand as they are.
+**Two statements over the 28 one- and two-page subsets**, as defined in the code. The subsets share pages (7 leave
+out one page, 21 leave out two); they describe sensitivity and are not replications.
 
-**Third review round (2026-12-24).** Two further model reviewers read the draft with these analyses in it, one
-on construct validity and overclaiming, one on page selection, repeated observations and AI-assisted labelling.
-Both recomputed the numbers (no mismatch) and both asked for narrower wording. What changed:
-
-| Finding | Change in the paper |
-| --- | --- |
-| The two pages removed in the abstract's second sentence are the removal most favourable to the four systems, and are the two pages the author discussed with an assistant; "all 28 subsets" read as replication | The abstract says "the removal that helps them most"; section 3 points to limitation 8 and gives the range over the 28 overlapping subsets (37 to 85%, always under 90%; all four pass the threshold in 18 subsets, none in 10) |
-| The 65 look-up cases are 24 distinct gold-reading pairs; the 17 ligature cases are three family names; 9 of the 11 failures are "no match" | Counts are given both ways (22 cases = 7 pairs; 11 = 7; 32 = 10, 31 of them subfamily headings); "a spelled-out ligature resolved to the gold taxon (three family names), and changed letters did in 5 of 16 cases" replaces "often did not" |
-| "Usefulness to an extractor" is not measured, only re-scored | "downstream usefulness, a third [construct], we only bound by re-scoring" |
-| "five repeated headings": two of the five occur once | "five ligatured headings"; "(three recur)" |
-| "all annotated mentions" and table headers "all mentions" / "taxon names" leave the denominator to the caption | "primary mentions" and "taxon-name mentions" everywhere, in the abstract, Table 2, Table 3 and the caption; "(of 25)" in the abstract |
-| The false acceptance holds on all seven pages, not on the five-page subset | "kept fewer on all seven pages" |
-| Page sampling was not described; three test pages are close together | Section 2: sampled by stratum; three Butler test pages within five leaves hold 26 of its 43 taxon-name mentions |
-| Limitation 7 cited "labelling records" for what is the author's own account, and omitted the guide history | "By the author's account"; two pages discussed with an AI assistant, one row added, what it saw or proposed not recorded; two guide versions written after model outputs on development pages were read |
-| "only 53-77%" | "only" removed |
-
-Not changed: one reviewer wrote that the build record and the paper disagree on whether model outputs for test
-pages existed when they were labelled. They agree (outputs existed and stayed sealed; section 11 lists the
-earlier wording as corrected).
-
-## 13. Closing review before submission (2026-12-24)
-
-Closing work: compression and checking, no new experiment.
-
-**Abstract.** Shortened from 273 to 249 words at the author's request. The second sentence no longer lists four
-systems, eight systems and three ranges; it gives the result over the 28 one- and two-page subsets instead. Both
-statements were checked against the tables before they were written:
-
-| Statement | Definition | Checked in |
+| Statement | Definition | Where |
 | --- | --- | --- |
-| None of the four systems reached 90% in any of the 28 subsets | The four versions under 0.5% median page CER on all seven pages, held fixed; exact-character survival of taxon-name mentions (25 to 42 per subset); under 90% for all four in 28 of 28 (they keep 37 to 85%). With ligatures folded one version reaches 92% in one subset. The four remain under the threshold in 18 of the 28 | `tables/fixed_vs_reselected.csv`; matrix row N04 |
+| None of the four systems reached 90% in any of the 28 subsets | The four versions under 0.5% median page CER on all seven pages, held fixed; survival of taxon-name mentions (25 to 42 per subset); under 90% for all four in 28 of 28 (they keep 37 to 85%). With ligatures folded one version reaches 92% in one subset. The four remain under the threshold in 18 of the 28 | `tables/fixed_vs_reselected.csv`; matrix row N04 |
 | The threshold rejected at least half of qualifying versions in each subset | On each subset, of the versions that keep 90% of primary mentions there (9 to 19), at least half have a median page CER of 0.5% or more there (minimum 9 of 17). Both sets are re-selected on each subset. True in all 28; false in one of the 35 three-page subsets | `tables/page_subsets.csv`, column K3; matrix row N02 |
 
-The 28 subsets share pages: 7 leave out one page and 21 leave out two. The paper calls them "overlapping" and
-limitation 1 says subsets are descriptions, not replications. The body keeps the full analysis: the most favourable
-removal, repeated headings, fixed against re-selected systems.
+## 8. Two reference strings
 
-**Final review.** Two fresh model reviewers, neither shown earlier reviews. One read only the PDF, the claim matrix
-and the audit protocol and reviewed by conference criteria (novelty, measurement validity, statistical rigour,
-design, reproducibility, AI transparency, clarity, fit): weak accept, confidence 3 of 5. The other went through every
-sentence against the tables for ten distinctions (four constructs; 65 instances and 24 string pairs; 22, 11 and 32;
-primary mentions and the taxon-name subset; fixed and re-selected systems; evidence tiers; development and test
-pages; author's account and repository record; correlation and causation; overlapping subsets).
+Two reference strings are reproduced by no OCR version: `Emberizinœ` (Butler, page 8992408) and `Turritellœ`
+(Reeve, page 8967281). A gold label is a span of the expert transcription, so these are the transcription's
+readings. The page scans were fetched and review sheets made (`results/gold_string_check/`, script
+`scripts/gold_string_check.py`): whole page, context, the word enlarged, comparison words in the same typeface,
+every OCR reading. Both words are italic, and in italic the shape alone does not separate the two ligatures; the
+transcription writes `œ` in Latin words that are spelled with `æ`. The author looked at the sheets on 2026-12-31
+and could not tell the ligatures apart, so both strings stay as they are and no gold file was changed. A
+hypothetical recomputation with both read as `-æ` leaves the reported numbers unchanged except a few that move by
+one unit (listed in the README of that folder).
 
-| Question | Answer of the conference-style reviewer |
-| --- | --- |
-| Strongest reason to reject | Only one of the three audits is new, and its headline rests on five ligatured heading strings (17 mentions) on a few pages of one book, under a matching rule the paper itself says is not the construct, with thresholds chosen after outputs were seen |
-| Strongest reason to accept | The paper audits its own criterion and reports against its own headline (page subsets, ligature folding, distinct names, name look-up); evidence tiers and AI involvement are disclosed at a level rare for the field |
-| Most important remaining revision | Make the abstract's first sentence qualify itself: say that it is exact-string survival and that the losses are mostly five ligatured headings |
+## 9. Definitions
 
-Changes made in response (none lengthens the paper):
+Three definitions that the paper states briefly, with the code they come from.
 
-| Finding | Change |
-| --- | --- |
-| The first sentence reads as a loss of science | "kept only 53-77% ... intact character for character ...; most of the losses were five ligatured headings" |
-| The name look-up read wider than three family names; the 32 untestable cases unmentioned in the abstract | "where a name look-up could test it, a spelled-out ligature was the same taxon (three family names)" |
-| Re-scoring presented as bounding usefulness | "downstream usefulness, a third [construct], is not measured here" |
-| "not in itself a loss of scientific information" rests on an identity look-up | "not in itself a change of taxon identity" |
-| "Before running it, we wrote down a threshold audit" reads as pre-specified | "We logged a threshold audit as a deviation before running it, after outputs had been seen" |
-| "A uniform-error reference shows why" is causal | "is consistent with this"; Table 3: "consistent with a median hiding the worst pages" |
-| Table 3 lists "noise in the reference" as a finding | removed |
-| "65 mentions" are version-by-mention instances | "65 version-by-mention losses" |
-| Development pages first appear in the limitations | section 2: "22 pages (16 test, 6 development)" |
-| "did what a second model did"; "the first thing a curator needs to know"; "CER predicts whether a mention is found" | "did nearly what"; "dominates extraction F1 here"; "span finding tracked CER; exact F1 tracked survival" |
-| Limitation 8 switches to eight versions without saying they are re-selected | "five of the eight versions then under 0.5%" |
-| An exploratory count inside the pre-registered paragraph; a training-log diagnostic inside the locked-test paragraph | both labelled |
-| The look-up's match mode was not stated | "(fuzzy matches allowed)" |
-| "All threshold analyses are exploratory" was too narrow | "All OCR-version analyses are exploratory" |
-
-Left as they are, by judgment: the three results stay before the question in the abstract (the author's choice); the
-agreement and training audits are re-readings of earlier results and the paper says so; Table 2's header is small.
-
-**Two reference strings.** At the author's request the scans were fetched and review sheets made
-(`results/gold_string_check/`, script `scripts/gold_string_check.py`): whole page, context, the word enlarged,
-comparison words in the same typeface, every OCR reading. The strings are the expert transcription's reading (a gold
-label is a span of it), both words are italic, and in italic the shape alone does not separate the two ligatures;
-the transcription writes `œ` in Latin words that are spelled with `æ`. The assistant's preliminary reading is that
-both are transcription errors for `-æ`. The author decides. A hypothetical recomputation outside the repository
-shows that the paper's numbers would be unchanged except a few that move by one unit (listed in the README there).
-No gold file was changed.
-
-**Counts after this round.** 41 claims; 374 printed values checked; 396 numeric tokens in the paper (388 in a matrix
-row, 8 on the allowlist); 222 tests pass; abstract 249 words; paper 9 pages, body ends on page 8.
-
-**For the author.** One list of thirteen tick-box questions: `submissions/aims2027/SUBMISSION_CHECKLIST.md`
-(Chinese: `SUBMISSION_CHECKLIST_zh.md`). It replaces the list of section 8 as the place to answer.
-
-## 14. The author's answers (2026-12-31)
-
-Given by the author in reply to the thirteen questions of `submissions/aims2027/SUBMISSION_CHECKLIST.md`. They are
-the author's statements, recorded as given; none was inferred.
-
-| # | Question | Answer | Effect |
-| --- | --- | --- | --- |
-| 1 | Which assistant the two test pages 8992643 and 8992644 were discussed with before delivery | Does not remember | Limitation 7 keeps "an AI assistant"; the paper does not say whether it was from an evaluated family |
-| 2 | Any AI tool open on the page while labelling alone | No | Consistent with limitation 7 ("by the author's account ... not pre-filled"); no change |
-| 3 | Whether the second labeller said she used no AI assistant | She said so | Recorded here; the paper keeps "separately" |
-| 4 | Whether the author read the analysis code | Read the scoring and analysis scripts | Recorded here; the paper makes no claim about code review |
-| 5 | Whether anything from Antigravity (commit of 2026-12-08) is still used in the paper | No | Consistent with the review replay having left the paper |
-| 6 | Who first generated the build specifications V3 and V3.1 | Mixed | Recorded here |
-| 7 | `Emberizinœ` (Butler 8992408) and `Turritellœ` (Reeve 8967281) against the scans | Cannot tell, for both; leave as they are | No gold change. The paper's sentence now reads "the scans do not settle it, as the two italic ligatures look alike" |
-| 8 | Abstract | The default (taxon-name result first) | No change |
-| 9 | Contribution statement | The author will edit it | Open: text awaited |
-| 10 | Guide versions written after development-page outputs were read | Confirmed on 2026-12-24 | In limitation 7 |
-| 11 | ICZN Article 27 citation | Keep the citation | Kept. The author did not say whether the wording was opened at code.iczn.org; the build record still notes it was seen only as a search extract |
-| 12 | Licence on OpenReview | CC BY 4.0 | In `OPENREVIEW_METADATA.md` |
-| 13 | Read the final PDF and accept its claims | Yes, and changes may still follow; not yet decided | Recorded in the matrix column `full_claim_review` in those words |
-
-Still open on the author's side: the contribution statement (9), any last changes to the paper (13), and the
-submission itself.
-
-Also on 2026-12-29: a reversed label in `results/ocr_ladder/DOWNSTREAM.md` and its script was corrected
-("Preservation minus recall"; numbers unchanged; logged in `DEVIATIONS.md`). The paper never used that pooled figure.
+| Quantity | Definition | Code or protocol |
+| --- | --- | --- |
+| Matching rule | Value F1 and mention survival compare strings through the same function: Unicode form, case, whitespace, line-end hyphens, Markdown marks and hyphen or quote variants are normalised; a recorded scan reading (`scan_text`) is accepted; no letter is changed, so `œ` is not `æ`. They differ in what is compared: the value the extractor returned, or the gold span's characters in the OCR text at the aligned position | `src/score.py` (`norm_value`), `src/ocr_ladder.py` |
+| pass@1 (training study) | For each line, the share of its first four sampled answers with reward 1.0; then the mean over lines. The frozen protocol lists pass@1 under "Diagnostics, not success criteria"; its decisions rest on paired differences in damaged-word repair rate and preservation | `rl/training/analyze_test_7b.py`; `rl/training/configs/TEST_PROTOCOL.md`, section 4 |
+| Intervals | Pre-registered F1 gains: 1,000 paired page bootstrap draws. OCR rankings: every multiset of the 7 or 9 test pages, weighted by its multinomial probability, weighted 2.5 and 97.5 percentiles. Verification rules: 5,000 paired page bootstrap draws. Training study: 2,000 paired bootstrap resamples of page blocks | `PREREGISTRATION.md`; `scripts/ocr_ladder_intervals.py`; `scripts/cross_representation.py`; `TEST_PROTOCOL.md` |

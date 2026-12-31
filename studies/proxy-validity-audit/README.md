@@ -1,36 +1,58 @@
-# Proxy-validity audit (exploratory re-analyses)
+# Proxy-validity audit
 
-Scripts and tables for the question "when does a proxy reading stop supporting the decision made
-from it?", asked at three stages of the BioEvidenceBench pipeline. Everything here was designed
-after the test pages were unsealed and is logged in `DEVIATIONS.md` (2026-12-22): none of it is a
-pre-registered result. No script calls a model; each reads committed result files and imports the
-project's own scoring functions from `src/`. Books are never pooled. No frozen file is changed.
+A follow-up study of BioEvidenceBench examining how OCR quality metrics, model agreement and training rewards
+relate to downstream scientific data quality: when does a proxy reading stop supporting the decision made from
+it? The question is asked at three stages of the pipeline (choosing an OCR system, skipping human review, judging
+a trained repair model).
+
+Everything here was designed after the test pages were unsealed and is logged in
+[`DEVIATIONS.md`](../../DEVIATIONS.md) before it was run: none of it is a pre-registered result. No script calls a
+model; each reads committed result files and imports the project's own scoring functions from `src/`. Books are
+never pooled. No frozen file is changed.
+
+## Reproduce
 
 ```bash
 pip install -r requirements-lock.txt
-python studies/proxy-validity-audit/scripts/ocr_ladder_intervals.py    # module A
-python studies/proxy-validity-audit/scripts/cross_representation.py    # module B
-python studies/proxy-validity-audit/scripts/review_baselines.py        # module C
-python studies/proxy-validity-audit/scripts/fig_ocr_ladder.py          # figure 1
-python studies/proxy-validity-audit/scripts/fig_audits.py              # figures 2 to 4 (drawn from the tables and the RL test metrics)
+bash studies/proxy-validity-audit/reproduce.sh     # about two minutes, offline, no model call
+python -m pytest -q
 ```
 
-| Module | Script | Tables | What it does |
-| --- | --- | --- | --- |
-| A | `ocr_ladder_intervals.py` | `ocr_ladder_per_page.csv`, `ocr_ladder_intervals.csv`, `ocr_ladder_leave_one_page_out.csv`, `cer_threshold_audit.csv` | Per-page value counts for 24 OCR versions (checked against `results/ocr_ladder/downstream.csv`), page-bootstrap intervals for the rank correlations, and a CER threshold acceptance audit whose rule was written in `DEVIATIONS.md` before it was run |
-| B | `cross_representation.py` | `cross_representation.csv`, `cross_representation_differences.csv`, `matched_review_budget.csv` | Errors inside the accepted set when the second reading comes from the same OCR, a modern OCR, the page image, or a plain look-up in the modern OCR text |
-| C | `review_baselines.py` | `review_baselines.csv`, `review_pagebag_sensitivity.csv`, `reeve_alignment_candidates.csv` | The review replay of 2026-12-08 against field-first baselines, with two ablations of its dynamic score |
+`reproduce.sh` rebuilds every table and figure from committed files, checks the plotted values of the redrawn
+figures against the archived records, checks every reported number against the tables (and writes
+`CLAIM_EVIDENCE_MATRIX.csv`), and runs the three freeze checks. What it does not do (re-run OCR, the language
+models or training) is set out in [STUDY_RECORD.md](STUDY_RECORD.md), section 2.
 
-The audit steps as a stand-alone method, with the three cases: [AUDIT_PROTOCOL.md](AUDIT_PROTOCOL.md).
-What was built, and how to rebuild it (versions, seeds, run time, inputs): [BUILD_RECORD.md](BUILD_RECORD.md).
-Every quantitative claim of the paper with its source, denominator, tier and check: [CLAIM_EVIDENCE_MATRIX.csv](CLAIM_EVIDENCE_MATRIX.csv)
-(written and checked by `scripts/claim_matrix.py`). AI assistance and human oversight: BUILD_RECORD.md, section 8.
-Sensitivity of the Butler results to the test label that was discussed with an AI assistant: BUILD_RECORD.md, section 9
-(`scripts/sensitivity_assisted_label.py`, `tables/sensitivity_assisted_label.csv`).
-Page composition, ligature folding and the uniform-error reference, both books: BUILD_RECORD.md, section 10
-(`scripts/page_sensitivity.py`, `null_model.py`, `reviewer_checks.py`, `fixed_systems.py`, `name_resolution.py`). Every number in the paper's LaTeX source is
-extracted and accounted for by `scripts/paper_numbers.py`; regression tests are in `tests/test_proxy_validity_audit.py`.
-The review-order replay (module C) stays here but left the paper on 2026-12-23.
+## What is here
+
+| Path | What |
+| --- | --- |
+| [STUDY_RECORD.md](STUDY_RECORD.md) ([中文](STUDY_RECORD_zh.md)) | results, reproducibility guide, AI assistance and human oversight, sensitivity analyses, definitions |
+| [AUDIT_PROTOCOL.md](AUDIT_PROTOCOL.md) | the audit steps as a stand-alone method, with the three cases |
+| [CLAIM_EVIDENCE_MATRIX.csv](CLAIM_EVIDENCE_MATRIX.csv) | every quantitative claim with its source, denominator, evidence tier, script, output and check |
+| [FIGURES.md](FIGURES.md), `figures/` | the figures and how each is rebuilt |
+| `scripts/`, `tables/` | analysis scripts and the tables they write |
+| `results/gbif_readings/` | saved responses of the one external look-up (GBIF, 2026-12-24) |
+| `results/gold_string_check/` | review sheets for two reference strings, from the page scans |
+| `results/phase1_raw/` | first-run archive |
+| [methodology.md](methodology.md) | method notes |
+
+The source files of the submitted paper are not in this repository.
+
+## Scripts and tables
+
+| Script | Tables | What it does |
+| --- | --- | --- |
+| `ocr_ladder_intervals.py` | `ocr_ladder_per_page.csv`, `ocr_ladder_intervals.csv`, `ocr_ladder_leave_one_page_out.csv`, `cer_threshold_audit.csv` | Per-page value counts for 24 OCR versions (checked against `results/ocr_ladder/downstream.csv`), exact page-resampling ranges for the rank correlations, and a CER threshold acceptance audit whose rule was written in `DEVIATIONS.md` before it was run |
+| `page_sensitivity.py`, `null_model.py`, `reviewer_checks.py` | `page_subsets*.csv`, `page_influence.csv`, `threshold_per_system.csv`, `taxon_loss_classes.csv`, `null_model_*.csv`, `reviewer_checks.csv` | Page subsets, ligature folding, the uniform-error reference and further checks (STUDY_RECORD.md, section 6) |
+| `fixed_systems.py`, `name_resolution.py` | `fixed_vs_reselected.csv`, `name_level.csv`, `name_resolution*.csv` | Fixed against re-selected systems, mentions against distinct names, what a lost name loses (section 7) |
+| `sensitivity_assisted_label.py` | `sensitivity_assisted_label.csv` | Sensitivity to the test label discussed with an AI assistant (section 5) |
+| `cross_representation.py` | `cross_representation.csv`, `cross_representation_differences.csv`, `matched_review_budget.csv` | Errors inside the accepted set when the second reading comes from the same OCR, a modern OCR, the page image, or a plain look-up in the modern OCR text |
+| `review_baselines.py` | `review_baselines.csv`, `review_pagebag_sensitivity.csv`, `reeve_alignment_candidates.csv` | The review replay of 2026-12-08 against field-first baselines, with two ablations (not reported in the paper) |
+| `figures_data.py`, `figures_plot.py`, `figures_check.py`, `fig_*.py` | `figure_*.csv`, `figure_cases.json` | Figure inputs, drawings and independent arithmetic checks ([FIGURES.md](FIGURES.md)) |
+| `claim_matrix.py` | `../CLAIM_EVIDENCE_MATRIX.csv` | Recomputes or reads every reported value and compares it with what the paper reports |
+| `paper_numbers.py` | | Accounts for every number in a manuscript's LaTeX source; not applicable here without the source (it says so) |
+| `gold_string_check.py` | `results/gold_string_check/` | Review sheets for two reference strings (needs the network once) |
 
 ## Reconciliation with the paper plan
 

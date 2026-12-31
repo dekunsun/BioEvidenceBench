@@ -12,7 +12,7 @@ def rows(p):
     with open(p,encoding='utf-8-sig') as f:return list(DictReader(f))
 def close(a,b,tol=1e-10):
     assert abs(float(a)-float(b))<=tol,(a,b)
-d=rows('v3_ocr.csv')
+d=rows(T/'figure_ocr.csv')
 pages=rows(T/'ocr_ladder_per_page.csv')
 m=Counter()
 for x in rows(R/'results/ocr_ladder/mentions.csv'):
@@ -35,14 +35,14 @@ for b in ('Butler','Reeve'):
         ref=next(z for z in rows(T/'ocr_ladder_intervals.csv') if z['book']==b and z['statistic']==stat)
         print(b,k,v)
         close(sign*v,ref['point'],.000051)
-a=rows('v3_review.csv')
+a=rows(T/'figure_review.csv')
 assert len(a)==12
 for x in a:
     y=next(z for z in rows(T/'cross_representation.csv') if z['primary_text']=='legacy' and z['strategy']==x['strategy'] and z['book']==x['book'])
     assert all(y[k]==x[k] for k in x)
     assert int(y['referred'])==int(y['errors_referred'])
 L=R/'rl/training'
-t=rows('v3_training.csv')
+t=rows(T/'figure_training.csv')
 assert len(t)==16
 for x in t:
     st,model=x['set'],x['model']

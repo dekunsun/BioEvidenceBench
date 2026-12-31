@@ -147,5 +147,4 @@ The steps are written to be answered in a few sentences each before a result is 
 applied them outside this pipeline. A reader who does should expect step 4 to be the hard one: the
 threat has to be a mechanism specific enough to suggest the check in step 5.
 
-The paper is in [`submissions/aims2027/paper/`](../../submissions/aims2027/paper/); how to rebuild
-every table is in [`BUILD_RECORD.md`](BUILD_RECORD.md), section 6.
+How to rebuild every table is in [`STUDY_RECORD.md`](STUDY_RECORD.md), section 2.
